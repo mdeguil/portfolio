@@ -1,5 +1,5 @@
 // Contenu du portfolio.
-// TODO : contenu FICTIF repris des maquettes Stitch (docs/maquettes/), à remplacer
+// TODO : contenu FICTIF (sauf le nom) repris des maquettes Stitch (docs/maquettes/), à remplacer
 // par les vraies informations avant toute mise en ligne.
 
 export type ImageAsset = {
@@ -53,7 +53,7 @@ export type TimelineEntry = {
 }
 
 export const profile: Profile = {
-  name: 'Thomas Moreau',
+  name: 'Matéo DEGUIL',
   role: 'Développeur web full-stack · React / Node.js',
   pitch:
     "Je conçois et développe des applications web rapides, accessibles et maintenables, du front-end React jusqu'aux APIs Node.js.",
@@ -66,7 +66,7 @@ export const profile: Profile = {
   ],
   contactPitch:
     'Vous cherchez un développeur motivé pour rejoindre votre équipe ou échanger sur un projet ? Écrivez-moi directement.',
-  email: 'thomas.moreau@example.fr',
+  email: 'contact@example.fr',
   githubUrl: 'https://github.com/',
   linkedinUrl: 'https://www.linkedin.com/',
 }

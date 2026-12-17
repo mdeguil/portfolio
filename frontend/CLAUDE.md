@@ -22,7 +22,7 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 ## Structure
 - `src/main.tsx` : point d'entrée, monte `<App />` dans `#root`
 - `src/App.tsx` : assemble les sections de la page (export nommé)
-- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, compétences, parcours) et ses types. Contenu actuellement fictif
+- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, compétences, parcours) et ses types. Contenu actuellement fictif, sauf le nom
 - `src/components/` : une section ou un élément par fichier (`Header`, `Hero`, `About`, `Projects`, `ProjectCard`, `Skills`, `Timeline`, `Contact`, `Footer`, `Section`, `ButtonLink`, `Chip`, `SocialLinks`, `ProfilePhoto`)
 - `src/components/icons/` : icônes SVG inline
 - `src/index.css` : import de la police Inter (`@fontsource-variable/inter`), de Tailwind, tokens du design system dans `@theme`, styles de base

@@ -77,12 +77,18 @@ portfolio/
     ├── public/          # Fichiers servis tels quels (favicon…)
     ├── src/
     │   ├── main.tsx     # Point d'entrée React
-    │   ├── App.tsx      # Composant racine
+    │   ├── App.tsx      # Assemble les sections de la page
+    │   ├── components/  # Sections et éléments d'interface
+    │   ├── data/        # Contenu du portfolio (portfolio.ts)
     │   ├── index.css    # Import de Tailwind et styles globaux
     │   └── test/        # Configuration des tests
     ├── vite.config.ts   # Config Vite, Tailwind et Vitest
     └── package.json
 ```
+
+## Modifier le contenu
+
+Tout le texte du site (profil, projets, compétences, parcours, liens) est dans [`frontend/src/data/portfolio.ts`](frontend/src/data/portfolio.ts). Le contenu actuel est **fictif**.
 
 ## Maquettes
 

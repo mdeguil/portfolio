@@ -21,8 +21,11 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 
 ## Structure
 - `src/main.tsx` : point d'entrée, monte `<App />` dans `#root`
-- `src/App.tsx` : composant racine (export nommé)
-- `src/index.css` : `@import "tailwindcss";` et styles globaux
+- `src/App.tsx` : assemble les sections de la page (export nommé)
+- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, compétences, parcours) et ses types. Contenu actuellement fictif
+- `src/components/` : une section ou un élément par fichier (`Header`, `Hero`, `About`, `Projects`, `ProjectCard`, `Skills`, `Timeline`, `Contact`, `Footer`, `Section`, `ButtonLink`, `Chip`, `SocialLinks`, `ProfilePhoto`)
+- `src/components/icons/` : icônes SVG inline
+- `src/index.css` : import de la police Inter (`@fontsource-variable/inter`), de Tailwind, tokens du design system dans `@theme`, styles de base
 - `src/test/setup.ts` : setup Vitest (matchers jest-dom)
 - Tests à côté du composant : `Composant.test.tsx`
 - `public/` : fichiers servis tels quels (`favicon.svg`)
@@ -32,7 +35,10 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 
 ## Conventions
 - Composants en export nommé (`export function App()`), un composant par fichier
-- Styles en classes Tailwind uniquement, pas de CSS modules
+- Styles en classes Tailwind uniquement, pas de CSS modules. Couleurs et tailles de texte : tokens du `@theme` (`bg-surface`, `text-on-surface-muted`, `text-headline-lg`…), pas de valeurs en dur
+- Mobile d'abord, mise en page desktop à partir de `md:`
+- Variantes de style : table `Record<Variante, string>` (voir `ButtonLink`, `Chip`), jamais de classe construite par concaténation partielle
+- Contenu : jamais de texte en dur dans les composants s'il relève du profil ; l'ajouter dans `src/data/portfolio.ts`
 - Imports relatifs avec l'extension `.tsx`/`.ts` (`allowImportingTsExtensions` + `verbatimModuleSyntax` : utiliser `import type` pour les types)
 - Règles React/TS détaillées : skill `dev-agents:stack-react`
 

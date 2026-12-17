@@ -1,0 +1,37 @@
+import { render, screen } from '@testing-library/react'
+import type { TimelineEntry } from '../data/portfolio.ts'
+import { Timeline } from './Timeline.tsx'
+
+const entries: TimelineEntry[] = [
+  {
+    id: 'recent',
+    period: '2025 – 2026',
+    title: 'Poste récent',
+    organization: 'Entreprise A',
+    location: 'Lyon',
+    description: 'Description A.',
+  },
+  {
+    id: 'ancien',
+    period: '2023 – 2024',
+    title: 'Poste ancien',
+    organization: 'Entreprise B',
+    location: 'Paris',
+    description: 'Description B.',
+  },
+]
+
+describe('Timeline', () => {
+  it('affiche les entrées dans l’ordre donné', () => {
+    render(<Timeline entries={entries} />)
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+    expect(titles).toEqual(['Poste récent', 'Poste ancien'])
+    expect(screen.getByText('Entreprise A · Lyon')).toBeInTheDocument()
+  })
+
+  it('met en avant la période de la première entrée uniquement', () => {
+    render(<Timeline entries={entries} />)
+    expect(screen.getByText('2025 – 2026')).toHaveClass('text-primary')
+    expect(screen.getByText('2023 – 2024')).not.toHaveClass('text-primary')
+  })
+})

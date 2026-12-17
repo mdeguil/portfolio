@@ -27,6 +27,9 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 - Tests à côté du composant : `Composant.test.tsx`
 - `public/` : fichiers servis tels quels (`favicon.svg`)
 
+## Maquettes
+- Référence visuelle : `../docs/maquettes/` (captures desktop/mobile, design system, HTML Stitch). Lire son `README.md` avant d'intégrer : contenu et images fictifs, deux mises en page à fusionner en une page responsive.
+
 ## Conventions
 - Composants en export nommé (`export function App()`), un composant par fichier
 - Styles en classes Tailwind uniquement, pas de CSS modules

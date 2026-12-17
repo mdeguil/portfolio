@@ -70,6 +70,7 @@ Toutes les commandes se lancent depuis `frontend/`.
 ```text
 portfolio/
 ├── CLAUDE.md            # Contexte du projet pour les agents IA
+├── docs/maquettes/      # Maquettes Stitch (captures, design system)
 └── frontend/            # Application React
     ├── CLAUDE.md        # Conventions du frontend
     ├── index.html       # Page HTML d'entrée
@@ -82,6 +83,10 @@ portfolio/
     ├── vite.config.ts   # Config Vite, Tailwind et Vitest
     └── package.json
 ```
+
+## Maquettes
+
+Les maquettes desktop et mobile sont dans [`docs/maquettes/`](docs/maquettes/README.md).
 
 ## Conventions
 

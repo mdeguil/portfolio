@@ -1,0 +1,88 @@
+# Portfolio
+
+Site portfolio personnel : une application React d'une seule page, adaptée au mobile et au desktop.
+
+## Stack
+
+- **Frontend** : React 19, TypeScript, Tailwind CSS v4, Vite
+- **Tests** : Vitest + Testing Library
+- **Lint** : oxlint
+- **Backend** : aucun pour l'instant (Node + TypeScript prévu si une base de données devient nécessaire)
+
+## Démarrage rapide
+
+### Prérequis
+
+- [Node.js](https://nodejs.org/) **22.12+ ou 24+** (versions LTS ; Vitest refuse Node 23 et 25), npm inclus
+- Git
+
+Vérifier les versions :
+
+```bash
+node -v
+```
+
+### Installation
+
+```bash
+git clone https://github.com/mdeguil/portfolio.git
+```
+
+```bash
+cd portfolio/frontend
+```
+
+```bash
+npm ci
+```
+
+`npm ci` installe exactement les versions du `package-lock.json`. Pour ajouter une dépendance, utiliser `npm install <paquet>`.
+
+Aucune variable d'environnement n'est nécessaire pour le moment.
+
+### Lancer en développement
+
+Depuis `frontend/` :
+
+```bash
+npm run dev
+```
+
+Le site est servi sur http://localhost:5173 et se recharge à chaque modification.
+
+## Commandes
+
+Toutes les commandes se lancent depuis `frontend/`.
+
+| Action | Commande |
+| --- | --- |
+| Serveur de développement | `npm run dev` |
+| Tests (une fois) | `npm test` |
+| Tests en continu | `npm run test:watch` |
+| Lint | `npm run lint` |
+| Build de production (vérification TypeScript + bundle dans `dist/`) | `npm run build` |
+| Prévisualiser le build (http://localhost:4173) | `npm run preview` |
+
+`npm run build` échoue s'il reste un import ou une variable inutilisés (`noUnusedLocals`, `noUnusedParameters`).
+
+## Structure
+
+```text
+portfolio/
+├── CLAUDE.md            # Contexte du projet pour les agents IA
+└── frontend/            # Application React
+    ├── CLAUDE.md        # Conventions du frontend
+    ├── index.html       # Page HTML d'entrée
+    ├── public/          # Fichiers servis tels quels (favicon…)
+    ├── src/
+    │   ├── main.tsx     # Point d'entrée React
+    │   ├── App.tsx      # Composant racine
+    │   ├── index.css    # Import de Tailwind et styles globaux
+    │   └── test/        # Configuration des tests
+    ├── vite.config.ts   # Config Vite, Tailwind et Vitest
+    └── package.json
+```
+
+## Conventions
+
+Commits, branches et pull requests suivent [Conventional Commits](https://www.conventionalcommits.org/fr/), en français (ex. `feat(projets): ajouter la grille des projets`). Les conventions de code sont décrites dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md).

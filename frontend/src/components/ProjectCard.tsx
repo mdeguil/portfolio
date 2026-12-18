@@ -12,7 +12,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const demoLabel = project.demoLabel ?? 'Démo'
 
   return (
-    <article className="flex h-full flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-container transition-colors duration-150 ease-out hover:border-outline-strong">
+    <article className="flex h-full flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-container transition duration-150 ease-out hover:border-outline-strong motion-safe:hover:-translate-y-1">
       <div>
         <div className="aspect-video w-full overflow-hidden border-b border-outline bg-surface">
           {project.image ? (

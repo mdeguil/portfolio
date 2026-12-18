@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useActiveSection } from '../hooks/useActiveSection.ts'
 import { CloseIcon } from './icons/CloseIcon.tsx'
 import { MenuIcon } from './icons/MenuIcon.tsx'
 
@@ -10,15 +11,23 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ]
 
+const sectionIds = navLinks.map((link) => link.href.slice(1))
+
+const linkStateClasses = {
+  active: 'text-primary',
+  idle: 'text-on-surface-muted hover:text-primary',
+} as const
+
 type HeaderProps = {
   name: string
 }
 
 export function Header({ name }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const activeId = useActiveSection(sectionIds)
 
   return (
-    <header className="border-b border-outline bg-surface">
+    <header className="sticky top-0 z-40 border-b border-outline bg-surface">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:h-20 md:gap-8 md:px-8">
         <a
           href="#"
@@ -33,7 +42,8 @@ export function Header({ name }: HeaderProps) {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-label-md text-on-surface-muted transition-colors duration-150 ease-out hover:text-primary"
+                  aria-current={activeId === link.href.slice(1) ? 'location' : undefined}
+                  className={`text-label-md transition-colors duration-150 ease-out ${linkStateClasses[activeId === link.href.slice(1) ? 'active' : 'idle']}`}
                 >
                   {link.label}
                 </a>
@@ -66,7 +76,8 @@ export function Header({ name }: HeaderProps) {
               <a
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="flex min-h-11 items-center text-label-lg text-on-surface-muted hover:text-primary"
+                aria-current={activeId === link.href.slice(1) ? 'location' : undefined}
+                className={`flex min-h-11 items-center text-label-lg ${linkStateClasses[activeId === link.href.slice(1) ? 'active' : 'idle']}`}
               >
                 {link.label}
               </a>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Reveal } from './Reveal.tsx'
 
 type SectionSpacing = 'default' | 'spacious' | 'contact'
 
@@ -20,15 +21,21 @@ export function Section({ id, title, spacing = 'default', children }: SectionPro
   const titleId = `${id}-titre`
 
   return (
-    <section id={id} aria-labelledby={titleId} className="border-t border-outline">
-      <div
-        className={`mx-auto flex max-w-6xl flex-col px-5 md:px-8 ${spacingClasses[spacing]}`}
-      >
-        <h2 id={titleId} className="text-headline-md text-on-surface md:text-headline-lg">
-          {title}
-        </h2>
-        {children}
-      </div>
+    <section
+      id={id}
+      aria-labelledby={titleId}
+      className="scroll-mt-16 border-t border-outline md:scroll-mt-20"
+    >
+      <Reveal>
+        <div
+          className={`mx-auto flex max-w-6xl flex-col px-5 md:px-8 ${spacingClasses[spacing]}`}
+        >
+          <h2 id={titleId} className="text-headline-md text-on-surface md:text-headline-lg">
+            {title}
+          </h2>
+          {children}
+        </div>
+      </Reveal>
     </section>
   )
 }

@@ -56,7 +56,7 @@ export const profile: Profile = {
   name: 'Matéo DEGUIL',
   role: 'Développeur full-stack',
   pitch:
-    "Je conçois et développe des applications web rapides, accessibles et maintenables, du front-end React jusqu'aux APIs Node.js.",
+    "Je conçois et développe des applications web rapides, accessibles et maintenables, du front-end jusqu'aux APIs.",
   about:
     "Passionné par l'architecture web moderne et le code propre, je transforme des besoins concrets en interfaces fluides et en services backend fiables. Après deux ans de formation pratique et d'expériences en agence et en studio, je maîtrise l'écosystème TypeScript de bout en bout et j'accorde une attention particulière à l'accessibilité ainsi qu'aux performances.",
   facts: [

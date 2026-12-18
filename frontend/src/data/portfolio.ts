@@ -1,8 +1,8 @@
-// Contenu du portfolio, tiré des dépôts GitHub de mdeguil et de l'ancien portfolio de BTS.
+// Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
+// et des informations données par Matéo.
 // TODO avant la mise en ligne :
-// - e-mail de contact (encore fictif) ;
-// - localisation et années du BTS : déduites des stages, à confirmer ;
-// - établissement du BTS et formation actuelle : inconnus ;
+// - années du BTS (2024 – 2026) et entrée à l'EPSI (2026) : déduites des stages, à confirmer ;
+// - intitulé exact de la formation suivie à l'EPSI ;
 // - photo et captures des projets.
 
 export type ImageAsset = {
@@ -63,15 +63,15 @@ export const profile: Profile = {
   pitch:
     "Je conçois et développe des applications web, mobiles et métiers, de l'interface jusqu'à la base de données.",
   about:
-    "Formé au BTS SIO option SLAM (solutions logicielles et applications métiers), je développe des applications de toutes sortes : outils web et API, application Android, jeu vidéo avec Unity, scripts Python. En stage, j'ai conçu des applications métiers pour la CPAM de la Charente et pour La Smatis. À côté, je mène mes propres projets de bout en bout, comme Mura, un outil de gestion de projet que l'on installe sur son serveur. J'accorde une grande place à la qualité : tests, relecture du code et documentation.",
+    "Après un BTS SIO option SLAM (solutions logicielles et applications métiers) au lycée Élie Vinet, je poursuis ma formation à l'EPSI Bordeaux. Je développe des applications de toutes sortes : outils web et API, application Android, jeu vidéo avec Unity, scripts Python. En stage, j'ai conçu des applications métiers pour la CPAM de la Charente et pour La Smatis. À côté, je mène mes propres projets de bout en bout, comme Mura, un outil de gestion de projet que l'on installe sur son serveur. J'accorde une grande place à la qualité : tests, relecture du code et documentation.",
   facts: [
-    { label: 'Localisation', value: 'Angoulême, France' },
-    { label: 'Formation', value: 'BTS SIO option SLAM' },
+    { label: 'Formation actuelle', value: 'EPSI Bordeaux' },
+    { label: 'Diplôme', value: 'BTS SIO option SLAM' },
     { label: 'Domaines', value: 'Web · Mobile · Logiciel' },
   ],
   contactPitch:
     'Vous cherchez un développeur motivé pour rejoindre votre équipe ou échanger sur un projet ? Écrivez-moi directement.',
-  email: 'contact@example.fr',
+  email: 'deguil.mateo@gmail.com',
   githubUrl: 'https://github.com/mdeguil',
   linkedinUrl: 'https://www.linkedin.com/in/mat%C3%A9o-deguil-82716432b/',
 }
@@ -149,6 +149,15 @@ export const skillGroups: SkillGroup[] = [
 /** Du plus récent au plus ancien : la première entrée est mise en avant. */
 export const timeline: TimelineEntry[] = [
   {
+    id: 'epsi',
+    period: 'Depuis 2026',
+    title: 'Formation en informatique',
+    organization: 'EPSI',
+    location: 'Bordeaux',
+    description:
+      "Projets menés en équipe sur des cas concrets, comme l'application de coaching santé PULSE.",
+  },
+  {
     id: 'stage-smatis',
     period: 'Janv. – févr. 2026',
     title: 'Stage de développement (BTS SIO, 2e année)',
@@ -170,6 +179,8 @@ export const timeline: TimelineEntry[] = [
     id: 'bts-sio',
     period: '2024 – 2026',
     title: 'BTS SIO option SLAM',
+    organization: 'Lycée Élie Vinet',
+    location: 'Barbezieux',
     description:
       'Solutions logicielles et applications métiers : développement web et mobile, bases de données, gestion de projet.',
   },

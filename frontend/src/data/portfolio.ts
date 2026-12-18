@@ -1,9 +1,6 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
 // et des informations données par Matéo.
-// TODO avant la mise en ligne :
-// - années du BTS (2024 – 2026) et entrée à l'EPSI (2026) : déduites des stages, à confirmer ;
-// - intitulé exact de la formation suivie à l'EPSI ;
-// - photo et captures des projets.
+// TODO avant la mise en ligne : photo et captures des projets.
 
 export type ImageAsset = {
   src: string
@@ -151,7 +148,7 @@ export const timeline: TimelineEntry[] = [
   {
     id: 'epsi',
     period: 'Depuis 2026',
-    title: 'Formation en informatique',
+    title: "Bachelor Concepteur Développeur d'Applications",
     organization: 'EPSI',
     location: 'Bordeaux',
     description:

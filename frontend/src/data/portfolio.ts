@@ -56,7 +56,7 @@ export type TimelineEntry = {
 
 export const profile: Profile = {
   name: 'Matéo DEGUIL',
-  role: "Développeur d'applications",
+  role: 'Développeur full-stack',
   pitch:
     "Je conçois et développe des applications web, mobiles et métiers, de l'interface jusqu'à la base de données.",
   about:

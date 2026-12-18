@@ -88,7 +88,7 @@ portfolio/
 
 ## Modifier le contenu
 
-Tout le texte du site (profil, projets, compétences, parcours, liens) est dans [`frontend/src/data/portfolio.ts`](frontend/src/data/portfolio.ts). Le contenu actuel est **fictif**, sauf le nom.
+Tout le texte du site (profil, projets, compétences, parcours, liens) est dans [`frontend/src/data/portfolio.ts`](frontend/src/data/portfolio.ts). Le contenu est tiré des dépôts GitHub et de l'ancien portfolio de BTS ; les points encore à compléter sont listés en tête du fichier (`TODO`).
 
 ## Maquettes
 

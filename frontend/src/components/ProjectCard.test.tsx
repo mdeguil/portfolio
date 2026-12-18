@@ -34,6 +34,16 @@ describe('ProjectCard', () => {
     }
   })
 
+  it('utilise le libellé « Site » quand le projet le demande', () => {
+    render(
+      <ProjectCard
+        project={{ ...baseProject, demoUrl: 'https://example.com', demoLabel: 'Site' }}
+      />,
+    )
+    expect(screen.getByRole('link', { name: 'Site de Mon Projet' })).toHaveTextContent('Site')
+    expect(screen.queryByRole('link', { name: /Démo/ })).not.toBeInTheDocument()
+  })
+
   it("n'affiche aucun lien quand le projet n'en a pas", () => {
     render(<ProjectCard project={baseProject} />)
     expect(screen.queryByRole('link')).not.toBeInTheDocument()

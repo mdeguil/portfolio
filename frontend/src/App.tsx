@@ -15,7 +15,7 @@ export function App() {
       <main className="flex-1">
         <Hero profile={profile} />
         <About profile={profile} />
-        <Projects projects={projects} />
+        <Projects projects={projects} githubUrl={profile.githubUrl} />
         <Skills groups={skillGroups} />
         <Timeline entries={timeline} />
         <Contact profile={profile} />

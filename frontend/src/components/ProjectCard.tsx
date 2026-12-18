@@ -9,6 +9,7 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const hasLinks = Boolean(project.repoUrl || project.demoUrl)
+  const demoLabel = project.demoLabel ?? 'Démo'
 
   return (
     <article className="flex h-full flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-container transition-colors duration-150 ease-out hover:border-outline-strong">
@@ -33,7 +34,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="flex flex-col gap-3 p-5 md:p-6">
           <h3 className="text-title-md text-on-surface">{project.title}</h3>
-          <p className="line-clamp-2 text-body-md text-on-surface-muted">{project.description}</p>
+          <p className="text-body-md text-on-surface-muted">{project.description}</p>
           <ul aria-label="Technologies" className="flex flex-wrap gap-2 pt-1">
             {project.tags.map((tag) => (
               <li key={tag}>
@@ -63,10 +64,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Démo de ${project.title}`}
+              aria-label={`${demoLabel} de ${project.title}`}
               className="inline-flex min-h-11 items-center gap-1.5 text-label-md text-primary transition-opacity duration-150 ease-out hover:opacity-80"
             >
-              Démo
+              {demoLabel}
               <ExternalLinkIcon className="h-4 w-4 shrink-0" />
             </a>
           )}

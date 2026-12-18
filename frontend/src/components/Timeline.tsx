@@ -11,6 +11,7 @@ export function Timeline({ entries }: TimelineProps) {
       <ol className="relative ml-2 flex flex-col gap-8 border-l border-outline md:gap-10">
         {entries.map((entry, index) => {
           const isLatest = index === 0
+          const place = [entry.organization, entry.location].filter(Boolean).join(' · ')
 
           return (
             <li key={entry.id} className="relative pl-6 md:pl-8">
@@ -25,9 +26,7 @@ export function Timeline({ entries }: TimelineProps) {
                   {entry.period}
                 </p>
                 <h3 className="text-title-md text-on-surface">{entry.title}</h3>
-                <p className="text-label-md text-on-surface-muted">
-                  {entry.organization} · {entry.location}
-                </p>
+                {place && <p className="text-label-md text-on-surface-muted">{place}</p>}
                 <p className="pt-1 text-body-md text-on-surface-muted">{entry.description}</p>
               </div>
             </li>

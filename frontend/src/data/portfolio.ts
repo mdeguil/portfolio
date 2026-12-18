@@ -1,6 +1,9 @@
-// Contenu du portfolio.
-// TODO : contenu FICTIF (sauf le nom) repris des maquettes Stitch (docs/maquettes/), à remplacer
-// par les vraies informations avant toute mise en ligne.
+// Contenu du portfolio, tiré des dépôts GitHub de mdeguil et de l'ancien portfolio de BTS.
+// TODO avant la mise en ligne :
+// - e-mail de contact (encore fictif) ;
+// - localisation et années du BTS : déduites des stages, à confirmer ;
+// - établissement du BTS et formation actuelle : inconnus ;
+// - photo et captures des projets.
 
 export type ImageAsset = {
   src: string
@@ -33,6 +36,8 @@ export type Project = {
   tags: string[]
   repoUrl?: string
   demoUrl?: string
+  /** Libellé du lien `demoUrl` : « Démo » par défaut, « Site » pour un site de présentation. */
+  demoLabel?: 'Démo' | 'Site'
   /** Sans image, un encart avec le titre du projet est affiché. */
   image?: ImageAsset
 }
@@ -47,123 +52,125 @@ export type TimelineEntry = {
   id: string
   period: string
   title: string
-  organization: string
-  location: string
+  organization?: string
+  location?: string
   description: string
 }
 
 export const profile: Profile = {
   name: 'Matéo DEGUIL',
-  role: 'Développeur full-stack',
+  role: "Développeur d'applications",
   pitch:
-    "Je conçois et développe des applications web rapides, accessibles et maintenables, du front-end jusqu'aux APIs.",
+    "Je conçois et développe des applications web, mobiles et métiers, de l'interface jusqu'à la base de données.",
   about:
-    "Passionné par l'architecture web moderne et le code propre, je transforme des besoins concrets en interfaces fluides et en services backend fiables. Après deux ans de formation pratique et d'expériences en agence et en studio, je maîtrise l'écosystème TypeScript de bout en bout et j'accorde une attention particulière à l'accessibilité ainsi qu'aux performances.",
+    "Formé au BTS SIO option SLAM (solutions logicielles et applications métiers), je développe des applications de toutes sortes : outils web et API, application Android, jeu vidéo avec Unity, scripts Python. En stage, j'ai conçu des applications métiers pour la CPAM de la Charente et pour La Smatis. À côté, je mène mes propres projets de bout en bout, comme Mura, un outil de gestion de projet que l'on installe sur son serveur. J'accorde une grande place à la qualité : tests, relecture du code et documentation.",
   facts: [
-    { label: 'Localisation', value: 'Lyon, France' },
-    { label: 'Disponibilité', value: 'Immédiate' },
-    { label: 'Recherche', value: 'CDI / Alternance Full-Stack' },
+    { label: 'Localisation', value: 'Angoulême, France' },
+    { label: 'Formation', value: 'BTS SIO option SLAM' },
+    { label: 'Domaines', value: 'Web · Mobile · Logiciel' },
   ],
   contactPitch:
     'Vous cherchez un développeur motivé pour rejoindre votre équipe ou échanger sur un projet ? Écrivez-moi directement.',
   email: 'contact@example.fr',
-  githubUrl: 'https://github.com/',
-  linkedinUrl: 'https://www.linkedin.com/',
+  githubUrl: 'https://github.com/mdeguil',
+  linkedinUrl: 'https://www.linkedin.com/in/mat%C3%A9o-deguil-82716432b/',
 }
 
 export const projects: Project[] = [
   {
-    id: 'flowtask',
-    title: 'FlowTask',
+    id: 'mura',
+    title: 'Mura',
     description:
-      'Application de gestion de tâches collaboratives en temps réel avec tableaux Kanban et notifications.',
-    tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    repoUrl: 'https://github.com/',
-    demoUrl: 'https://flowtask.example.fr',
+      "Outil de gestion de projet à installer sur son propre serveur : tâches, planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais.",
+    tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker'],
+    repoUrl: 'https://github.com/mdeguil/mura',
+    demoUrl: 'https://mura.novadev-studio.fr',
+    demoLabel: 'Site',
   },
   {
-    id: 'meteopulse',
-    title: 'MétéoPulse',
+    id: 'pulse',
+    title: 'PULSE',
     description:
-      'Tableau de bord météorologique interactif avec prévisions horaires, courbes thermiques et géolocalisation.',
-    tags: ['React', 'Tailwind CSS', 'Vite', 'API REST'],
-    repoUrl: 'https://github.com/',
-    demoUrl: 'https://meteopulse.example.fr',
+      "Application de coaching santé réalisée en équipe de cinq : défis, objectifs et suivi de progression, avec une API REST et une interface web.",
+    tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
+    repoUrl: 'https://github.com/mdeguil/PULSE-Backend',
   },
   {
-    id: 'devnotes',
-    title: 'DevNotes',
+    id: 'echappee',
+    title: 'Echappee',
     description:
-      'Éditeur de notes techniques en Markdown avec coloration syntaxique, tags et recherche instantanée.',
-    tags: ['Next.js', 'TypeScript', 'Prisma', 'SQLite'],
-    repoUrl: 'https://github.com/',
-    demoUrl: 'https://devnotes.example.fr',
+      'Application Android qui génère des itinéraires touristiques personnalisés en Charente, appuyée sur sa propre API.',
+    tags: ['Android', 'Java', 'Symfony', 'MySQL'],
+    repoUrl: 'https://github.com/mdeguil/Echappee',
   },
   {
-    id: 'budgetclair',
-    title: 'BudgetClair',
+    id: 'nutrix',
+    title: 'NUTRIX',
     description:
-      'Outil de suivi de dépenses personnelles avec catégorisation automatique et bilans mensuels clairs.',
-    tags: ['React', 'Node.js', 'Express', 'Tailwind CSS'],
-    repoUrl: 'https://github.com/',
-    demoUrl: 'https://budgetclair.example.fr',
+      "API de planification alimentaire pour un habitat isolé : besoins nutritionnels de l'équipage, autonomie des stocks, prévisions et planning des repas.",
+    tags: ['PHP', 'Symfony', 'API Platform', 'JWT'],
+  },
+  {
+    id: 'first-game',
+    title: 'FirstGame',
+    description:
+      "Jeu de plateforme en 2D pour découvrir Unity et le C# : déplacements, ennemis, objets à ramasser et points de sauvegarde.",
+    tags: ['C#', 'Unity'],
+    repoUrl: 'https://github.com/mdeguil/FirstGame',
+  },
+  {
+    id: 'file-manager',
+    title: 'File Manager',
+    description:
+      "Exercice de refactorisation d'un gestionnaire de fichiers en console fourni non testable : tests unitaires, couverture de code et tests de mutation (70 mutants, tous éliminés).",
+    tags: ['Python', 'pytest', 'cosmic-ray'],
+    repoUrl: 'https://github.com/mdeguil/fmgr',
   },
 ]
 
 export const skillGroups: SkillGroup[] = [
   {
-    id: 'frontend',
-    title: 'Frontend',
-    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'HTML5 / CSS3', 'JavaScript ES6+'],
+    id: 'langages',
+    title: 'Langages',
+    skills: ['Java', 'TypeScript', 'PHP', 'Python', 'C#', 'SQL'],
   },
   {
-    id: 'backend',
-    title: 'Backend',
-    skills: ['Node.js', 'Express', 'PostgreSQL', 'Prisma', 'API REST', 'SQL'],
+    id: 'frameworks-plateformes',
+    title: 'Frameworks et plateformes',
+    skills: ['Spring Boot', 'React', 'Symfony', 'API Platform', 'Node.js / Express', 'Android', 'Unity'],
   },
   {
     id: 'outils',
     title: 'Outils',
-    skills: ['Git & GitHub', 'Docker', 'Vite', 'Figma', 'VS Code', 'Jest'],
+    skills: ['Git & GitHub', 'GitHub Actions', 'Docker', 'PostgreSQL', 'MySQL', 'JUnit', 'Vitest', 'pytest'],
   },
 ]
 
 /** Du plus récent au plus ancien : la première entrée est mise en avant. */
 export const timeline: TimelineEntry[] = [
   {
-    id: 'stage-confluence',
-    period: '2025 – 2026',
-    title: 'Développeur Full-Stack Junior (Stage)',
-    organization: 'Studio Web Confluence',
-    location: 'Lyon',
+    id: 'stage-smatis',
+    period: 'Janv. – févr. 2026',
+    title: 'Stage de développement (BTS SIO, 2e année)',
+    organization: 'La Smatis',
+    location: 'Angoulême',
     description:
-      "Développement de fonctionnalités React et maintenance d'APIs Node.js pour des applications clients PME.",
+      "Application web de gestion des appels à venir (adhérents et prospects) et des horaires des services, avec tableau de bord statistique et export Excel, puis ajout de la vidéo au fil d'actualités.",
   },
   {
-    id: 'rncp-cda',
-    period: '2024 – 2025',
-    title: "Titre RNCP Concepteur Développeur d'Applications",
-    organization: 'Wild Code School',
-    location: 'Lyon',
+    id: 'stage-cpam',
+    period: 'Mai – juin 2025',
+    title: 'Stage de développement (BTS SIO, 1re année)',
+    organization: 'CPAM de la Charente',
+    location: 'Angoulême',
     description:
-      'Formation intensive axée sur TypeScript, React, Node.js, bases de données SQL et méthodes agiles.',
+      'Application de gestion des ordres de mission : formulaire de demande, gestion des rôles, génération de documents PDF et recherche des communes par API REST.',
   },
   {
-    id: 'alternance-hexagone',
-    period: '2023 – 2024',
-    title: 'Intégrateur Web (Alternance)',
-    organization: 'Agence Hexagone',
-    location: 'Villeurbanne',
+    id: 'bts-sio',
+    period: '2024 – 2026',
+    title: 'BTS SIO option SLAM',
     description:
-      'Intégration de maquettes responsives, optimisation des performances front-end et conformité WCAG.',
-  },
-  {
-    id: 'dut-mmi',
-    period: '2021 – 2023',
-    title: "DUT Métiers du Multimédia et de l'Internet",
-    organization: 'IUT Lyon 1',
-    location: 'Villeurbanne',
-    description:
-      "Bases solides en développement web, algorithmique, design d'interface et gestion de projet numérique.",
+      'Solutions logicielles et applications métiers : développement web et mobile, bases de données, gestion de projet.',
   },
 ]

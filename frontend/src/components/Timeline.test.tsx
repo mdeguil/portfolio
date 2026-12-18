@@ -34,4 +34,17 @@ describe('Timeline', () => {
     expect(screen.getByText('2025 – 2026')).toHaveClass('text-primary')
     expect(screen.getByText('2023 – 2024')).not.toHaveClass('text-primary')
   })
+
+  it("n'affiche pas de séparateur quand l'organisme ou le lieu manque", () => {
+    render(
+      <Timeline
+        entries={[
+          { id: 'sans-lieu', period: '2024', title: 'Formation', organization: 'École', description: '.' },
+          { id: 'sans-rien', period: '2023', title: 'Autre', description: '.' },
+        ]}
+      />,
+    )
+    expect(screen.getByText('École')).toBeInTheDocument()
+    expect(screen.queryByText(/·/)).not.toBeInTheDocument()
+  })
 })

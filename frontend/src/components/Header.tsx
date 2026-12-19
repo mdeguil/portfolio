@@ -18,6 +18,12 @@ const linkStateClasses = {
   idle: 'text-on-surface-muted hover:text-primary',
 } as const
 
+// Soulignement cyan qui se déroule depuis la gauche (navigation desktop).
+const underlineStateClasses = {
+  active: 'after:scale-x-100',
+  idle: 'after:scale-x-0 hover:after:scale-x-100',
+} as const
+
 type HeaderProps = {
   name: string
 }
@@ -43,7 +49,7 @@ export function Header({ name }: HeaderProps) {
                 <a
                   href={link.href}
                   aria-current={activeId === link.href.slice(1) ? 'location' : undefined}
-                  className={`text-label-md transition-colors duration-150 ease-out ${linkStateClasses[activeId === link.href.slice(1) ? 'active' : 'idle']}`}
+                  className={`relative text-label-md transition-colors duration-150 ease-out after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-left after:bg-primary motion-safe:after:transition-transform motion-safe:after:duration-300 motion-safe:after:ease-out ${linkStateClasses[activeId === link.href.slice(1) ? 'active' : 'idle']} ${underlineStateClasses[activeId === link.href.slice(1) ? 'active' : 'idle']}`}
                 >
                   {link.label}
                 </a>
@@ -85,6 +91,12 @@ export function Header({ name }: HeaderProps) {
           ))}
         </ul>
       </nav>
+
+      {/* Progression de la lecture, sur la bordure basse de l'en-tête. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-primary print:hidden motion-safe:animate-scroll-progress"
+      />
     </header>
   )
 }

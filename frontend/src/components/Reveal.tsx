@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useInView } from '../hooks/useInView.ts'
 
-type RevealDelay = 0 | 1 | 2
+export type RevealDelay = 0 | 1 | 2
 
 type RevealProps = {
   children: ReactNode

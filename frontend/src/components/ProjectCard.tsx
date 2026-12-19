@@ -1,4 +1,5 @@
 import type { Project } from '../data/portfolio.ts'
+import { trackPointer } from '../utils/trackPointer.ts'
 import { Chip } from './Chip.tsx'
 import { ExternalLinkIcon } from './icons/ExternalLinkIcon.tsx'
 import { GitHubIcon } from './icons/GitHubIcon.tsx'
@@ -12,15 +13,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const demoLabel = project.demoLabel ?? 'Démo'
 
   return (
-    <article className="flex h-full flex-col justify-between overflow-hidden rounded-lg border border-outline bg-surface-container transition duration-150 ease-out hover:border-outline-strong motion-safe:hover:-translate-y-1">
+    <article
+      onPointerMove={trackPointer}
+      className="group relative flex h-full flex-col justify-between rounded-lg border border-outline bg-surface-container transition duration-150 ease-out hover:border-outline-strong motion-safe:hover:-translate-y-1"
+    >
       <div>
-        <div className="aspect-video w-full overflow-hidden border-b border-outline bg-surface">
+        {/* La carte ne rogne pas son contenu (le halo déborde sur sa bordure) : l'image se rogne elle-même, au rayon intérieur de la carte (rayon moins la bordure). */}
+        <div className="aspect-video w-full overflow-hidden rounded-t-[calc(var(--radius-lg)-1px)] border-b border-outline bg-surface">
           {project.image ? (
             <img
               src={project.image.src}
               alt={project.image.alt}
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"
             />
           ) : (
             <div
@@ -73,6 +78,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
         </footer>
       )}
+
+      {/* Halo qui suit la souris : léger dans la carte, plus marqué sur la bordure. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-spotlight opacity-0 transition-opacity duration-300 print:hidden motion-safe:group-hover:opacity-100"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px rounded-[inherit] border-spotlight opacity-0 transition-opacity duration-300 print:hidden motion-safe:group-hover:opacity-100"
+      />
     </article>
   )
 }

@@ -1,6 +1,12 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
 // et des informations données par Matéo.
-// TODO avant la mise en ligne : photo et captures des projets.
+// Images : portrait et captures repris de l'ancien portfolio de BTS et du site de Mura.
+// TODO : captures de PULSE, NUTRIX et File Manager (encart avec le titre en attendant).
+
+import echappeeImage from '../assets/projets/echappee.webp'
+import firstGameImage from '../assets/projets/firstgame.webp'
+import muraImage from '../assets/projets/mura.webp'
+import profilePhoto from '../assets/photo-profil.webp'
 
 export type ImageAsset = {
   src: string
@@ -71,6 +77,7 @@ export const profile: Profile = {
   email: 'deguil.mateo@gmail.com',
   githubUrl: 'https://github.com/mdeguil',
   linkedinUrl: 'https://www.linkedin.com/in/mat%C3%A9o-deguil-82716432b/',
+  photo: { src: profilePhoto, alt: 'Portrait illustré de Matéo DEGUIL' },
 }
 
 export const projects: Project[] = [
@@ -83,6 +90,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/mdeguil/mura',
     demoUrl: 'https://mura.novadev-studio.fr',
     demoLabel: 'Site',
+    image: { src: muraImage, alt: 'Tableau des tâches de Mura, classées par statut' },
   },
   {
     id: 'pulse',
@@ -99,6 +107,10 @@ export const projects: Project[] = [
       'Application Android qui génère des itinéraires touristiques personnalisés en Charente, appuyée sur sa propre API.',
     tags: ['Android', 'Java', 'Symfony', 'MySQL'],
     repoUrl: 'https://github.com/mdeguil/Echappee',
+    image: {
+      src: echappeeImage,
+      alt: "Trois écrans d'Echappee : liste des lieux, création d'un itinéraire et itinéraire tracé sur la carte",
+    },
   },
   {
     id: 'nutrix',
@@ -114,6 +126,7 @@ export const projects: Project[] = [
       "Jeu de plateforme en 2D pour découvrir Unity et le C# : déplacements, ennemis, objets à ramasser et points de sauvegarde.",
     tags: ['C#', 'Unity'],
     repoUrl: 'https://github.com/mdeguil/FirstGame',
+    image: { src: firstGameImage, alt: 'Niveau de FirstGame : le personnage entre un drapeau et une porte' },
   },
   {
     id: 'file-manager',

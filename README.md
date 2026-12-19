@@ -78,8 +78,10 @@ portfolio/
     ├── src/
     │   ├── main.tsx     # Point d'entrée React
     │   ├── App.tsx      # Assemble les sections de la page
+    │   ├── assets/      # Portrait et captures des projets (WebP)
     │   ├── components/  # Sections et éléments d'interface
     │   ├── data/        # Contenu du portfolio (portfolio.ts)
+    │   ├── hooks/       # Animations au défilement, section en cours
     │   ├── index.css    # Import de Tailwind et styles globaux
     │   └── test/        # Configuration des tests
     ├── vite.config.ts   # Config Vite, Tailwind et Vitest

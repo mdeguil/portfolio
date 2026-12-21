@@ -67,6 +67,96 @@
   }
 }
 
+/* Effets liés au défilement (scroll-driven animations). Sans prise en charge du navigateur,
+   l'élément garde son échelle de départ (0) et reste invisible : l'effet disparaît, sans casse. */
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes grow-y {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+/* Barre de progression de la lecture, calée sur le défilement de la page. */
+@utility animate-scroll-progress {
+  @supports (animation-timeline: scroll()) {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Ligne du parcours qui se remplit quand le milieu de la fenêtre la traverse. */
+@utility animate-timeline-fill {
+  @supports (animation-timeline: view()) {
+    animation: grow-y linear both;
+    animation-timeline: view(block 50% 50%);
+  }
+}
+
+/* Halo qui suit le pointeur : --pointer-x / --pointer-y posés par `trackPointer`. */
+@utility bg-spotlight {
+  background-image: radial-gradient(
+    var(--spotlight-size, 22rem) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    color-mix(in oklab, var(--color-primary) 9%, transparent),
+    transparent 70%
+  );
+}
+
+/* Même halo, limité à la bordure de 1px de l'élément. */
+@utility border-spotlight {
+  padding: 1px;
+  background-image: radial-gradient(
+    var(--spotlight-size, 16rem) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    color-mix(in oklab, var(--color-primary) 70%, transparent),
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Inclinaison 3D vers le pointeur (--pointer-px / --pointer-py posés par `trackPointer`).
+   Les enfants en `translate-z-*` dans un parent `transform-3d` semblent flotter devant. */
+@utility tilt-3d {
+  transform: perspective(60rem) rotateX(calc((0.5 - var(--pointer-py, 0.5)) * 9deg))
+    rotateY(calc((var(--pointer-px, 0.5) - 0.5) * 11deg));
+}
+
+/* Quadrillage discret du haut de page, estompé vers les bords. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-color, var(--color-outline)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color, var(--color-outline)) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 40%, #000 20%, transparent 75%);
+}
+
+/* Quadrillage cyan visible seulement autour du pointeur. */
+@utility bg-grid-spotlight {
+  --grid-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  background-position: center top;
+  mask-image: radial-gradient(
+    14rem circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    #000,
+    transparent 75%
+  );
+}
+
 @layer base {
   body {
     background-color: var(--color-surface);

@@ -14,9 +14,10 @@ function quantize(value: number) {
 }
 
 /**
- * Transforme une image en sprite de `size`×`size` pixels dans `canvas` : réduction, couleurs limitées,
- * transparence franche et contour sombre. À afficher agrandi avec `image-rendering: pixelated`.
- * Renvoie `false` si le canvas 2D est indisponible.
+ * Transforme une image en sprite de `size`×`size` pixels dans `canvas` : recadrage carré au centre, réduction,
+ * couleurs limitées, transparence franche et contour sombre. À afficher agrandi avec `image-rendering: pixelated`.
+ * Renvoie `false` si le sprite ne peut pas être dessiné : canvas 2D indisponible, ou image d'un autre domaine
+ * dont le navigateur interdit la lecture des pixels.
  */
 export function drawPixelSprite(canvas: HTMLCanvasElement, image: HTMLImageElement, size: number) {
   const context = canvas.getContext('2d', { willReadFrequently: true })
@@ -27,9 +28,20 @@ export function drawPixelSprite(canvas: HTMLCanvasElement, image: HTMLImageEleme
   context.imageSmoothingEnabled = true
   context.imageSmoothingQuality = 'high'
   context.clearRect(0, 0, size, size)
-  context.drawImage(image, 0, 0, size, size)
+  // Carré central de l'image : un portrait qui n'est pas carré n'est pas déformé.
+  const side = Math.min(image.naturalWidth, image.naturalHeight)
+  // Image sans dimensions (SVG sans taille propre) : rien à dessiner, l'illustration reste affichée.
+  if (side === 0) return false
+  const sourceX = (image.naturalWidth - side) / 2
+  const sourceY = (image.naturalHeight - side) / 2
+  context.drawImage(image, sourceX, sourceY, side, side, 0, 0, size, size)
 
-  const frame = context.getImageData(0, 0, size, size)
+  let frame: ImageData
+  try {
+    frame = context.getImageData(0, 0, size, size)
+  } catch {
+    return false
+  }
   const { data } = frame
   const isOpaque = new Uint8Array(size * size)
 

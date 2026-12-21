@@ -70,7 +70,7 @@ Toutes les commandes se lancent depuis `frontend/`.
 ```text
 portfolio/
 ├── CLAUDE.md            # Contexte du projet pour les agents IA
-├── docs/maquettes/      # Maquettes Stitch (captures, design system)
+├── docs/maquettes/      # Maquettes Stitch de la première version (historique)
 └── frontend/            # Application React
     ├── CLAUDE.md        # Conventions du frontend
     ├── index.html       # Page HTML d'entrée
@@ -81,8 +81,9 @@ portfolio/
     │   ├── assets/      # Portrait et captures des projets (WebP)
     │   ├── components/  # Sections et éléments d'interface
     │   ├── data/        # Contenu du portfolio (portfolio.ts)
-    │   ├── hooks/       # Animations au défilement, section en cours
-    │   ├── index.css    # Import de Tailwind et styles globaux
+    │   ├── hooks/       # Animations au défilement, section en cours, son
+    │   ├── utils/       # Effets sonores, conversion du portrait en pixel art
+    │   ├── index.css    # Polices, Tailwind, tokens et utilitaires pixel
     │   └── test/        # Configuration des tests
     ├── vite.config.ts   # Config Vite, Tailwind et Vitest
     └── package.json
@@ -92,9 +93,11 @@ portfolio/
 
 Tout le texte du site (profil, projets, compétences, parcours, liens) est dans [`frontend/src/data/portfolio.ts`](frontend/src/data/portfolio.ts). Le contenu est tiré des dépôts GitHub et de l'ancien portfolio de BTS ; les points encore à compléter sont listés en tête du fichier (`TODO`).
 
-## Maquettes
+## Design
 
-Les maquettes desktop et mobile sont dans [`docs/maquettes/`](docs/maquettes/README.md).
+Le site a un thème « jeu vidéo en pixel art » : écran de sélection du personnage devant un crépuscule, portrait converti en sprite, sections présentées comme une fiche perso, des quêtes, un inventaire et une progression en niveaux. Couleurs, polices et règles sont décrites dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md) (section « Design »).
+
+Les maquettes Stitch de la première version restent dans [`docs/maquettes/`](docs/maquettes/README.md), pour l'historique.
 
 ## Conventions
 

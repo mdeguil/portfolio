@@ -1,8 +1,14 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { setSoundEnabled } from '../utils/sound.ts'
 import { Header } from './Header.tsx'
 
 describe('Header', () => {
+  afterEach(() => {
+    setSoundEnabled(false)
+    window.localStorage.clear()
+  })
+
   it('garde le menu mobile fermé au départ', () => {
     render(<Header name="Jeanne Dupont" />)
     expect(screen.getByRole('button', { name: 'Ouvrir le menu de navigation' })).toHaveAttribute(
@@ -34,6 +40,19 @@ describe('Header', () => {
     await user.click(within(mobileNav).getByRole('link', { name: 'Projets' }))
 
     expect(screen.queryByRole('navigation', { name: 'Navigation mobile' })).not.toBeInTheDocument()
+  })
+
+  it('active puis coupe les effets sonores, coupés au départ', async () => {
+    const user = userEvent.setup()
+    render(<Header name="Jeanne Dupont" />)
+    const toggle = screen.getByRole('button', { name: 'Effets sonores' })
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
   })
 
   describe('section en cours', () => {

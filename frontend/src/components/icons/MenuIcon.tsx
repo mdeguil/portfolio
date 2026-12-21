@@ -1,20 +1,18 @@
 type IconProps = { className?: string }
 
+/** Icône pixel (grille de 12) : à afficher à 24px pour des pixels nets. */
 export function MenuIcon({ className }: IconProps) {
   return (
     <svg
       className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      viewBox="0 0 12 12"
+      fill="currentColor"
+      shapeRendering="crispEdges"
       aria-hidden="true"
     >
-      <line x1="4" y1="6" x2="20" y2="6" />
-      <line x1="4" y1="12" x2="20" y2="12" />
-      <line x1="4" y1="18" x2="20" y2="18" />
+      <rect x="1" y="2" width="10" height="2" />
+      <rect x="1" y="5" width="10" height="2" />
+      <rect x="1" y="8" width="10" height="2" />
     </svg>
   )
 }

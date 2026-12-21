@@ -1,65 +1,118 @@
 import type { Project } from '../data/portfolio.ts'
-import { trackPointer } from '../utils/trackPointer.ts'
 import { Chip } from './Chip.tsx'
 import { ExternalLinkIcon } from './icons/ExternalLinkIcon.tsx'
 import { GitHubIcon } from './icons/GitHubIcon.tsx'
 
+/** `main` : quête principale (projet phare) ; `side` : quête annexe. */
+export type QuestKind = 'main' | 'side'
+
+/** `wide` : capture à gauche du texte à partir de `md:` ; `stacked` : capture au-dessus. */
+export type ProjectCardLayout = 'wide' | 'stacked'
+
+/** Couleur de l'encart des projets sans capture, choisie selon leur position pour varier. */
+export type PlaceholderTone = 0 | 1 | 2
+
 type ProjectCardProps = {
   project: Project
+  quest?: QuestKind
+  layout?: ProjectCardLayout
+  placeholderTone?: PlaceholderTone
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+const kickerLabels: Record<QuestKind, string> = {
+  main: 'Quête principale',
+  side: 'Quête annexe',
+}
+
+const titleClasses: Record<QuestKind, string> = {
+  main: 'text-headline-md',
+  side: 'text-title-lg',
+}
+
+const layoutClasses: Record<ProjectCardLayout, string> = {
+  wide: 'flex flex-col md:grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]',
+  stacked: 'flex flex-col',
+}
+
+// En mise en page large, la capture prend la hauteur du texte : cadrage en haut à gauche, là où sont les titres.
+const mediaClasses: Record<ProjectCardLayout, string> = {
+  wide: 'aspect-video border-b-4 border-ink md:aspect-auto md:h-full md:min-h-72 md:border-r-4 md:border-b-0',
+  stacked: 'aspect-video border-b-4 border-ink',
+}
+
+const imageClasses: Record<ProjectCardLayout, string> = {
+  wide: 'object-cover object-left-top',
+  stacked: 'object-cover',
+}
+
+const bodyClasses: Record<ProjectCardLayout, string> = {
+  wide: 'gap-4 p-6 md:justify-center md:p-10',
+  stacked: 'gap-3 p-5 md:p-6',
+}
+
+const placeholderClasses: Record<PlaceholderTone, string> = {
+  0: 'text-progress [--dither:var(--color-dusk-2)]',
+  1: 'text-accent [--dither:var(--color-dusk-3)]',
+  2: 'text-primary [--dither:var(--color-dusk-1)]',
+}
+
+// Couleur de bordure fixée : sinon les liens hériteraient de la bordure jaune de la carte survolée.
+const linkClasses =
+  'inline-flex min-h-11 items-center gap-2 bg-surface-slot px-4 pt-2 pb-2.5 font-display text-label-lg pixel-border [--pixel-border:var(--color-ink)] transition-colors duration-100'
+
+/** Carte de projet présentée comme une quête : capture, description, technologies et liens. */
+export function ProjectCard({
+  project,
+  quest = 'side',
+  layout = 'stacked',
+  placeholderTone = 0,
+}: ProjectCardProps) {
   const hasLinks = Boolean(project.repoUrl || project.demoUrl)
   const demoLabel = project.demoLabel ?? 'Démo'
 
   return (
-    // Le survol est détecté par ce conteneur fixe, pas par la carte qui s'incline : sinon, près d'un bord,
-    // la carte pourrait s'écarter de la souris, perdre le survol, se redresser et osciller.
-    <div onPointerMove={trackPointer} className="group h-full">
-      <article className="relative flex h-full flex-col justify-between rounded-lg border border-outline bg-surface-container transition duration-200 ease-out transform-3d group-hover:border-outline-strong motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:tilt-3d">
-        {/* Plans en profondeur : au survol, le texte puis les liens avancent devant la capture. */}
-        <div className="transform-3d">
-          {/* La carte ne rogne pas son contenu (le halo déborde sur sa bordure) : l'image se rogne elle-même, au rayon intérieur de la carte (rayon moins la bordure). */}
-          <div className="aspect-video w-full overflow-hidden rounded-t-[calc(var(--radius-lg)-1px)] border-b border-outline bg-surface">
-            {project.image ? (
-              <img
-                src={project.image.src}
-                alt={project.image.alt}
-                loading="lazy"
-                className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="flex h-full w-full items-center justify-center text-headline-md text-outline-strong"
-              >
-                {project.title}
-              </div>
-            )}
+    <article
+      className={`h-full bg-surface-panel pixel-panel transition-transform duration-150 ease-[steps(2,end)] hover:[--pixel-border:var(--color-primary)] motion-safe:hover:-translate-y-1 ${layoutClasses[layout]}`}
+    >
+      <div className={`overflow-hidden bg-surface-slot ${mediaClasses[layout]}`}>
+        {project.image ? (
+          <img
+            src={project.image.src}
+            alt={project.image.alt}
+            loading="lazy"
+            className={`h-full w-full ${imageClasses[layout]}`}
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className={`flex h-full w-full items-center justify-center bg-dither p-6 font-display text-headline-md text-center [text-shadow:4px_4px_0_var(--color-ink)] ${placeholderClasses[placeholderTone]}`}
+          >
+            {project.title}
           </div>
+        )}
+      </div>
 
-          <div className="flex flex-col gap-3 p-5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:translate-z-6 md:p-6">
-            <h3 className="text-title-md text-on-surface">{project.title}</h3>
-            <p className="text-body-md text-on-surface-muted">{project.description}</p>
-            <ul aria-label="Technologies" className="flex flex-wrap gap-2 pt-1">
-              {project.tags.map((tag) => (
-                <li key={tag}>
-                  <Chip label={tag} size="sm" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <div className={`flex flex-1 flex-col ${bodyClasses[layout]}`}>
+        <p className="font-pixel text-pixel-sm text-primary uppercase">{kickerLabels[quest]}</p>
+        <h3 className={`font-display text-on-surface ${titleClasses[quest]}`}>{project.title}</h3>
+        <p className="text-body-md text-pretty text-on-surface-muted">{project.description}</p>
+        <ul aria-label="Technologies" className="flex flex-wrap gap-3 pt-2">
+          {project.tags.map((tag) => (
+            <li key={tag}>
+              <Chip label={tag} />
+            </li>
+          ))}
+        </ul>
 
         {hasLinks && (
-          <footer className="flex items-center gap-6 px-5 pt-1 pb-5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:translate-z-10 md:px-6 md:pt-2 md:pb-6">
+          <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
             {project.repoUrl && (
               <a
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Code source de ${project.title}`}
-                className="inline-flex min-h-11 items-center gap-2 text-label-md text-on-surface transition-colors duration-150 ease-out hover:text-primary"
+                className={`${linkClasses} text-on-surface hover:text-primary`}
               >
                 <GitHubIcon className="h-4 w-4 shrink-0" />
                 Code
@@ -71,25 +124,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${demoLabel} de ${project.title}`}
-                className="inline-flex min-h-11 items-center gap-1.5 text-label-md text-primary transition-opacity duration-150 ease-out hover:opacity-80"
+                className={`${linkClasses} text-primary hover:text-on-surface`}
               >
                 {demoLabel}
-                <ExternalLinkIcon className="h-4 w-4 shrink-0" />
+                <ExternalLinkIcon className="h-3 w-3 shrink-0" />
               </a>
             )}
-          </footer>
+          </div>
         )}
-
-        {/* Halo qui suit la souris : léger dans la carte, plus marqué sur la bordure. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] bg-spotlight opacity-0 transition-opacity duration-300 print:hidden motion-safe:group-hover:opacity-100"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-[inherit] border-spotlight opacity-0 transition-opacity duration-300 print:hidden motion-safe:group-hover:opacity-100"
-        />
-      </article>
-    </div>
+      </div>
+    </article>
   )
 }

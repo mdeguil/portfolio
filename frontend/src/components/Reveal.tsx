@@ -22,14 +22,14 @@ const delayClasses: Record<RevealDelay, string> = {
   2: 'motion-safe:delay-200',
 }
 
-/** Fait apparaître son contenu en fondu quand il arrive à l'écran. */
+/** Fait apparaître son contenu quand il arrive à l'écran, par paliers comme un sprite. */
 export function Reveal({ children, delay = 0, className = '' }: RevealProps) {
   const { ref, isInView } = useInView<HTMLDivElement>()
 
   return (
     <div
       ref={ref}
-      className={`motion-safe:transition motion-safe:duration-700 motion-safe:ease-out print:transition-none ${stateClasses[isInView ? 'visible' : 'hidden']} ${delayClasses[delay]} ${className}`}
+      className={`motion-safe:transition motion-safe:duration-500 motion-safe:ease-[steps(4,end)] print:transition-none ${stateClasses[isInView ? 'visible' : 'hidden']} ${delayClasses[delay]} ${className}`}
     >
       {children}
     </div>

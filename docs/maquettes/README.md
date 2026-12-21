@@ -1,6 +1,8 @@
 # Maquettes
 
-Maquettes générées avec Google Stitch : référence visuelle pour l'intégration du frontend.
+> **Historique.** Ces maquettes ont servi à la première version du site. Le site a depuis été entièrement redessiné (thème pixel art, décrit dans `frontend/CLAUDE.md`, section « Design ») : elles ne sont plus la référence visuelle, et les écarts d'animation listés plus bas ne concernent que cette première version.
+
+Maquettes générées avec Google Stitch : référence visuelle pour l'intégration de la première version du frontend.
 
 | Fichier | Contenu |
 | --- | --- |

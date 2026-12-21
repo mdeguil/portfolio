@@ -28,7 +28,7 @@ export type Profile = {
   email: string
   githubUrl: string
   linkedinUrl: string
-  /** Sans photo, un rond avec les initiales est affiché. */
+  /** Sans photo, un cadre avec les initiales est affiché. */
   photo?: ImageAsset
 }
 

@@ -6,24 +6,40 @@ type AboutProps = {
   profile: Profile
 }
 
+/** Fiche du personnage : présentation en boîte de dialogue, et caractéristiques à côté. */
 export function About({ profile }: AboutProps) {
-  return (
-    <Section id="a-propos" title="À propos">
-      <p className="max-w-3xl text-body-md text-pretty text-on-surface-muted">{profile.about}</p>
+  const firstName = profile.name.split(/\s+/)[0] ?? profile.name
 
-      <dl className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-6">
-        {profile.facts.map((fact, index) => (
-          // Le <Reveal> est lui-même le groupe <div> du <dl> : les cartes apparaissent l'une après l'autre.
-          <Reveal
-            key={fact.label}
-            delay={Math.min(index, 2) as RevealDelay}
-            className="flex flex-col gap-1 rounded-lg border border-outline bg-surface-container p-4 md:gap-1.5 md:p-6"
-          >
-            <dt className="text-label-sm text-on-surface-muted">{fact.label}</dt>
-            <dd className="text-title-md text-on-surface">{fact.value}</dd>
-          </Reveal>
-        ))}
-      </dl>
+  return (
+    <Section id="a-propos" title="À propos" kicker="Fiche perso">
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-16">
+        <Reveal>
+          {/* Boîte de dialogue : le texte est écrit à la première personne, l'étiquette nomme qui parle. */}
+          <div className="relative mt-4 bg-surface-panel px-5 pt-9 pb-6 pixel-panel md:px-8 md:pt-10 md:pb-8">
+            <p
+              aria-hidden="true"
+              className="absolute -top-5 left-4 bg-primary px-3 pt-1 pb-1.5 font-display text-label-lg font-semibold text-on-primary pixel-border md:left-6"
+            >
+              {firstName}
+            </p>
+            <p className="text-body-md text-pretty text-on-surface md:text-body-lg">{profile.about}</p>
+          </div>
+        </Reveal>
+
+        <dl className="flex flex-col">
+          {profile.facts.map((fact, index) => (
+            // Le <Reveal> est lui-même le groupe <div> du <dl> : les lignes apparaissent l'une après l'autre.
+            <Reveal
+              key={fact.label}
+              delay={Math.min(index, 2) as RevealDelay}
+              className="flex flex-col gap-1 py-5 pixel-rule first:pt-0"
+            >
+              <dt className="font-pixel text-pixel-sm text-on-surface-muted uppercase">{fact.label}</dt>
+              <dd className="font-display text-title-md text-on-surface md:text-title-lg">{fact.value}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
     </Section>
   )
 }

@@ -1,7 +1,9 @@
 import type { Profile } from '../data/portfolio.ts'
 import { trackPointer } from '../utils/trackPointer.ts'
 import { ButtonLink } from './ButtonLink.tsx'
+import { DecodeText } from './DecodeText.tsx'
 import { ProfilePhoto } from './ProfilePhoto.tsx'
+import { ShaderBackground } from './ShaderBackground.tsx'
 
 type HeroProps = {
   profile: Profile
@@ -10,7 +12,8 @@ type HeroProps = {
 export function Hero({ profile }: HeroProps) {
   return (
     <section onPointerMove={trackPointer} className="group relative isolate overflow-hidden">
-      {/* Décor : quadrillage fixe, et quadrillage cyan qui s'allume autour de la souris. */}
+      {/* Décor : aurore animée, quadrillage fixe par-dessus, et quadrillage cyan qui s'allume autour de la souris. */}
+      <ShaderBackground />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid" />
       <div
         aria-hidden="true"
@@ -27,7 +30,9 @@ export function Hero({ profile }: HeroProps) {
             <h1 className="text-display-mobile text-balance text-on-surface md:text-display">
               {profile.name}
             </h1>
-            <p className="text-title-md text-primary md:text-headline-md">{profile.role}</p>
+            <p className="text-title-md text-primary md:text-headline-md">
+              <DecodeText text={profile.role} delay={350} />
+            </p>
           </div>
 
           <p className="text-body-md text-pretty text-on-surface-muted motion-safe:animate-fade-up motion-safe:[animation-delay:100ms] md:text-body-lg">

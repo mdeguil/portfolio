@@ -11,6 +11,8 @@ describe('trackPointer', () => {
 
     expect(zone.style.getPropertyValue('--pointer-x')).toBe('30px')
     expect(zone.style.getPropertyValue('--pointer-y')).toBe('40px')
+    expect(zone.style.getPropertyValue('--pointer-px')).toBe('0.1')
+    expect(zone.style.getPropertyValue('--pointer-py')).toBe('0.2')
   })
 
   it('ignore le toucher, qui n’a pas de survol', () => {

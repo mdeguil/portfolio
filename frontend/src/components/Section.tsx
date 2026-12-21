@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { DecodeText } from './DecodeText.tsx'
 import { Reveal } from './Reveal.tsx'
 
 type SectionSpacing = 'default' | 'spacious' | 'contact'
@@ -31,7 +32,7 @@ export function Section({ id, title, spacing = 'default', children }: SectionPro
           className={`mx-auto flex max-w-6xl flex-col px-5 md:px-8 ${spacingClasses[spacing]}`}
         >
           <h2 id={titleId} className="text-headline-md text-on-surface md:text-headline-lg">
-            {title}
+            <DecodeText text={title} delay={150} />
           </h2>
           {children}
         </div>

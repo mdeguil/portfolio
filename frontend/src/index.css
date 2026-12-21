@@ -125,6 +125,13 @@
     linear-gradient(#000 0 0);
 }
 
+/* Inclinaison 3D vers le pointeur (--pointer-px / --pointer-py posés par `trackPointer`).
+   Les enfants en `translate-z-*` dans un parent `transform-3d` semblent flotter devant. */
+@utility tilt-3d {
+  transform: perspective(60rem) rotateX(calc((0.5 - var(--pointer-py, 0.5)) * 9deg))
+    rotateY(calc((var(--pointer-px, 0.5) - 0.5) * 11deg));
+}
+
 /* Quadrillage discret du haut de page, estompé vers les bords. */
 @utility bg-grid {
   background-image:

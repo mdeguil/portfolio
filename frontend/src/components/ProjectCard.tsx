@@ -1,4 +1,5 @@
 import type { Project } from '../data/portfolio.ts'
+import { trackSpotlight } from '../utils/spotlight.ts'
 import { Chip } from './Chip.tsx'
 import { ExternalLinkIcon } from './icons/ExternalLinkIcon.tsx'
 import { GitHubIcon } from './icons/GitHubIcon.tsx'
@@ -40,37 +41,54 @@ const titleClasses = {
 } as const
 
 const linkClasses =
-  'inline-flex min-h-11 items-center gap-2 font-mono text-code-md transition-colors duration-150 ease-out'
+  'group/link inline-flex min-h-11 items-center gap-2 font-mono text-code-md transition-colors duration-150 ease-out'
 
-/** Carte de projet : capture, description, technologies et liens. */
+const linkIconClasses =
+  'h-4 w-4 shrink-0 transition-transform duration-150 ease-out motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5'
+
+/**
+ * Carte de projet : capture, description, technologies et liens.
+ * Au survol, la carte se soulève, la capture s'approche et un halo suit le pointeur.
+ */
 export function ProjectCard({ project, layout = 'stacked', isFeatured = false }: ProjectCardProps) {
   const hasLinks = Boolean(project.repoUrl || project.demoUrl)
   const demoLabel = project.demoLabel ?? 'Démo'
 
   return (
     <article
-      className={`h-full overflow-hidden rounded-lg border border-outline bg-surface-panel transition duration-200 ease-out hover:border-outline-strong motion-safe:hover:-translate-y-0.5 ${layoutClasses[layout]}`}
+      onPointerMove={trackSpotlight}
+      className={`group relative h-full overflow-hidden rounded-lg border border-outline bg-surface-panel transition duration-300 ease-out hover:border-primary/50 hover:shadow-[0_18px_40px_-28px_color-mix(in_oklab,var(--color-primary)_60%,transparent)] motion-safe:hover:-translate-y-1 ${layoutClasses[layout]}`}
     >
-      <div className={`overflow-hidden bg-surface-sunken ${mediaClasses[layout]}`}>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-spotlight opacity-0 transition-opacity duration-300 group-hover:opacity-100 print:hidden"
+      />
+      <div className={`relative overflow-hidden bg-surface-sunken ${mediaClasses[layout]}`}>
         {project.image ? (
           <img
             src={project.image.src}
             alt={project.image.alt}
             loading="lazy"
-            className={`h-full w-full ${imageClasses[layout]}`}
+            className={`h-full w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] ${imageClasses[layout]}`}
           />
         ) : (
-          // Sans capture : un canevas vide et le dossier du projet.
-          <div aria-hidden="true" className="flex h-full w-full items-end bg-dot-grid p-5 md:p-6">
-            <span className="rounded-sm border border-outline bg-surface-panel px-2.5 py-1.5 font-mono text-code-sm text-on-surface-muted">
+          // Sans capture : un canevas vide (la trame glisse au survol) et le dossier du projet.
+          <div
+            aria-hidden="true"
+            className="flex h-full w-full items-end bg-dot-grid p-5 motion-safe:group-hover:animate-grid-drift md:p-6"
+          >
+            <span className="flex items-center rounded-sm border border-outline bg-surface-panel px-2.5 py-1.5 font-mono text-code-sm text-on-surface-muted">
               ~/projets/{project.id}
+              <span className="ml-1 inline-block h-3.5 w-[0.45em] rounded-[1px] bg-primary opacity-0 transition-opacity duration-150 group-hover:opacity-100 motion-safe:group-hover:animate-caret" />
             </span>
           </div>
         )}
       </div>
 
-      <div className={`flex flex-1 flex-col ${bodyClasses[layout]}`}>
-        <h3 className={`font-mono text-on-surface ${titleClasses[isFeatured ? 'featured' : 'regular']}`}>
+      <div className={`relative flex flex-1 flex-col ${bodyClasses[layout]}`}>
+        <h3
+          className={`font-mono text-on-surface transition-colors duration-150 ease-out group-hover:text-primary ${titleClasses[isFeatured ? 'featured' : 'regular']}`}
+        >
           {project.title}
         </h3>
         <p className="text-body-md text-pretty text-on-surface-muted">{project.description}</p>
@@ -105,7 +123,7 @@ export function ProjectCard({ project, layout = 'stacked', isFeatured = false }:
                 className={`${linkClasses} text-primary underline-offset-4 hover:underline`}
               >
                 {demoLabel}
-                <ExternalLinkIcon className="h-4 w-4 shrink-0" />
+                <ExternalLinkIcon className={linkIconClasses} />
               </a>
             )}
           </div>

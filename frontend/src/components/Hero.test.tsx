@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import type { Profile } from '../data/portfolio.ts'
 import { Hero } from './Hero.tsx'
 
@@ -25,6 +25,12 @@ function stubMatchMedia(reduceMotion: boolean) {
   }))
 }
 
+// Chaque étape programme la suivante après un rendu : on avance le temps par petits pas,
+// chacun dans son `act`, pour que React applique les effets entre deux pas.
+function advance(ms: number) {
+  for (let elapsed = 0; elapsed < ms; elapsed += 50) act(() => vi.advanceTimersByTime(50))
+}
+
 describe('Hero', () => {
   afterEach(() => {
     vi.useRealTimers()
@@ -49,7 +55,13 @@ describe('Hero', () => {
     expect(within(suggestions).getByRole('link', { name: 'Me contacter' })).toHaveAttribute('href', '#contact')
   })
 
-  it('déroule la session : lecture du profil, réponse, puis suggestions', () => {
+  it('n’affiche pas le bouton « rejouer » avec « réduire les animations »', () => {
+    stubMatchMedia(true)
+    render(<Hero profile={profile} stats={stats} />)
+    expect(screen.queryByRole('button', { name: 'Rejouer la présentation' })).not.toBeInTheDocument()
+  })
+
+  it('déroule la session : étapes de lecture, résumé chiffré, réponse, puis suggestions', () => {
     vi.useFakeTimers()
     stubMatchMedia(false)
     render(<Hero profile={profile} stats={stats} />)
@@ -57,11 +69,30 @@ describe('Hero', () => {
     expect(screen.getByText('Lecture du profil…')).toBeInTheDocument()
     expect(suggestions).toHaveClass('motion-safe:opacity-0')
 
-    act(() => vi.advanceTimersByTime(1300))
-    expect(screen.getByText('Profil lu · 6 projets · 1 compétence · 4 étapes')).toBeInTheDocument()
+    advance(1000)
+    expect(screen.getByText('Parcours des projets…')).toBeInTheDocument()
     expect(suggestions).toHaveClass('motion-safe:opacity-0')
 
-    act(() => vi.advanceTimersByTime(2000))
+    advance(2000)
+    expect(screen.getByText('Profil lu · 6 projets · 1 compétence · 4 étapes')).toBeInTheDocument()
     expect(suggestions).toHaveClass('opacity-100')
+  })
+
+  it('rejoue la session depuis le début', () => {
+    vi.useFakeTimers()
+    stubMatchMedia(false)
+    render(<Hero profile={profile} stats={stats} />)
+    // La session est remontée à chaque relance : les suggestions sont recherchées à nouveau.
+    const suggestions = () => screen.getByRole('navigation', { name: 'Suggestions' })
+    advance(3000)
+    expect(suggestions()).toHaveClass('opacity-100')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Rejouer la présentation' }))
+    expect(screen.getByText('Lecture du profil…')).toBeInTheDocument()
+    expect(suggestions()).toHaveClass('motion-safe:opacity-0')
+
+    advance(3000)
+    expect(screen.getByText('Profil lu · 6 projets · 1 compétence · 4 étapes')).toBeInTheDocument()
+    expect(suggestions()).toHaveClass('opacity-100')
   })
 })

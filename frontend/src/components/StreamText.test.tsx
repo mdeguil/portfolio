@@ -52,4 +52,17 @@ describe('StreamText', () => {
     expect(paragraph.querySelector('.sr-only')).not.toBeInTheDocument()
     expect(onDone).toHaveBeenCalledTimes(1)
   })
+
+  it('peut écrire lettre par lettre, comme une question tapée', () => {
+    vi.useFakeTimers()
+    stubMatchMedia(false)
+    render(<p data-testid="texte"><StreamText text="Bonjour" isActive unit="char" interval={10} /></p>)
+    const visibleLayer = () => screen.getByTestId('texte').firstElementChild?.lastElementChild
+
+    act(() => vi.advanceTimersByTime(30))
+    expect(visibleLayer()?.textContent).toBe('Bonj')
+
+    act(() => vi.advanceTimersByTime(100))
+    expect(screen.getByTestId('texte')).toHaveTextContent(/^Bonjour$/)
+  })
 })

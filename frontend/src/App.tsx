@@ -5,6 +5,7 @@ import { Header } from './components/Header.tsx'
 import { Hero } from './components/Hero.tsx'
 import { Projects } from './components/Projects.tsx'
 import { Skills } from './components/Skills.tsx'
+import { StackTicker } from './components/StackTicker.tsx'
 import { Timeline } from './components/Timeline.tsx'
 import { profile, projects, skillGroups, timeline } from './data/portfolio.ts'
 
@@ -21,6 +22,7 @@ export function App() {
             steps: timeline.length,
           }}
         />
+        <StackTicker skills={skillGroups.flatMap((group) => group.skills)} />
         <About profile={profile} />
         <Projects projects={projects} githubUrl={profile.githubUrl} />
         <Skills groups={skillGroups} />

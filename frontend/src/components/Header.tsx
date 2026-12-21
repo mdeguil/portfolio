@@ -15,9 +15,11 @@ const sectionIds = navLinks.map((link) => link.href.slice(1))
 
 type LinkState = 'active' | 'idle'
 
+// Trait d'accent sous le lien : plein pour la section en cours, à moitié au survol. Il glisse d'un lien
+// à l'autre en se repliant et en se dépliant.
 const desktopLinkClasses: Record<LinkState, string> = {
-  active: 'bg-surface-sunken text-on-surface',
-  idle: 'text-on-surface-muted hover:text-on-surface',
+  active: 'text-on-surface after:scale-x-100',
+  idle: 'text-on-surface-muted after:scale-x-0 hover:text-on-surface hover:after:scale-x-50',
 }
 
 const mobileLinkClasses: Record<LinkState, string> = {
@@ -49,7 +51,7 @@ export function Header({ name }: HeaderProps) {
                 <a
                   href={link.href}
                   aria-current={stateOf(link.href) === 'active' ? 'location' : undefined}
-                  className={`inline-flex min-h-9 items-center rounded-sm px-3 font-mono text-code-md transition-colors duration-150 ease-out ${desktopLinkClasses[stateOf(link.href)]}`}
+                  className={`relative inline-flex min-h-9 items-center rounded-sm px-3 font-mono text-code-md transition-colors duration-150 ease-out after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-center after:bg-primary motion-safe:after:transition-transform motion-safe:after:duration-300 motion-safe:after:ease-out ${desktopLinkClasses[stateOf(link.href)]}`}
                 >
                   {link.label}
                 </a>

@@ -81,8 +81,8 @@ portfolio/
     │   ├── assets/      # Portrait et captures des projets (WebP)
     │   ├── components/  # Sections et éléments d'interface
     │   ├── data/        # Contenu du portfolio (portfolio.ts)
-    │   ├── hooks/       # Animations au défilement, section en cours, session du haut de page
-    │   ├── utils/       # Préférence « réduire les animations »
+    │   ├── hooks/       # Animations au défilement, section en cours, session du haut de page, compteurs
+    │   ├── utils/       # Préférence « réduire les animations », cascade, halo du pointeur, réseau animé
     │   ├── index.css    # Polices, Tailwind, tokens clair et sombre, utilitaires
     │   └── test/        # Configuration des tests
     ├── vite.config.ts   # Config Vite, Tailwind et Vitest
@@ -95,7 +95,7 @@ Tout le texte du site (profil, projets, compétences, parcours, liens) est dans 
 
 ## Design
 
-Le site se présente comme une session avec un agent IA : en haut de page, le visiteur demande « Présente-toi en quelques mots » et la réponse s'écrit mot à mot, puis chaque section répond à une question (« Montre-moi tes projets », « Quelle est ta stack ? »…). Les réponses viennent du contenu du site, sans vrai modèle derrière. Le thème est clair ou sombre selon le réglage de l'appareil. Couleurs, polices et règles sont décrites dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md) (section « Design »).
+Le site se présente comme une session avec un agent IA : en haut de page, sur fond de réseau de neurones animé, le visiteur demande « Présente-toi en quelques mots », l'agent lit le profil étape par étape et la réponse s'écrit mot à mot (la session peut être rejouée). Chaque section répond ensuite à une question tapée à l'écran (« Montre-moi tes projets », « Quelle est ta stack ? »…), et son contenu apparaît en cascade. Les réponses viennent du contenu du site, sans vrai modèle derrière. Les animations s'arrêtent si le visiteur a demandé à les réduire. Le thème est clair ou sombre selon le réglage de l'appareil. Couleurs, polices et règles sont décrites dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md) (section « Design »).
 
 Les maquettes Stitch de la première version restent dans [`docs/maquettes/`](docs/maquettes/README.md), pour l'historique.
 

@@ -43,7 +43,7 @@ export function CopyButton({ value }: CopyButtonProps) {
       className="inline-flex min-h-11 items-center gap-2 rounded-md border border-outline bg-surface-panel px-4 font-mono text-code-md text-on-surface transition-colors duration-150 ease-out hover:border-outline-strong"
     >
       {state === 'copied' ? (
-        <CheckIcon className="h-4 w-4 shrink-0 text-success" />
+        <CheckIcon className="h-4 w-4 shrink-0 text-success motion-safe:animate-pop-in" />
       ) : (
         <CopyIcon className="h-4 w-4 shrink-0" />
       )}

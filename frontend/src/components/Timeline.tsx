@@ -8,6 +8,7 @@ type TimelineProps = {
 
 type EntryState = 'current' | 'past'
 
+// Chaque point apparaît en arrivant à l'écran (`animate-dot-pop`, lié au défilement).
 const dotClasses: Record<EntryState, string> = {
   current: 'border-primary bg-primary',
   past: 'border-outline-strong bg-surface',
@@ -37,9 +38,16 @@ export function Timeline({ entries }: TimelineProps) {
                 {/* Point hors du <Reveal> : un parent animé avec `transform` décalerait sa position. */}
                 <span
                   aria-hidden="true"
-                  className={`absolute top-1.5 left-0 h-3 w-3 rounded-full border-2 ${dotClasses[state]}`}
+                  className={`absolute top-1.5 left-0 h-3 w-3 rounded-full border-2 motion-safe:animate-dot-pop ${dotClasses[state]}`}
                 />
-                <Reveal>
+                {/* Étape en cours : le point bat comme celui de l'en-tête. */}
+                {state === 'current' && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1.5 left-0 h-3 w-3 rounded-full motion-safe:animate-pulse-dot print:hidden"
+                  />
+                )}
+                <Reveal from="left">
                   <div className="flex flex-col gap-2 md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:items-baseline md:gap-x-10">
                     <p className="flex flex-wrap items-center content-start gap-2 font-mono text-code-md text-on-surface-muted tabular-nums">
                       {entry.period}

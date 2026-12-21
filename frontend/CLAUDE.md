@@ -24,7 +24,7 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 - `src/App.tsx` : assemble les sections de la page (export nommé)
 - `src/data/portfolio.ts` : **tout le contenu** (profil, projets, compétences, parcours) et ses types. Contenu réel, sauf les points listés en `TODO` en tête du fichier
 - `src/components/` : une section ou un élément par fichier (`Header`, `Hero`, `DuskScene`, `About`, `Projects`, `ProjectCard`, `Skills`, `Timeline`, `Contact`, `Footer`, `Section`, `ButtonLink`, `Chip`, `SocialLinks`, `ProfilePhoto`, `Reveal`, `TypewriterText`)
-- `src/components/icons/` : icônes SVG inline ; les icônes d'interface sont dessinées en pixels (grille de 12, `shapeRendering="crispEdges"`, à afficher à 12, 24 ou 36px), les logos GitHub et LinkedIn restent vectoriels
+- `src/components/icons/` : icônes SVG inline ; les icônes d'interface sont dessinées en pixels (`shapeRendering="crispEdges"`, grille de 12 à afficher à 12, 24 ou 36px ; sauf `CursorIcon`, grille de 6×8 à afficher à 12×16 ou 18×24px), les logos GitHub et LinkedIn restent vectoriels. Les afficher à un multiple entier de leur grille, sinon les pixels sont inégaux
 - `src/assets/` : images du contenu en WebP (`photo-profil.webp`, `projets/<projet>.webp` en 16:9, 1280×720), importées dans `src/data/portfolio.ts` pour que Vite les versionne
 - `src/utils/` : `sound` (effets sonores 8 bits en Web Audio, coupés par défaut, choix retenu dans `localStorage`) et `pixelate` (`drawPixelSprite` : convertit une image en sprite pixel art dans un canvas)
 - `src/hooks/` : `useInView` (apparition au défilement, utilisé par `Reveal`), `useActiveSection` (lien de la section en cours dans l'en-tête, calculé au défilement) et `useSoundEnabled` (état des effets sonores)

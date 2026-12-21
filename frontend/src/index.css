@@ -188,7 +188,9 @@
   image-rendering: pixelated;
 }
 
-/* Collines en escalier du crépuscule, en motif répété horizontalement. */
+/* Collines en escalier du crépuscule, en motif répété horizontalement.
+   Couleurs recopiées des tokens, à garder synchronisées : `hill-far` (#3a2262) pour les collines lointaines,
+   `surface` (#1a1433) pour les proches, qui doivent se fondre exactement dans le fond de la page. */
 @utility bg-hills-far {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='56' shape-rendering='crispEdges'%3E%3Cpath fill='%233a2262' d='M0 56V32h8v-8h16v-8h16v8h8v8h16v8h16v-8h8v-8h8v-8h16v8h8v8h16v8h8v8h16v-8h8v24z'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
@@ -203,7 +205,8 @@
   background-size: 224px 40px;
 }
 
-/* Étoiles en carrés de 4px, deux motifs décalés qui scintillent à tour de rôle. */
+/* Étoiles en carrés de 4px, deux motifs décalés qui scintillent à tour de rôle.
+   Couleurs recopiées des tokens `on-surface` (#fff3d6), `primary` (#ffc63d) et `progress` (#45dcb0). */
 @utility bg-stars-a {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='280' shape-rendering='crispEdges' fill='%23fff3d6'%3E%3Crect x='24' y='20' width='4' height='4'/%3E%3Crect x='212' y='68' width='4' height='4'/%3E%3Crect x='308' y='16' width='4' height='4' opacity='.6'/%3E%3Crect x='128' y='196' width='4' height='4' opacity='.6'/%3E%3C/svg%3E");
   background-size: 360px 280px;

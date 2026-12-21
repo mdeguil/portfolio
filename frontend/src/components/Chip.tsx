@@ -2,10 +2,10 @@ type ChipProps = {
   label: string
 }
 
-/** Étiquette de technologie : case sombre à bordure pixel discrète. */
+/** Étiquette de technologie, en police mono comme un nom de paquet. */
 export function Chip({ label }: ChipProps) {
   return (
-    <span className="inline-flex items-center bg-surface-slot px-2 py-0.5 text-label-md text-on-surface-muted pixel-border [--pixel-border:var(--color-outline)]">
+    <span className="inline-flex items-center rounded-sm bg-surface-sunken px-2 py-1 font-mono text-code-sm text-on-surface-muted">
       {label}
     </span>
   )

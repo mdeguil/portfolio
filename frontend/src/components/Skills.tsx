@@ -1,41 +1,40 @@
 import type { SkillGroup } from '../data/portfolio.ts'
-import { Reveal, type RevealDelay } from './Reveal.tsx'
+import { Chip } from './Chip.tsx'
+import { Reveal } from './Reveal.tsx'
 import { Section } from './Section.tsx'
 
 type SkillsProps = {
   groups: SkillGroup[]
 }
 
-/** Inventaire : un sac par groupe de compétences, une case par compétence. */
+/** Compétences par groupe, une ligne par groupe : le nom à gauche, les technologies à droite. */
 export function Skills({ groups }: SkillsProps) {
   return (
-    <Section id="competences" title="Compétences" kicker="Inventaire">
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-        {groups.map((group, index) => (
-          <Reveal
-            key={group.id}
-            delay={Math.min(index, 2) as RevealDelay}
-            className="flex flex-col gap-5 bg-surface-panel p-5 pixel-panel md:p-6"
-          >
-            <div className="flex items-baseline justify-between gap-3 pb-4 pixel-rule">
-              <h3 className="font-display text-title-md text-on-surface">{group.title}</h3>
-              <p className="shrink-0 font-pixel text-pixel-sm text-on-surface-muted uppercase tabular-nums">
-                {group.skills.length} {group.skills.length > 1 ? 'objets' : 'objet'}
-              </p>
+    <Section id="competences" title="Compétences" prompt="Quelle est ta stack ?">
+      <Reveal>
+        <div className="flex flex-col rounded-lg border border-outline bg-surface-panel">
+          {groups.map((group) => (
+            <div
+              key={group.id}
+              className="flex flex-col gap-3 border-b border-outline px-5 py-5 last:border-b-0 md:grid md:grid-cols-[14rem_minmax(0,1fr)] md:items-baseline md:gap-8 md:px-6"
+            >
+              <div className="flex items-baseline justify-between gap-3 md:flex-col md:justify-start md:gap-1">
+                <h3 className="font-mono text-code-md font-semibold text-on-surface">{group.title}</h3>
+                <p className="shrink-0 font-mono text-code-sm whitespace-nowrap text-on-surface-muted tabular-nums">
+                  {group.skills.length} {group.skills.length > 1 ? 'éléments' : 'élément'}
+                </p>
+              </div>
+              <ul className="flex flex-wrap gap-1.5">
+                {group.skills.map((skill) => (
+                  <li key={skill}>
+                    <Chip label={skill} />
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="flex flex-wrap gap-3">
-              {group.skills.map((skill) => (
-                <li
-                  key={skill}
-                  className="bg-surface-slot px-3 py-2 text-label-md text-on-surface pixel-border [--pixel-border:var(--color-outline)] transition-colors duration-100 hover:text-primary hover:[--pixel-border:var(--color-primary)]"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        ))}
-      </div>
+          ))}
+        </div>
+      </Reveal>
     </Section>
   )
 }

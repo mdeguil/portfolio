@@ -1,7 +1,7 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
 // et des informations données par Matéo.
 // Images : portrait et captures repris de l'ancien portfolio de BTS et du site de Mura.
-// TODO : captures de PULSE, NUTRIX et File Manager (encart avec le titre en attendant).
+// TODO : captures de PULSE, NUTRIX et File Manager (trame de points et dossier du projet en attendant).
 
 import echappeeImage from '../assets/projets/echappee.webp'
 import firstGameImage from '../assets/projets/firstgame.webp'

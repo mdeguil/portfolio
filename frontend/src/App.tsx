@@ -13,7 +13,14 @@ export function App() {
     <div className="flex min-h-screen flex-col">
       <Header name={profile.name} />
       <main className="flex-1">
-        <Hero profile={profile} />
+        <Hero
+          profile={profile}
+          stats={{
+            projects: projects.length,
+            skills: skillGroups.reduce((total, group) => total + group.skills.length, 0),
+            steps: timeline.length,
+          }}
+        />
         <About profile={profile} />
         <Projects projects={projects} githubUrl={profile.githubUrl} />
         <Skills groups={skillGroups} />

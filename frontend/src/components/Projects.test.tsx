@@ -18,15 +18,14 @@ describe('Projects', () => {
     expect(link).toHaveAttribute('target', '_blank')
   })
 
-  it('présente le premier projet comme la quête principale et les autres comme des quêtes annexes', () => {
+  it('met le premier projet en avant, en pleine largeur', () => {
     render(<Projects projects={[project('a'), project('b'), project('c')]} githubUrl="https://github.com/exemple" />)
-    const [first, ...others] = screen.getAllByRole('article')
-    expect(within(first!).getByText('Quête principale')).toBeInTheDocument()
-    expect(within(first!).getByRole('heading', { name: 'Projet a' })).toBeInTheDocument()
-    for (const card of others) expect(within(card).getByText('Quête annexe')).toBeInTheDocument()
+    const [first] = screen.getAllByRole('listitem')
+    expect(first).toHaveClass('md:col-span-2')
+    expect(within(first!).getByRole('heading', { name: 'Projet a' })).toHaveClass('text-headline-md')
   })
 
-  it('passe en pleine largeur la dernière quête annexe quand elle est seule sur sa ligne', () => {
+  it('passe en pleine largeur le dernier projet quand il est seul sur sa ligne', () => {
     const { rerender } = render(
       <Projects projects={[project('a'), project('b'), project('c'), project('d')]} githubUrl="https://github.com/exemple" />,
     )

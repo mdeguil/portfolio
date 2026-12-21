@@ -29,11 +29,11 @@ describe('Timeline', () => {
     expect(screen.getByText('Entreprise A · Lyon')).toBeInTheDocument()
   })
 
-  it('numérote les niveaux depuis la plus ancienne entrée et marque la plus récente comme actuelle', () => {
+  it('marque seulement la plus récente entrée comme HEAD', () => {
     render(<Timeline entries={entries} />)
-    const levels = screen.getAllByText(/^Niveau \d/).map((label) => label.textContent)
-    expect(levels).toEqual(['Niveau 2Actuel', 'Niveau 1'])
-    expect(screen.getAllByText('Actuel')).toHaveLength(1)
+    const head = screen.getByText('HEAD')
+    expect(head.parentElement).toHaveTextContent('2025 – 2026')
+    expect(screen.getAllByText('HEAD')).toHaveLength(1)
   })
 
   it("n'affiche pas de séparateur quand l'organisme ou le lieu manque", () => {

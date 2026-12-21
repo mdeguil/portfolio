@@ -10,13 +10,13 @@ type SocialLinksProps = {
 }
 
 const listClasses: Record<SocialLinksVariant, string> = {
-  boxed: 'gap-5',
-  plain: 'gap-1 md:gap-3',
+  boxed: 'gap-3',
+  plain: 'gap-1',
 }
 
 const linkClasses: Record<SocialLinksVariant, string> = {
-  boxed: 'h-12 w-12 bg-surface-panel text-on-surface pixel-border hover:text-primary',
-  plain: 'h-11 w-11 text-on-surface-muted hover:text-primary',
+  boxed: 'rounded-md border border-outline bg-surface-panel text-on-surface hover:border-outline-strong hover:text-primary',
+  plain: 'rounded-md text-on-surface-muted hover:text-primary',
 }
 
 export function SocialLinks({ githubUrl, linkedinUrl, variant }: SocialLinksProps) {
@@ -34,7 +34,7 @@ export function SocialLinks({ githubUrl, linkedinUrl, variant }: SocialLinksProp
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className={`inline-flex items-center justify-center transition-colors duration-100 ${linkClasses[variant]}`}
+            className={`inline-flex h-11 w-11 items-center justify-center transition-colors duration-150 ease-out ${linkClasses[variant]}`}
           >
             <Icon className="h-5 w-5" />
           </a>

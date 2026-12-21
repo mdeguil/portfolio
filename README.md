@@ -81,9 +81,9 @@ portfolio/
     │   ├── assets/      # Portrait et captures des projets (WebP)
     │   ├── components/  # Sections et éléments d'interface
     │   ├── data/        # Contenu du portfolio (portfolio.ts)
-    │   ├── hooks/       # Animations au défilement, section en cours, son
-    │   ├── utils/       # Effets sonores, conversion du portrait en pixel art
-    │   ├── index.css    # Polices, Tailwind, tokens et utilitaires pixel
+    │   ├── hooks/       # Animations au défilement, section en cours, session du haut de page
+    │   ├── utils/       # Préférence « réduire les animations »
+    │   ├── index.css    # Polices, Tailwind, tokens clair et sombre, utilitaires
     │   └── test/        # Configuration des tests
     ├── vite.config.ts   # Config Vite, Tailwind et Vitest
     └── package.json
@@ -95,7 +95,7 @@ Tout le texte du site (profil, projets, compétences, parcours, liens) est dans 
 
 ## Design
 
-Le site a un thème « jeu vidéo en pixel art » : écran de sélection du personnage devant un crépuscule, portrait converti en sprite, sections présentées comme une fiche perso, des quêtes, un inventaire et une progression en niveaux. Couleurs, polices et règles sont décrites dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md) (section « Design »).
+Le site se présente comme une session avec un agent IA : en haut de page, le visiteur demande « Présente-toi en quelques mots » et la réponse s'écrit mot à mot, puis chaque section répond à une question (« Montre-moi tes projets », « Quelle est ta stack ? »…). Les réponses viennent du contenu du site, sans vrai modèle derrière. Le thème est clair ou sombre selon le réglage de l'appareil. Couleurs, polices et règles sont décrites dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md) (section « Design »).
 
 Les maquettes Stitch de la première version restent dans [`docs/maquettes/`](docs/maquettes/README.md), pour l'historique.
 

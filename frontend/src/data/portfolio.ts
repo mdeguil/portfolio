@@ -66,7 +66,7 @@ export const profile: Profile = {
   pitch:
     "Je conçois et développe des applications web, mobiles et métiers, de l'interface jusqu'à la base de données.",
   about:
-    "Après un BTS SIO option SLAM (solutions logicielles et applications métiers) au lycée Élie Vinet, je poursuis ma formation à l'EPSI Bordeaux. Je développe des applications de toutes sortes : outils web et API, application Android, jeu vidéo avec Unity, scripts Python. En stage, j'ai conçu des applications métiers pour la CPAM de la Charente et pour La Smatis. À côté, je mène mes propres projets de bout en bout, comme Mura, un outil de gestion de projet que l'on installe sur son serveur. J'accorde une grande place à la qualité : tests, relecture du code et documentation.",
+    "Après un BTS SIO option SLAM (solutions logicielles et applications métiers) au lycée Élie Vinet, je poursuis ma formation à l'EPSI Bordeaux. Je développe des applications de toutes sortes : outils web et API, application Android, jeu vidéo avec Unity, scripts Python. En stage, j'ai conçu des applications métiers pour la CPAM de la Charente et pour La Smatis. À côté, je mène mes propres projets de bout en bout, comme Mura, un outil de gestion de projet que l'on installe sur son serveur. J'accorde une grande place à la qualité : tests, relecture du code et documentation, y compris quand je code avec des agents IA, que j'encadre avec mon propre plugin Claude Code.",
   facts: [
     { label: 'Formation actuelle', value: 'EPSI Bordeaux' },
     { label: 'Diplôme', value: 'BTS SIO option SLAM' },
@@ -152,7 +152,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'outils',
     title: 'Outils',
-    skills: ['Git & GitHub', 'GitHub Actions', 'Docker', 'PostgreSQL', 'MySQL', 'JUnit', 'Vitest', 'pytest'],
+    skills: ['Git & GitHub', 'GitHub Actions', 'Docker', 'PostgreSQL', 'MySQL', 'JUnit', 'Vitest', 'pytest', 'Claude Code'],
   },
 ]
 

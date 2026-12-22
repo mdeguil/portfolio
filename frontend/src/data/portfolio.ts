@@ -1,9 +1,8 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
 // et des informations données par Matéo (centres d'intérêt, traits de caractère, projet phare).
-// Les faits cités viennent des dépôts, relevés en décembre 2026 : jalons de Mura, mutants de File Manager, tickets de Réservations.
+// Les faits cités viennent des dépôts, relevés en décembre 2026 : jalons et tests de Mura, tickets de Réservations.
 // Captures : Mura (`docs/screenshots` de son dépôt), Echappee et FirstGame (ancien portfolio de BTS). PULSE, NUTRIX et
 // Réservations ont été lancés depuis leur dépôt en décembre 2026, avec des données de démonstration.
-// File Manager n'a pas d'interface graphique : son image met en page la sortie réelle de pytest et de cosmic-ray.
 // Espaces insécables (`\u00a0`) devant : ; ? ! pour ne jamais commencer une ligne par un signe.
 // TODO : poste, missions et date de début de l'alternance au Groupe LILLET, pour lui donner sa ligne dans le parcours
 //        et sur le planning de l'accueil.
@@ -11,7 +10,6 @@
 //        qui placent les barres du planning de l'accueil.
 
 import echappeeImage from '../assets/projets/echappee.webp'
-import fileManagerImage from '../assets/projets/file-manager.webp'
 import firstGameImage from '../assets/projets/first-game.webp'
 import muraImage from '../assets/projets/mura.webp'
 import nutrixImage from '../assets/projets/nutrix.webp'
@@ -121,7 +119,7 @@ export const profile: Profile = {
       id: 'exigeant',
       title: 'Exigeant',
       proof:
-        "Des tests au vert ne me suffisent pas. Sur File Manager, un outil a glissé 70 erreurs dans le code pour vérifier qu'ils les voyaient\u00a0: toutes ont été trouvées.",
+        "Mura a plus de 500 tests, et chaque modification relance automatiquement ceux de la partie touchée. Sur Réservations, les tests n'ont pas suffi\u00a0: j'ai rendu la relecture obligatoire avant chaque commit.",
     },
     {
       id: 'perseverant',
@@ -151,7 +149,7 @@ export const projects: Project[] = [
     description:
       "Au départ, un tableau de tâches inspiré de Trello\u00a0; aujourd'hui, un outil complet à installer sur son propre serveur\u00a0: planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais. Je le développe avec Claude Code.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker', 'Claude Code'],
-    otherSkills: ['TypeScript', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
+    otherSkills: ['TypeScript', 'Python', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
     repoUrl: 'https://github.com/mdeguil/mura',
     demoUrl: 'https://mura.novadev-studio.fr',
     demoLabel: 'Site',
@@ -167,7 +165,7 @@ export const projects: Project[] = [
     description:
       "Application de coaching santé réalisée à cinq\u00a0: défis, objectifs et suivi de progression. J'y ai surtout développé l'API.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
-    otherSkills: ['SQL', 'Git & GitHub', 'JUnit', 'Claude Code'],
+    otherSkills: ['Python', 'SQL', 'Git & GitHub', 'JUnit', 'pytest', 'Claude Code'],
     repoUrl: 'https://github.com/mdeguil/PULSE-Backend',
     image: { src: pulseImage, alt: 'Espace personnel de PULSE\u00a0: jours de suivi, objectifs et défis en cours' },
     accent: 'red',
@@ -211,21 +209,6 @@ export const projects: Project[] = [
     tags: ['PHP', 'Symfony', 'API Platform', 'JWT'],
     image: { src: nutrixImage, alt: 'Prévisions de NUTRIX\u00a0: besoin de chaque aliment sur huit semaines, comparé au stock' },
     accent: 'green',
-  },
-  {
-    id: 'file-manager',
-    title: 'File Manager',
-    context: 'Exercice de test',
-    description:
-      "Refactorisation d'un gestionnaire de fichiers en console, fourni non testable\u00a0: 74 tests, couverture complète et tests de mutation (70 mutants, tous éliminés).",
-    tags: ['Python', 'pytest', 'cosmic-ray'],
-    otherSkills: ['Git & GitHub'],
-    repoUrl: 'https://github.com/mdeguil/fmgr',
-    image: {
-      src: fileManagerImage,
-      alt: 'Résultat des tests de File Manager\u00a0: 74 tests réussis, 100\u00a0% du code couvert, aucun mutant survivant',
-    },
-    accent: 'slate',
   },
   {
     id: 'first-game',

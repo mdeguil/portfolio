@@ -1,14 +1,21 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
 // et des informations données par Matéo (centres d'intérêt, traits de caractère, projet phare).
 // Les faits cités viennent des dépôts, relevés en décembre 2026 : jalons de Mura, mutants de File Manager, tickets de Réservations.
-// Captures reprises de l'ancien portfolio de BTS et du site de Mura.
+// Captures : Mura (`docs/screenshots` de son dépôt), Echappee et FirstGame (ancien portfolio de BTS). PULSE, NUTRIX et
+// Réservations ont été lancés depuis leur dépôt en décembre 2026, avec des données de démonstration.
+// File Manager n'a pas d'interface graphique : son image met en page la sortie réelle de pytest et de cosmic-ray.
 // Espaces insécables (`\u00a0`) devant : ; ? ! pour ne jamais commencer une ligne par un signe.
-// TODO : captures de PULSE et de NUTRIX. Un projet sans capture s'affiche en texte seul.
 // TODO : confirmer les mois de début et de fin des formations (rentrée de septembre et fin en juin supposées),
 //        qui placent les barres du planning de l'accueil.
 
 import echappeeImage from '../assets/projets/echappee.webp'
+import fileManagerImage from '../assets/projets/file-manager.webp'
+import firstGameImage from '../assets/projets/first-game.webp'
 import muraImage from '../assets/projets/mura.webp'
+import nutrixImage from '../assets/projets/nutrix.webp'
+import pulseImage from '../assets/projets/pulse.webp'
+import reservationsImage from '../assets/projets/reservations.webp'
+import type { Accent } from '../utils/accentClasses.ts'
 
 export type ImageAsset = {
   src: string
@@ -60,7 +67,10 @@ export type Project = {
   demoUrl?: string
   /** Libellé du lien `demoUrl` : « Démo » par défaut, « Site » pour un site de présentation. */
   demoLabel?: 'Démo' | 'Site'
-  image?: ImageAsset
+  /** Capture en 16:10. */
+  image: ImageAsset
+  /** Couleur du projet, inspirée de son interface. `teal` ou `violet` pour le premier, qui porte du texte blanc. */
+  accent: Accent
   /** Place le projet sur le planning de l'accueil. À réserver aux projets dont les dates sont sûres. */
   schedule?: Period
 }
@@ -143,7 +153,8 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/mdeguil/mura',
     demoUrl: 'https://mura.novadev-studio.fr',
     demoLabel: 'Site',
-    image: { src: muraImage, alt: 'Tableau des tâches de Mura, classées par statut' },
+    image: { src: muraImage, alt: "Planning d'un projet dans Mura, sous forme de diagramme de Gantt" },
+    accent: 'teal',
     // Premiers schémas en mars, développement continu depuis août (historique du dépôt).
     schedule: { start: '2026-08', period: 'Depuis août 2026' },
   },
@@ -152,10 +163,12 @@ export const projects: Project[] = [
     title: 'PULSE',
     context: "Projet d'équipe, EPSI",
     description:
-      "Application de coaching santé réalisée à cinq\u00a0: défis, objectifs et suivi de progression, avec une API REST et une interface web.",
+      "Application de coaching santé réalisée à cinq\u00a0: défis, objectifs et suivi de progression. J'y ai surtout développé l'API.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
     otherSkills: ['SQL', 'Git & GitHub', 'JUnit', 'Claude Code'],
     repoUrl: 'https://github.com/mdeguil/PULSE-Backend',
+    image: { src: pulseImage, alt: 'Espace personnel de PULSE\u00a0: jours de suivi, objectifs et défis en cours' },
+    accent: 'red',
   },
   {
     id: 'echappee',
@@ -168,35 +181,49 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/mdeguil/Echappee',
     image: {
       src: echappeeImage,
-      alt: "Trois écrans d'Echappee\u00a0: liste des lieux, création d'un itinéraire et itinéraire tracé sur la carte",
+      alt: "Trois écrans d'Echappee\u00a0: liste des lieux, itinéraire tracé sur la carte et création d'un itinéraire",
     },
+    accent: 'violet',
   },
   {
     id: 'reservations',
     title: 'Réservations',
     context: "Projet d'étude",
     description:
-      "Réservation de salles et de matériel, avec trois rôles, des quotas et un historique que personne ne peut modifier. Développée avec Claude Code, ticket par ticket\u00a0: chacun est relu, puis accepté ou corrigé.",
+      "Réservation de salles et de matériel, avec trois rôles, des quotas et un historique que personne ne peut modifier. Développée avec Claude Code.",
     tags: ['Node.js / Express', 'TypeScript', 'React', 'Claude Code'],
     otherSkills: ['SQL', 'Git & GitHub', 'Vitest'],
     repoUrl: 'https://github.com/mdeguil/Cr-no',
+    image: {
+      src: reservationsImage,
+      alt: "Choix d'un créneau dans Réservations\u00a0: les heures déjà prises sont hachurées, la demande est en jaune",
+    },
+    accent: 'yellow',
   },
   {
     id: 'nutrix',
     title: 'NUTRIX',
+    context: "Projet d'équipe",
     description:
-      "API de planification alimentaire pour un habitat isolé\u00a0: besoins nutritionnels de l'équipage, autonomie des stocks, prévisions et planning des repas.",
+      "Planification alimentaire pour un habitat isolé\u00a0: besoins de l'équipage, autonomie des stocks, prévisions et repas. J'y ai surtout développé l'API.",
     tags: ['PHP', 'Symfony', 'API Platform', 'JWT'],
+    image: { src: nutrixImage, alt: 'Prévisions de NUTRIX\u00a0: besoin de chaque aliment sur huit semaines, comparé au stock' },
+    accent: 'green',
   },
   {
     id: 'file-manager',
     title: 'File Manager',
     context: 'Exercice de test',
     description:
-      "Refactorisation d'un gestionnaire de fichiers en console, fourni non testable\u00a0: tests unitaires, couverture de code et tests de mutation (70 mutants, tous éliminés).",
+      "Refactorisation d'un gestionnaire de fichiers en console, fourni non testable\u00a0: 74 tests, couverture complète et tests de mutation (70 mutants, tous éliminés).",
     tags: ['Python', 'pytest', 'cosmic-ray'],
     otherSkills: ['Git & GitHub'],
     repoUrl: 'https://github.com/mdeguil/fmgr',
+    image: {
+      src: fileManagerImage,
+      alt: 'Résultat des tests de File Manager\u00a0: 74 tests réussis, 100\u00a0% du code couvert, aucun mutant survivant',
+    },
+    accent: 'slate',
   },
   {
     id: 'first-game',
@@ -207,6 +234,8 @@ export const projects: Project[] = [
     tags: ['C#', 'Unity'],
     otherSkills: ['Git & GitHub'],
     repoUrl: 'https://github.com/mdeguil/FirstGame',
+    image: { src: firstGameImage, alt: 'Premier niveau de FirstGame, avec le personnage, un ennemi et la porte de sortie' },
+    accent: 'orange',
   },
 ]
 

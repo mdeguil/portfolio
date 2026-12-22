@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Project, SkillGroup } from '../data/portfolio.ts'
+import { type Accent, accentBorderClasses } from '../utils/accentClasses.ts'
 import { projectAnchor } from '../utils/anchors.ts'
 import { Reveal, type RevealDelay } from './Reveal.tsx'
 import { Section } from './Section.tsx'
@@ -16,20 +17,18 @@ const skillStateClasses = {
   idle: 'border-outline-strong hover:border-primary',
 } as const
 
-const projectStateClasses = {
-  // Aucune compétence choisie.
-  neutral: 'border-outline text-on-surface',
-  used: 'border-projet text-on-surface',
-  unused: 'border-transparent text-on-surface-muted',
-} as const
+/** Un projet garde sa couleur, sauf s'il n'utilise pas la compétence choisie. */
+function projectStateClasses(accent: Accent, isDimmed: boolean) {
+  return isDimmed ? 'border-transparent text-on-surface-muted' : `${accentBorderClasses[accent]} text-on-surface`
+}
 
 function usesSkill(project: Project, skill: string) {
   return project.tags.includes(skill) || Boolean(project.otherSkills?.includes(skill))
 }
 
 /**
- * Compétences reliées aux projets : choisir une compétence allume les projets qui l'utilisent
- * (`tags` et `otherSkills`). Une compétence sans projet est une étiquette sans bordure, non cliquable.
+ * Compétences reliées aux projets : choisir une compétence estompe ceux qui ne l'utilisent pas
+ * (d'après `tags` et `otherSkills`). Une compétence sans projet est une étiquette sans bordure, non cliquable.
  */
 export function Skills({ groups, projects }: SkillsProps) {
   const [selected, setSelected] = useState<string | null>(null)
@@ -37,10 +36,7 @@ export function Skills({ groups, projects }: SkillsProps) {
   const active = hovered ?? selected
   const selectedProjects = projects.filter((project) => selected && usesSkill(project, selected))
 
-  const getProjectState = (project: Project) => {
-    if (active === null) return 'neutral'
-    return usesSkill(project, active) ? 'used' : 'unused'
-  }
+  const isDimmed = (project: Project) => active !== null && !usesSkill(project, active)
 
   return (
     <Section id="competences" title="Compétences">
@@ -55,7 +51,7 @@ export function Skills({ groups, projects }: SkillsProps) {
               <li key={project.id}>
                 <a
                   href={`#${projectAnchor(project.id)}`}
-                  className={`flex min-h-8 items-center border-l-4 pl-3 text-title-md underline decoration-transparent underline-offset-4 transition-colors duration-200 ease-out hover:decoration-current ${projectStateClasses[getProjectState(project)]}`}
+                  className={`flex min-h-8 items-center border-l-4 pl-3 text-title-md underline decoration-transparent underline-offset-4 transition-colors duration-200 ease-out hover:decoration-current ${projectStateClasses(project.accent, isDimmed(project))}`}
                 >
                   {project.title}
                 </a>

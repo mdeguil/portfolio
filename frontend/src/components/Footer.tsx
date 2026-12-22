@@ -6,7 +6,7 @@ type FooterProps = {
 
 export function Footer({ name }: FooterProps) {
   return (
-    <footer className="tone-ink">
+    <footer className="tone-brand">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <p className="border-t border-outline py-6 text-label-sm text-on-surface-muted">
           © {currentYear} {name}. Tous droits réservés.

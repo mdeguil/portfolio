@@ -1,7 +1,23 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
+import type { Project } from '../data/portfolio.ts'
 import { Projects } from './Projects.tsx'
 
+const image = { src: '/projet.webp', alt: '' }
+const projects: Project[] = [
+  { id: 'a', title: 'Projet A', description: '.', tags: [], image, accent: 'teal' },
+  { id: 'b', title: 'Projet B', description: '.', tags: [], image, accent: 'red' },
+  { id: 'c', title: 'Projet C', description: '.', tags: [], image, accent: 'green' },
+]
+
 describe('Projects', () => {
+  it('garde l’ordre des projets et ne met en avant que le premier', () => {
+    render(<Projects projects={projects} githubUrl="https://github.com/exemple" />)
+    const cards = screen.getAllByRole('article')
+    expect(cards.map((card) => within(card).getByRole('heading').textContent)).toEqual(['Projet A', 'Projet B', 'Projet C'])
+    // `tone-accent` : texte posé sur la couleur du projet, propre à la carte mise en avant.
+    expect(cards.map((card) => card.classList.contains('tone-accent'))).toEqual([true, false, false])
+  })
+
   it('affiche un message quand il n’y a aucun projet', () => {
     render(<Projects projects={[]} githubUrl="https://github.com/exemple" />)
     expect(screen.getByText('Projets à venir.')).toBeInTheDocument()

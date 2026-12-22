@@ -34,7 +34,7 @@ export function Header({ name }: HeaderProps) {
   const activeId = useActiveSection(sectionIds)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-outline bg-surface">
+    <header className="sticky top-0 z-40 border-b border-outline tone-brand">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:gap-8 md:px-8">
         <a href="#" className="text-title-md">
           {name}

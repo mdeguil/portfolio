@@ -95,7 +95,7 @@ Tout le texte du site (profil, projets, méthode, compétences, parcours, liens)
 
 ## Identité visuelle
 
-Un design sobre : encre bleu nuit sur fond blanc, police Mona Sans, et un planning du parcours en page d'accueil. Les règles (couleurs, grille, animations) sont dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md). Les maquettes de départ, dans [`docs/maquettes/`](docs/maquettes/README.md), sont gardées pour l'historique.
+Un design sobre et coloré : un bleu franc pour l'accueil et le contact, une couleur par projet, la police Mona Sans, et un planning du parcours en page d'accueil. Les règles (couleurs, grille, animations) sont dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md). Les maquettes de départ, dans [`docs/maquettes/`](docs/maquettes/README.md), sont gardées pour l'historique.
 
 ## Conventions
 

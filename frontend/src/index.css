@@ -1,24 +1,39 @@
 @import "@fontsource-variable/mona-sans/wdth.css";
 @import "tailwindcss";
 
-/* Encre bleu nuit sur blanc. Les trois couleurs ont un sens et ne servent qu'à lui :
-   `formation`, `stage` et `projet`, sur le planning de l'accueil et dans le parcours. */
+/* Un bleu franc, celui des plans d'architecte, pour l'en-tête, l'accueil et le contact ; du blanc et un bleu très pâle
+   ailleurs. Les autres couleurs ont un sens et ne servent qu'à lui :
+   - `formation`, `stage` et `projet`, sur le planning de l'accueil et dans le parcours ;
+   - `accent-*`, une par projet, inspirée de son interface (voir `utils/accentClasses.ts`) ;
+   - `alert`, un problème trouvé, dans la section Méthode. */
 @theme {
   /* Mona Sans : axe de largeur de 75 % à 125 %. Titres en `font-stretch-expanded`, texte à largeur normale. */
   --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #111c2b;
+  --color-brand: #1d36a8;
+  --color-ink: #141c33;
+  --color-tint: #edf1fd;
+
   --color-formation: #2746a6;
   --color-stage: #c46a12;
   --color-projet: #0c7d62;
+  --color-alert: #c2352b;
+
+  --color-accent-teal: #0b6472;
+  --color-accent-red: #b33f40;
+  --color-accent-violet: #6a4fb3;
+  --color-accent-yellow: #f4c020;
+  --color-accent-green: #2f7d5b;
+  --color-accent-slate: #5d6f89;
+  --color-accent-orange: #d9632f;
 
   --color-surface: #ffffff;
-  --color-surface-container: #f0f3f7;
+  --color-surface-container: var(--color-tint);
   --color-on-surface: var(--color-ink);
-  --color-on-surface-muted: #4b596a;
-  --color-outline: #d8dfe7;
-  --color-outline-strong: #77869a;
-  --color-primary: var(--color-ink);
+  --color-on-surface-muted: #4a5570;
+  --color-outline: #d5dcf0;
+  --color-outline-strong: #7484ab;
+  --color-primary: var(--color-brand);
   --color-on-primary: #ffffff;
 
   /* Première colonne de la page : titres des sections et libellés du planning, alignés du haut en bas. */
@@ -31,8 +46,11 @@
   --text-display-wide: min(9vw, 6.5rem);
   --text-display-wide--line-height: 1;
   --text-display-wide--letter-spacing: -0.035em;
-  --text-headline-lg: 1.625rem;
-  --text-headline-lg--line-height: 2rem;
+  --text-headline-xl: 2.25rem;
+  --text-headline-xl--line-height: 2.5rem;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.125rem;
   --text-headline-lg--letter-spacing: -0.015em;
   --text-headline-md: 1.375rem;
   --text-headline-md--line-height: 1.75rem;
@@ -59,6 +77,7 @@
 
   --radius-md: 0.375rem;
   --radius-lg: 0.625rem;
+  --radius-xl: 1rem;
 
   @keyframes grow-x {
     from {
@@ -89,17 +108,38 @@
   --animate-fade: fade 400ms ease-out var(--delay, 0ms) both var(--play, running);
 }
 
-/* Section sombre : redéfinit les tokens pour tout ce qu'elle contient, les classes habituelles restent valables. */
-@utility tone-ink {
-  --color-surface: var(--color-ink);
-  --color-surface-container: #1d2a3c;
+/* Fonds colorés : redéfinissent les tokens pour tout ce qu'ils contiennent, les classes habituelles restent valables. */
+@utility tone-brand {
+  --color-surface: var(--color-brand);
+  --color-surface-container: #2c47bf;
   --color-on-surface: #ffffff;
-  --color-on-surface-muted: #b7c2cf;
-  --color-outline: #33435a;
-  --color-outline-strong: #77869a;
+  --color-on-surface-muted: #d0d9fd;
+  --color-outline: #4660cb;
+  --color-outline-strong: #93a5f0;
+  --color-primary: #ffffff;
+  --color-on-primary: var(--color-brand);
+  /* Éclaircies pour ressortir sur le bleu. */
+  --color-formation: #7f9dff;
+  --color-stage: #f0a020;
+  --color-projet: #2fbf8a;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+@utility tone-tint {
+  --color-surface: var(--color-tint);
+  --color-surface-container: #ffffff;
+  background-color: var(--color-surface);
+}
+
+/* Texte blanc sur la couleur d'un projet : à combiner avec `teal` ou `violet`, les seuls assez foncés. */
+@utility tone-accent {
+  --color-surface-container: rgb(255 255 255 / 0.14);
+  --color-on-surface: #ffffff;
+  --color-on-surface-muted: rgb(255 255 255 / 0.86);
+  --color-outline-strong: rgb(255 255 255 / 0.55);
   --color-primary: #ffffff;
   --color-on-primary: var(--color-ink);
-  background-color: var(--color-surface);
   color: var(--color-on-surface);
 }
 

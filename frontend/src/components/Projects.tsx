@@ -1,30 +1,39 @@
 import type { Project } from '../data/portfolio.ts'
 import { projectAnchor } from '../utils/anchors.ts'
 import { ExternalLinkIcon } from './icons/ExternalLinkIcon.tsx'
+import { LeadProject } from './LeadProject.tsx'
 import { ProjectCard } from './ProjectCard.tsx'
-import { Reveal } from './Reveal.tsx'
+import { Reveal, type RevealDelay } from './Reveal.tsx'
 import { Section } from './Section.tsx'
 
 type ProjectsProps = {
+  /** Le premier est mis en avant, les autres sont en grille. */
   projects: Project[]
   githubUrl: string
 }
 
 export function Projects({ projects, githubUrl }: ProjectsProps) {
+  const [lead, ...others] = projects
+
   return (
-    <Section id="projets" title="Projets">
-      {projects.length === 0 ? (
-        <p className="text-body-md text-on-surface-muted">Projets à venir.</p>
-      ) : (
-        <ul className="flex flex-col gap-12 md:gap-14">
-          {projects.map((project, index) => (
+    <Section id="projets" title="Projets" layout="stacked">
+      {lead ? (
+        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <li id={projectAnchor(lead.id)} className="col-span-full scroll-mt-24">
+            <Reveal>
+              <LeadProject project={lead} />
+            </Reveal>
+          </li>
+          {others.map((project, index) => (
             <li key={project.id} id={projectAnchor(project.id)} className="scroll-mt-24">
-              <Reveal>
-                <ProjectCard project={project} isLead={index === 0} />
+              <Reveal delay={(index % 3) as RevealDelay} className="h-full">
+                <ProjectCard project={project} />
               </Reveal>
             </li>
           ))}
         </ul>
+      ) : (
+        <p className="text-body-md text-on-surface-muted">Projets à venir.</p>
       )}
 
       <a

@@ -3,8 +3,8 @@ import { Reveal } from './Reveal.tsx'
 import { Section } from './Section.tsx'
 
 const markerClasses: Record<ReviewStep['outcome'], string> = {
-  ok: 'bg-outline-strong',
-  alert: 'border-3 border-on-surface bg-surface',
+  ok: 'bg-primary',
+  alert: 'border-3 border-alert bg-surface-container',
 }
 
 const textClasses: Record<ReviewStep['outcome'], string> = {
@@ -19,12 +19,12 @@ type MethodSectionProps = {
 /** Façon de travailler avec des agents IA, illustrée par un cas réel, étape par étape. */
 export function MethodSection({ method }: MethodSectionProps) {
   return (
-    <Section id="methode" title="Méthode">
+    <Section id="methode" title="Méthode" tone="tint">
       <Reveal>
         <p className="max-w-3xl text-body-md text-pretty md:text-body-lg">{method.description}</p>
       </Reveal>
 
-      <Reveal className="flex flex-col gap-6 rounded-lg bg-surface-container p-5 md:p-8">
+      <Reveal className="flex flex-col gap-6 rounded-xl bg-surface-container p-5 md:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6">
           <h3 className="text-headline-md font-bold">{method.caseTitle}</h3>
           <a

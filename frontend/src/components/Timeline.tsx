@@ -25,7 +25,7 @@ type TimelineProps = {
 /** Détail du parcours. La vue d'ensemble est le planning de l'accueil (`CareerPlan`). */
 export function Timeline({ entries }: TimelineProps) {
   return (
-    <Section id="parcours" title="Parcours">
+    <Section id="parcours" title="Parcours" tone="tint">
       <ol className="flex flex-col gap-10">
         {entries.map((entry) => {
           const place = [entry.organization, entry.location].filter(Boolean).join(' · ')

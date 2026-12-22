@@ -149,7 +149,7 @@ export const projects: Project[] = [
     description:
       "Au départ, un tableau de tâches inspiré de Trello\u00a0; aujourd'hui, un outil complet à installer sur son propre serveur\u00a0: planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais. Je le développe avec Claude Code.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker', 'Claude Code'],
-    otherSkills: ['TypeScript', 'Python', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
+    otherSkills: ['TypeScript', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
     repoUrl: 'https://github.com/mdeguil/mura',
     demoUrl: 'https://mura.novadev-studio.fr',
     demoLabel: 'Site',
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     description:
       "Application de coaching santé réalisée à cinq\u00a0: défis, objectifs et suivi de progression. J'y ai surtout développé l'API.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
-    otherSkills: ['Python', 'SQL', 'Git & GitHub', 'JUnit', 'pytest', 'Claude Code'],
+    otherSkills: ['SQL', 'Git & GitHub', 'JUnit', 'Claude Code'],
     repoUrl: 'https://github.com/mdeguil/PULSE-Backend',
     image: { src: pulseImage, alt: 'Espace personnel de PULSE\u00a0: jours de suivi, objectifs et défis en cours' },
     accent: 'red',
@@ -228,7 +228,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'langages',
     title: 'Langages',
-    skills: ['Java', 'TypeScript', 'PHP', 'Python', 'C#', 'SQL'],
+    skills: ['Java', 'TypeScript', 'PHP', 'C#', 'SQL'],
   },
   {
     id: 'frameworks-plateformes',
@@ -238,7 +238,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'outils',
     title: 'Outils',
-    skills: ['Git & GitHub', 'GitHub Actions', 'Docker', 'PostgreSQL', 'MySQL', 'JUnit', 'Vitest', 'pytest', 'Claude Code'],
+    skills: ['Git & GitHub', 'GitHub Actions', 'Docker', 'PostgreSQL', 'MySQL', 'JUnit', 'Vitest', 'Claude Code'],
   },
 ]
 

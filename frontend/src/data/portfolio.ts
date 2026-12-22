@@ -1,15 +1,17 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
 // et des informations données par Matéo (centres d'intérêt, traits de caractère, projet phare).
-// Les faits cités viennent des dépôts, relevés en décembre 2026 : jalons de Mura, mutants de File Manager, tickets de Réservations.
+// Les faits cités viennent des dépôts, relevés en décembre 2026 : jalons et tests de Mura, tickets de Réservations.
 // Captures : Mura (`docs/screenshots` de son dépôt), Echappee et FirstGame (ancien portfolio de BTS). PULSE, NUTRIX et
 // Réservations ont été lancés depuis leur dépôt en décembre 2026, avec des données de démonstration.
-// File Manager n'a pas d'interface graphique : son image met en page la sortie réelle de pytest et de cosmic-ray.
+// Advent of Code : dépôt privé, l'image est un calendrier dessiné et non une capture.
 // Espaces insécables (`\u00a0`) devant : ; ? ! pour ne jamais commencer une ligne par un signe.
+// TODO : poste, missions et date de début de l'alternance au Groupe LILLET, pour lui donner sa ligne dans le parcours
+//        et sur le planning de l'accueil.
 // TODO : confirmer les mois de début et de fin des formations (rentrée de septembre et fin en juin supposées),
 //        qui placent les barres du planning de l'accueil.
 
+import adventOfCodeImage from '../assets/projets/advent-of-code.webp'
 import echappeeImage from '../assets/projets/echappee.webp'
-import fileManagerImage from '../assets/projets/file-manager.webp'
 import firstGameImage from '../assets/projets/first-game.webp'
 import muraImage from '../assets/projets/mura.webp'
 import nutrixImage from '../assets/projets/nutrix.webp'
@@ -111,15 +113,15 @@ export const profile: Profile = {
   name: 'Matéo DEGUIL',
   role: 'Développeur full-stack',
   pitch:
-    "Étudiant à l'EPSI Bordeaux, je conçois des applications web et mobiles, de l'interface à la base de données. Mon projet principal, Mura, est un outil de gestion de projet que l'on installe sur son propre serveur.",
+    "Étudiant à l'EPSI et en alternance au Groupe\u00a0LILLET, à Bordeaux, je conçois des applications web et mobiles, de l'interface à la base de données. Mon projet principal, Mura, est un outil de gestion de projet que l'on installe sur son propre serveur.",
   about:
-    "J'ai découvert le C# en fabriquant un jeu de plateforme, et le métier avec un BTS SIO et deux stages à Angoulême, à la CPAM et à La Smatis. Je continue à l'EPSI Bordeaux. Ce que je construis va d'une application Android à un outil web complet, et je mène mes projets personnels de bout en bout.",
+    "J'ai découvert le C# en fabriquant un jeu de plateforme, et le métier avec un BTS SIO et deux stages à Angoulême, à la CPAM et à La Smatis. Je continue à l'EPSI Bordeaux, en alternance au Groupe\u00a0LILLET. Ce que je construis va d'une application Android à un outil web complet, et je mène mes projets personnels de bout en bout.",
   traits: [
     {
       id: 'exigeant',
       title: 'Exigeant',
       proof:
-        "Des tests au vert ne me suffisent pas. Sur File Manager, un outil a glissé 70 erreurs dans le code pour vérifier qu'ils les voyaient\u00a0: toutes ont été trouvées.",
+        "Mura a plus de 500 tests, et chaque modification relance automatiquement ceux de la partie touchée. Sur Réservations, les tests n'ont pas suffi\u00a0: j'ai rendu la relecture obligatoire avant chaque commit.",
     },
     {
       id: 'perseverant',
@@ -149,7 +151,7 @@ export const projects: Project[] = [
     description:
       "Au départ, un tableau de tâches inspiré de Trello\u00a0; aujourd'hui, un outil complet à installer sur son propre serveur\u00a0: planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais. Je le développe avec Claude Code.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker', 'Claude Code'],
-    otherSkills: ['TypeScript', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
+    otherSkills: ['TypeScript', 'Python', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
     repoUrl: 'https://github.com/mdeguil/mura',
     demoUrl: 'https://mura.novadev-studio.fr',
     demoLabel: 'Site',
@@ -165,7 +167,7 @@ export const projects: Project[] = [
     description:
       "Application de coaching santé réalisée à cinq\u00a0: défis, objectifs et suivi de progression. J'y ai surtout développé l'API.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
-    otherSkills: ['SQL', 'Git & GitHub', 'JUnit', 'Claude Code'],
+    otherSkills: ['Python', 'SQL', 'Git & GitHub', 'JUnit', 'pytest', 'Claude Code'],
     repoUrl: 'https://github.com/mdeguil/PULSE-Backend',
     image: { src: pulseImage, alt: 'Espace personnel de PULSE\u00a0: jours de suivi, objectifs et défis en cours' },
     accent: 'red',
@@ -211,18 +213,15 @@ export const projects: Project[] = [
     accent: 'green',
   },
   {
-    id: 'file-manager',
-    title: 'File Manager',
-    context: 'Exercice de test',
+    id: 'advent-of-code',
+    title: 'Advent of Code 2026',
+    context: 'Projet personnel',
+    // Dépôt privé, donc sans lien. Le texte est à mettre à jour avec l'avancement du dépôt.
     description:
-      "Refactorisation d'un gestionnaire de fichiers en console, fourni non testable\u00a0: 74 tests, couverture complète et tests de mutation (70 mutants, tous éliminés).",
-    tags: ['Python', 'pytest', 'cosmic-ray'],
+      "Douze problèmes d'algorithmique en décembre, un par jour. J'ai résolu les premiers en Python, sans bibliothèque externe.",
+    tags: ['Python'],
     otherSkills: ['Git & GitHub'],
-    repoUrl: 'https://github.com/mdeguil/fmgr',
-    image: {
-      src: fileManagerImage,
-      alt: 'Résultat des tests de File Manager\u00a0: 74 tests réussis, 100\u00a0% du code couvert, aucun mutant survivant',
-    },
+    image: { src: adventOfCodeImage, alt: "Calendrier des douze jours de l'Advent of Code 2026" },
     accent: 'slate',
   },
   {
@@ -285,12 +284,12 @@ export const timeline: TimelineEntry[] = [
     kind: 'formation',
     period: 'Depuis 2026',
     start: '2026-09',
-    title: "Bachelor Concepteur Développeur d'Applications",
+    title: "Bachelor Concepteur Développeur d'Applications, en alternance",
     shortTitle: "Bachelor à l'EPSI",
-    organization: 'EPSI',
+    organization: 'EPSI et Groupe\u00a0LILLET',
     location: 'Bordeaux',
     description:
-      "Projets menés en équipe sur des cas concrets, comme l'application de coaching santé PULSE.",
+      "À l'EPSI, projets menés en équipe sur des cas concrets, comme l'application de coaching santé PULSE.",
   },
   {
     id: 'stage-smatis',

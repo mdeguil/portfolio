@@ -11,17 +11,17 @@ const SWEEP_MS = 1800
 
 const kindClasses: Record<PlanKind, string> = {
   formation: 'bg-formation',
-  stage: 'bg-stage',
+  entreprise: 'bg-entreprise',
   projet: 'bg-projet',
 }
 
 const kindLabels: Record<PlanKind, string> = {
   formation: 'Formation',
-  stage: 'Stage',
+  entreprise: 'Entreprise',
   projet: 'Projet',
 }
 
-const kinds: PlanKind[] = ['formation', 'stage', 'projet']
+const kinds: PlanKind[] = ['formation', 'entreprise', 'projet']
 
 const gridClasses = 'md:grid md:grid-cols-[var(--spacing-aside)_1fr]'
 
@@ -53,7 +53,7 @@ export function CareerPlan({ rows }: CareerPlanProps) {
   return (
     <figure
       ref={ref}
-      aria-label="Planning de la formation, des stages et du projet principal"
+      aria-label="Planning de la formation, des expériences en entreprise et du projet principal"
       className={`flex flex-col gap-5 ${isInView ? '[--play:running]' : '[--play:paused]'}`}
     >
       <figcaption className={gridClasses}>

@@ -22,7 +22,7 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 ## Structure
 - `src/main.tsx` : point d'entrée, monte `<App />` dans `#root`
 - `src/App.tsx` : assemble les sections de la page (export nommé)
-- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, méthode, compétences, parcours) et ses types. Contenu réel, sauf les points listés en `TODO` en tête du fichier
+- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, méthode, compétences, parcours) et ses types. Contenu réel, sans rien inventer : un point à confirmer se note en `TODO` en tête du fichier
 - `src/components/` : une section ou un élément par fichier (`Header`, `Hero`, `CareerPlan`, `Projects`, `LeadProject`, `ProjectCard`, `ProjectLinks`, `ProjectTags`, `MethodSection`, `Skills`, `Timeline`, `About`, `Contact`, `Footer`, `Section`, `Row`, `Button`, `ButtonLink`, `CopyButton`, `Chip`, `SocialLinks`, `Reveal`)
 - `src/components/icons/` : icônes SVG inline
 - `src/assets/projets/<projet>.webp` : captures de projets en 16:10 (1200×750, 1800×1125 pour le projet mis en avant), importées dans `src/data/portfolio.ts`. De vraies captures, avec des données de démonstration
@@ -38,7 +38,7 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 Le site s'adresse à des recruteurs : sobre et factuel. Matéo a écarté l'illustration, les mini-jeux et les effets gratuits, jugés enfantins : ne pas en réintroduire.
 - **Fil conducteur** : la page se lit comme un planning, d'après Mura, le projet phare. L'accueil montre le parcours en diagramme de Gantt (`CareerPlan`), et les sections gardent la même grille : titre dans la première colonne (`--spacing-aside`), contenu à droite (à partir de `md:` pour l'accueil, de `lg:` pour les sections, où le contenu a besoin de plus de place). Seule exception : Projets (`layout="stacked"`), qui prend toute la largeur
 - **Couleurs** : un bleu franc (`brand`) pour l'en-tête, l'accueil, le contact et les éléments actifs ; ailleurs, blanc et bleu très pâle (`tint`) en alternance. Les autres couleurs ont un sens et ne servent qu'à lui, jamais à décorer ni pour du texte :
-  - `formation`, `stage` et `projet` : planning et parcours. Deux trios, un sur fond clair et un éclairci dans `tone-brand`, vérifiés pour les daltoniens : revérifier avant de les changer
+  - `formation`, `entreprise` (stages et alternance) et `projet` : planning et parcours. Deux trios, un sur fond clair et un éclairci dans `tone-brand`, vérifiés pour les daltoniens : revérifier avant de les changer
   - `accent-*` : une couleur par projet, inspirée de son interface, derrière sa capture et dans la section Compétences. Pour le projet mis en avant, seulement `teal` ou `violet` : les autres sont trop clairs pour porter du texte blanc
   - `alert` : problème trouvé, dans la section Méthode
 - **Projets** : le premier en grand (`LeadProject`), les autres en cartes de même format (`ProjectCard`), puis le lien vers GitHub dans la dernière case. Trois colonnes sur ordinateur, deux sur tablette : avec le projet mis en avant à part, cinq cartes et le lien remplissent la grille. Capture et couleur obligatoires, pour que la grille reste régulière. Pour un projet d'équipe, dire ce que Matéo y a fait, d'après l'historique du dépôt

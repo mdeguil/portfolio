@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import type { TimelineEntry } from '../data/portfolio.ts'
 import { Timeline } from './Timeline.tsx'
 
@@ -17,7 +17,7 @@ const entries: TimelineEntry[] = [
   },
   {
     id: 'ancien',
-    kind: 'stage',
+    kind: 'entreprise',
     start: '2023-09',
     end: '2024-06',
     period: '2023 – 2024',
@@ -37,12 +37,12 @@ describe('Timeline', () => {
     expect(screen.getByText('Entreprise A · Lyon')).toBeInTheDocument()
   })
 
-  it('distingue les stages des formations, et donne une ancre à chaque étape', () => {
+  it('distingue les expériences en entreprise des formations, et donne une ancre à chaque étape', () => {
     render(<Timeline entries={entries} />)
     const [recent, old] = screen.getAllByRole('listitem')
     expect(recent).toHaveAttribute('id', 'parcours-recent')
-    expect(recent).toHaveTextContent('Formation')
-    expect(old).toHaveTextContent('Stage')
+    expect(within(recent as HTMLElement).getByText('Formation')).toBeInTheDocument()
+    expect(within(old as HTMLElement).getByText('Entreprise')).toBeInTheDocument()
   })
 
   it("n'affiche pas de séparateur quand l'organisme ou le lieu manque", () => {

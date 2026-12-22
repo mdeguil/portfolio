@@ -3,7 +3,7 @@
 
 /* Un bleu franc, celui des plans d'architecte, pour l'en-tête, l'accueil et le contact ; du blanc et un bleu très pâle
    ailleurs. Les autres couleurs ont un sens et ne servent qu'à lui :
-   - `formation`, `stage` et `projet`, sur le planning de l'accueil et dans le parcours ;
+   - `formation`, `entreprise` et `projet`, sur le planning de l'accueil et dans le parcours ;
    - `accent-*`, une par projet, inspirée de son interface (voir `utils/accentClasses.ts`) ;
    - `alert`, un problème trouvé, dans la section Méthode. */
 @theme {
@@ -15,7 +15,7 @@
   --color-tint: #edf1fd;
 
   --color-formation: #2746a6;
-  --color-stage: #c46a12;
+  --color-entreprise: #c46a12;
   --color-projet: #0c7d62;
   --color-alert: #c2352b;
 
@@ -119,7 +119,7 @@
   --color-on-primary: var(--color-brand);
   /* Éclaircies pour ressortir sur le bleu. */
   --color-formation: #7f9dff;
-  --color-stage: #f0a020;
+  --color-entreprise: #f0a020;
   --color-projet: #2fbf8a;
   background-color: var(--color-surface);
   color: var(--color-on-surface);

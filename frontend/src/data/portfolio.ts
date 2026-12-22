@@ -178,9 +178,9 @@ export const projects: Project[] = [
     id: 'mura',
     title: 'Mura',
     description:
-      "Mon projet phare. Au départ, un tableau de tâches inspiré de Trello\u00a0; aujourd'hui, un outil complet à installer sur son propre serveur\u00a0: planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais.",
-    tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker'],
-    otherSkills: ['TypeScript', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest', 'Claude Code'],
+      "Mon projet phare. Au départ, un tableau de tâches inspiré de Trello\u00a0; aujourd'hui, un outil complet à installer sur son propre serveur\u00a0: planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais. Je le développe avec Claude Code.",
+    tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker', 'Claude Code'],
+    otherSkills: ['TypeScript', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
     repoUrl: 'https://github.com/mdeguil/mura',
     demoUrl: 'https://mura.novadev-studio.fr',
     demoLabel: 'Site',

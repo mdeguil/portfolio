@@ -11,10 +11,11 @@ describe('App', () => {
   it('affiche toutes les sections, chacune avec son ancre', () => {
     render(<App />)
     const sections = [
-      ['a-propos', 'À propos'],
       ['projets', 'Projets'],
+      ['methode', 'Méthode'],
       ['competences', 'Compétences'],
       ['parcours', 'Parcours'],
+      ['a-propos', 'À propos'],
       ['contact', 'Contact'],
     ]
     for (const [id, title] of sections) {
@@ -27,6 +28,14 @@ describe('App', () => {
     render(<App />)
     const projectsSection = screen.getByRole('region', { name: 'Projets' })
     expect(within(projectsSection).getAllByRole('article')).toHaveLength(projects.length)
+  })
+
+  it('ne contient aucun lien interne cassé', () => {
+    const { container } = render(<App />)
+    const targets = [...container.querySelectorAll('a[href^="#"]')].map((link) => link.getAttribute('href') ?? '')
+    const missing = targets.filter((href) => href !== '#' && !document.getElementById(href.slice(1)))
+    expect(targets.length).toBeGreaterThan(10)
+    expect(missing).toEqual([])
   })
 
   it("propose un lien mailto vers l'adresse e-mail", () => {

@@ -61,11 +61,15 @@ describe('ProjectCard', () => {
     )
   })
 
-  it('dessine un mutant par unité quand le projet a un dessin sans capture', () => {
-    const { container } = render(
-      <ProjectCard project={{ ...baseProject, drawing: { kind: 'mutants', count: 12 } }} />,
-    )
-    expect(container.querySelectorAll('ellipse')).toHaveLength(12)
-    expect(screen.queryByRole('img')).not.toBeInTheDocument()
+  it('précise le cadre du projet quand il est connu', () => {
+    const { rerender } = render(<ProjectCard project={{ ...baseProject, context: 'Projet personnel' }} />)
+    expect(screen.getByText('Projet personnel')).toBeInTheDocument()
+    rerender(<ProjectCard project={baseProject} />)
+    expect(screen.queryByText('Projet personnel')).not.toBeInTheDocument()
+  })
+
+  it.each([true, false])("n'affiche la capture qu'une fois (projet mis en avant : %s)", (isLead) => {
+    render(<ProjectCard project={{ ...baseProject, image: { src: '/projet.webp', alt: 'Capture' } }} isLead={isLead} />)
+    expect(screen.getAllByRole('img')).toHaveLength(1)
   })
 })

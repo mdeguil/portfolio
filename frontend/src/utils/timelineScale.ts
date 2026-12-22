@@ -12,8 +12,8 @@ function toMonths(value: string) {
 }
 
 /**
- * Place des périodes sur un axe commun, du premier mois de la plus ancienne au dernier mois de la plus tardive
- * (le mois actuel pour une période en cours). Toutes les valeurs sont des pourcentages de l'axe.
+ * Place des périodes sur un axe commun, du premier mois de la plus ancienne au mois actuel, ou au-delà
+ * si une fin est prévue plus tard. Toutes les valeurs sont des pourcentages de l'axe.
  */
 export function timelineScale(periods: Period[], now: Date) {
   const currentMonth = now.getFullYear() * 12 + now.getMonth()
@@ -24,7 +24,7 @@ export function timelineScale(periods: Period[], now: Date) {
     return { from, to }
   })
   const axisStart = Math.min(...bounds.map((bound) => bound.from))
-  const axisEnd = Math.max(...bounds.map((bound) => bound.to))
+  const axisEnd = Math.max(currentMonth + 1, ...bounds.map((bound) => bound.to))
   const toPercent = (months: number) => ((months - axisStart) / (axisEnd - axisStart)) * 100
 
   const years: { year: number; left: number }[] = []
@@ -36,5 +36,7 @@ export function timelineScale(periods: Period[], now: Date) {
     bars: bounds.map(({ from, to }) => ({ left: toPercent(from), width: toPercent(to) - toPercent(from) })),
     /** Débuts d'année civile compris dans l'axe. */
     years,
+    /** Fin du mois actuel. */
+    today: toPercent(currentMonth + 1),
   }
 }

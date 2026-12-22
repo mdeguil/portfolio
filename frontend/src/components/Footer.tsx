@@ -1,24 +1,16 @@
-import type { Profile } from '../data/portfolio.ts'
-import { SocialLinks } from './SocialLinks.tsx'
-
 const currentYear = new Date().getFullYear()
 
 type FooterProps = {
-  profile: Profile
+  name: string
 }
 
-export function Footer({ profile }: FooterProps) {
+export function Footer({ name }: FooterProps) {
   return (
-    <footer className="bg-surface">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-6 md:gap-6 md:px-8 md:py-8">
-        <p className="text-label-sm text-on-surface-muted tabular-nums md:text-label-md">
-          © {currentYear} {profile.name}. Tous droits réservés.
+    <footer className="tone-ink">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <p className="border-t border-outline py-6 text-label-sm text-on-surface-muted">
+          © {currentYear} {name}. Tous droits réservés.
         </p>
-        <SocialLinks
-          githubUrl={profile.githubUrl}
-          linkedinUrl={profile.linkedinUrl}
-          variant="plain"
-        />
       </div>
     </footer>
   )

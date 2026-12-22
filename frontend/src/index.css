@@ -1,49 +1,48 @@
-@import "@fontsource-variable/recursive/casl.css";
+@import "@fontsource-variable/mona-sans/wdth.css";
 @import "tailwindcss";
 
-/* Palette prélevée sur le portrait de Matéo : vert des yeux (`iris`), bleu du t-shirt (`shirt`),
-   brun des cheveux (`ink`) et teinte de la peau (`skin`). Voir docs/portrait/README.md. */
+/* Encre bleu nuit sur blanc. Les trois couleurs ont un sens et ne servent qu'à lui :
+   `formation`, `stage` et `projet`, sur le planning de l'accueil et dans le parcours. */
 @theme {
-  /* Recursive : axe CASL de 0 (tracé droit, façon code) à 1 (tracé au pinceau).
-     Les lettres gardent la même largeur quels que soient CASL et la graisse : on peut les animer sans décaler le texte. */
-  --font-sans: "Recursive Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Mona Sans : axe de largeur de 75 % à 125 %. Titres en `font-stretch-expanded`, texte à largeur normale. */
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-iris: #8fd0b0;
-  --color-iris-light: #b9e6cf;
-  --color-shirt: #3d4c69;
-  --color-ink: #191714;
-  --color-skin: #f0c3a2;
-  --color-paper: #f7f1ea;
+  --color-ink: #111c2b;
+  --color-formation: #2746a6;
+  --color-stage: #c46a12;
+  --color-projet: #0c7d62;
 
-  --color-surface: #1c2436;
-  --color-surface-container: #263048;
-  --color-surface-chip: #313d59;
-  --color-on-surface: #f7f1ea;
-  --color-on-surface-chip: #e9e6e6;
-  --color-on-surface-muted: #c3cadb;
-  --color-outline: #3d4c69;
-  --color-outline-strong: #64769d;
-  --color-primary: #9fe0c0;
-  --color-on-primary: #191714;
+  --color-surface: #ffffff;
+  --color-surface-container: #f0f3f7;
+  --color-on-surface: var(--color-ink);
+  --color-on-surface-muted: #4b596a;
+  --color-outline: #d8dfe7;
+  --color-outline-strong: #77869a;
+  --color-primary: var(--color-ink);
+  --color-on-primary: #ffffff;
 
-  --text-display: clamp(4rem, 2.2rem + 8vw, 9.25rem);
-  --text-display--line-height: 0.86;
-  --text-display--letter-spacing: -0.03em;
-  --text-headline-xl: clamp(2.5rem, 1.75rem + 3vw, 4.25rem);
-  --text-headline-xl--line-height: 1;
-  --text-headline-xl--letter-spacing: -0.02em;
-  --text-headline-lg: 2rem;
-  --text-headline-lg--line-height: 2.375rem;
+  /* Première colonne de la page : titres des sections et libellés du planning, alignés du haut en bas. */
+  --spacing-aside: 16rem;
+
+  /* Sur deux lignes en mobile, sur une seule et toute la largeur à partir de `md:`. */
+  --text-display: 17vw;
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.035em;
+  --text-display-wide: min(9vw, 6.5rem);
+  --text-display-wide--line-height: 1;
+  --text-display-wide--letter-spacing: -0.035em;
+  --text-headline-lg: 1.625rem;
+  --text-headline-lg--line-height: 2rem;
   --text-headline-lg--letter-spacing: -0.015em;
   --text-headline-md: 1.375rem;
   --text-headline-md--line-height: 1.75rem;
   --text-headline-md--letter-spacing: -0.01em;
   /* L'adresse e-mail tient sur une ligne dès 320 px de large. */
-  --text-email: clamp(1.125rem, 5.8vw, 3rem);
+  --text-email: clamp(1.125rem, 5.4vw, 2.5rem);
   --text-email--line-height: 1.2;
-  --text-title-md: 1.125rem;
+  --text-title-md: 1.0625rem;
   --text-title-md--line-height: 1.5rem;
-  --text-title-md--font-weight: 700;
+  --text-title-md--font-weight: 650;
   --text-body-lg: 1.1875rem;
   --text-body-lg--line-height: 1.875rem;
   --text-body-md: 1rem;
@@ -58,229 +57,50 @@
   --text-label-sm--line-height: 1.125rem;
   --text-label-sm--font-weight: 500;
 
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  /* D'une lettre fine et droite à une lettre grasse au pinceau. */
-  @keyframes letter-in {
-    from {
-      font-weight: 300;
-      font-variation-settings: "CASL" 0;
-    }
-  }
-
-  /* Tracé d'un chemin SVG avec `pathLength={1}`. */
-  @keyframes draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  /* Point lumineux qui parcourt le même chemin, puis s'efface. */
-  @keyframes trace {
-    from {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
-    90% {
-      opacity: 1;
-    }
-    to {
-      stroke-dashoffset: -1;
-      opacity: 0;
-    }
-  }
-
-  @keyframes appear {
-    from {
-      opacity: 0;
-      scale: 0.2;
-    }
-    to {
-      opacity: 1;
-      scale: 1;
-    }
-  }
-
-  @keyframes vanish {
-    from {
-      opacity: 1;
-      scale: 1;
-    }
-    40% {
-      opacity: 1;
-      scale: 1.35;
-    }
-    to {
-      opacity: 0;
-      scale: 0.2;
-    }
-  }
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
 
   @keyframes grow-x {
     from {
       scale: 0 1;
     }
-    to {
-      scale: 1 1;
+  }
+
+  /* Élément aussi large que la frise, dont seul le bord droit se voit : il la balaie de gauche à droite. */
+  @keyframes sweep {
+    from {
+      translate: -100% 0;
     }
   }
 
-  /* L'étiquette du t-shirt se balance puis se pose. */
-  @keyframes label-swing {
+  @keyframes fade {
     from {
       opacity: 0;
-      rotate: -9deg;
-    }
-    30% {
-      opacity: 1;
-      rotate: 5deg;
-    }
-    60% {
-      rotate: -1deg;
-    }
-    to {
-      opacity: 1;
-      rotate: 2deg;
     }
   }
 }
 
-/* `inline` est indispensable : sans lui, `var(--delay)` et `var(--play)` seraient calculés une fois pour toutes sur `:root`,
-   et toutes les animations partiraient ensemble au chargement, sans délai et hors de l'écran.
+/* `inline` est indispensable : sans lui, `var(--delay)`, `var(--duration)` et `var(--play)` seraient calculés une fois
+   pour toutes sur `:root`, et toutes les barres partiraient ensemble au chargement.
    Le parent pose `[--play:paused]`, puis `[--play:running]` à son arrivée à l'écran. */
 @theme inline {
-  --animate-fade-up: fade-up 600ms ease-out both;
-  --animate-letter: letter-in 700ms ease-out var(--delay, 0ms) backwards var(--play, running);
-  --animate-draw: draw 2200ms ease-in-out var(--delay, 0ms) both var(--play, running);
-  --animate-trace: trace 2200ms ease-in-out var(--delay, 0ms) both var(--play, running);
-  --animate-appear: appear 400ms ease-out var(--delay, 0ms) both var(--play, running);
-  --animate-vanish: vanish 400ms ease-in var(--delay, 0ms) both var(--play, running);
-  --animate-bar: grow-x 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both var(--play, running);
-  --animate-label-swing: label-swing 1400ms ease-out var(--delay, 0ms) both var(--play, running);
+  --animate-bar: grow-x var(--duration, 600ms) linear var(--delay, 0ms) both var(--play, running);
+  --animate-sweep: sweep var(--duration, 600ms) linear var(--delay, 0ms) both var(--play, running);
+  --animate-fade: fade 400ms ease-out var(--delay, 0ms) both var(--play, running);
 }
 
-/* Tons de section : redéfinissent les tokens pour tout ce qu'elles contiennent.
-   Chaque ton fixe tous les tokens qu'il utilise : on peut poser un encart d'un ton dans une section d'un autre. */
-@utility tone-shirt {
-  --color-surface: var(--color-shirt);
-  --color-surface-container: #4a5a7a;
-  --color-on-surface: var(--color-paper);
-  --color-on-surface-muted: #d3d9e6;
-  --color-outline: #56678a;
-  --color-outline-strong: #8494b5;
-  --color-primary: #9fe0c0;
+/* Section sombre : redéfinit les tokens pour tout ce qu'elle contient, les classes habituelles restent valables. */
+@utility tone-ink {
+  --color-surface: var(--color-ink);
+  --color-surface-container: #1d2a3c;
+  --color-on-surface: #ffffff;
+  --color-on-surface-muted: #b7c2cf;
+  --color-outline: #33435a;
+  --color-outline-strong: #77869a;
+  --color-primary: #ffffff;
   --color-on-primary: var(--color-ink);
   background-color: var(--color-surface);
   color: var(--color-on-surface);
-}
-
-@utility tone-iris {
-  --color-surface: var(--color-iris);
-  --color-surface-container: var(--color-iris-light);
-  --color-on-surface: var(--color-ink);
-  --color-on-surface-muted: #26352e;
-  --color-outline: #5d9b7d;
-  --color-outline-strong: var(--color-ink);
-  --color-primary: var(--color-ink);
-  --color-on-primary: var(--color-paper);
-  background-color: var(--color-surface);
-  color: var(--color-on-surface);
-}
-
-@utility tone-skin {
-  --color-surface: var(--color-skin);
-  --color-surface-container: #f8dcc6;
-  --color-on-surface: var(--color-ink);
-  --color-on-surface-muted: #4a382d;
-  --color-outline: #cf9c77;
-  --color-outline-strong: #7c5438;
-  --color-primary: var(--color-ink);
-  --color-on-primary: var(--color-paper);
-  background-color: var(--color-surface);
-  color: var(--color-on-surface);
-}
-
-@utility tone-paper {
-  --color-surface: var(--color-paper);
-  --color-surface-container: #ffffff;
-  --color-on-surface: var(--color-ink);
-  --color-on-surface-muted: #4b4742;
-  --color-outline: #d8ccbe;
-  --color-outline-strong: #9d8f80;
-  --color-primary: #2f7355;
-  --color-on-primary: var(--color-paper);
-  --color-skin: #c67c52;
-  background-color: var(--color-surface);
-  color: var(--color-on-surface);
-}
-
-/* Axe « pinceau » de Recursive. */
-@utility font-casual {
-  font-variation-settings: "CASL" 1;
-}
-
-@utility font-linear {
-  font-variation-settings: "CASL" 0;
-}
-
-/* Barre de progression de la lecture, calée sur le défilement de la page.
-   Sans prise en charge du navigateur, elle reste à l'échelle 0 : l'effet disparaît, sans casse. */
-@utility animate-scroll-progress {
-  @supports (animation-timeline: scroll()) {
-    animation: grow-x linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-
-/* En-tête transparent tout en haut de la page, qui prend sa couleur de fond dès qu'on défile.
-   Sans prise en charge du navigateur, il garde simplement sa couleur de fond. */
-@utility animate-header-fill {
-  @supports (animation-timeline: scroll()) {
-    animation: header-fill linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0 5rem;
-  }
-}
-
-@keyframes header-fill {
-  from {
-    background-color: transparent;
-  }
-}
-
-/* Halo sur la bordure de 1px, qui suit le pointeur : --pointer-x / --pointer-y posés par `trackPointer`. */
-@utility border-spotlight {
-  padding: 1px;
-  background-image: radial-gradient(
-    var(--spotlight-size, 18rem) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    var(--color-primary),
-    transparent 70%
-  );
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-
-/* Inclinaison 3D vers le pointeur (--pointer-px / --pointer-py posés par `trackPointer`).
-   `--tilt` règle la force (1 par défaut). Les enfants en `translate-z-*` dans un parent `transform-3d` semblent flotter devant. */
-@utility tilt-3d {
-  transform: perspective(60rem) rotateX(calc((0.5 - var(--pointer-py, 0.5)) * 9deg * var(--tilt, 1)))
-    rotateY(calc((var(--pointer-px, 0.5) - 0.5) * 11deg * var(--tilt, 1)));
 }
 
 @layer base {
@@ -298,8 +118,8 @@
   }
 
   ::selection {
-    background-color: var(--color-skin);
-    color: var(--color-ink);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
   }
 
   @media (prefers-reduced-motion: no-preference) {

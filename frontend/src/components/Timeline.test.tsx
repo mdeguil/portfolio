@@ -10,6 +10,7 @@ const entries: TimelineEntry[] = [
     end: '2026-06',
     period: '2025 – 2026',
     title: 'Poste récent',
+    shortTitle: 'Poste récent',
     organization: 'Entreprise A',
     location: 'Lyon',
     description: 'Description A.',
@@ -21,6 +22,7 @@ const entries: TimelineEntry[] = [
     end: '2024-06',
     period: '2023 – 2024',
     title: 'Poste ancien',
+    shortTitle: 'Poste ancien',
     organization: 'Entreprise B',
     location: 'Paris',
     description: 'Description B.',
@@ -35,18 +37,20 @@ describe('Timeline', () => {
     expect(screen.getByText('Entreprise A · Lyon')).toBeInTheDocument()
   })
 
-  it('met en avant la période de la première entrée uniquement', () => {
+  it('distingue les stages des formations, et donne une ancre à chaque étape', () => {
     render(<Timeline entries={entries} />)
-    expect(screen.getByText('2025 – 2026')).toHaveClass('text-primary')
-    expect(screen.getByText('2023 – 2024')).not.toHaveClass('text-primary')
+    const [recent, old] = screen.getAllByRole('listitem')
+    expect(recent).toHaveAttribute('id', 'parcours-recent')
+    expect(recent).toHaveTextContent('Formation')
+    expect(old).toHaveTextContent('Stage')
   })
 
   it("n'affiche pas de séparateur quand l'organisme ou le lieu manque", () => {
     render(
       <Timeline
         entries={[
-          { id: 'sans-lieu', kind: 'formation', start: '2024-01', period: '2024', title: 'Formation', organization: 'École', description: '.' },
-          { id: 'sans-rien', kind: 'formation', start: '2023-01', end: '2023-12', period: '2023', title: 'Autre', description: '.' },
+          { id: 'sans-lieu', kind: 'formation', start: '2024-01', period: '2024', title: 'Formation', shortTitle: 'Formation', organization: 'École', description: '.' },
+          { id: 'sans-rien', kind: 'formation', start: '2023-01', end: '2023-12', period: '2023', title: 'Autre', shortTitle: 'Autre', description: '.' },
         ]}
       />,
     )

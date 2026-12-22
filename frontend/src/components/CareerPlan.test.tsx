@@ -21,7 +21,7 @@ describe('CareerPlan', () => {
   it('explique les couleurs par une légende', () => {
     render(<CareerPlan rows={rows} />)
     const legend = within(screen.getByRole('figure')).getAllByRole('list')[0] as HTMLElement
-    expect(within(legend).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Formation', 'Stage', 'Projet'])
+    expect(within(legend).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Formation', 'Entreprise', 'Projet'])
   })
 
   it('attend d’être à l’écran pour se remplir', () => {

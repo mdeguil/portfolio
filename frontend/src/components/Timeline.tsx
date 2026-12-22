@@ -9,12 +9,12 @@ type EntryKind = TimelineEntry['kind']
 // Mêmes couleurs que sur le planning de l'accueil.
 const kindClasses: Record<EntryKind, string> = {
   formation: 'bg-formation',
-  stage: 'bg-stage',
+  entreprise: 'bg-entreprise',
 }
 
 const kindLabels: Record<EntryKind, string> = {
   formation: 'Formation',
-  stage: 'Stage',
+  entreprise: 'Entreprise',
 }
 
 type TimelineProps = {

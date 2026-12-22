@@ -285,7 +285,7 @@ export const passions: Record<'games' | 'music' | 'agents', Passion> = {
     id: 'agents-ia',
     title: 'Agents IA',
     description:
-      "J'écris mes propres agents pour Claude Code\u00a0: un pour développer, un pour tester, un pour relire. Voici pourquoi le dernier est indispensable, avec une vraie faille du projet Réservations.",
+      "J'écris mes propres agents pour Claude Code, réunis dans un plugin\u00a0: un pour développer, un pour tester, un pour relire. Voici pourquoi le dernier est indispensable, avec une vraie faille du projet Réservations.",
     link: { label: 'Voir Réservations', href: '#projet-reservations' },
   },
 }

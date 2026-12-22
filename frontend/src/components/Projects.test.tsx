@@ -18,12 +18,6 @@ describe('Projects', () => {
     expect(cards.map((card) => card.classList.contains('tone-accent'))).toEqual([true, false, false])
   })
 
-  it('termine la grille par le lien vers GitHub', () => {
-    render(<Projects projects={projects} githubUrl="https://github.com/exemple" />)
-    const lastItem = screen.getAllByRole('listitem').at(-1)!
-    expect(within(lastItem).getByRole('link', { name: /Tous mes projets sur GitHub/ })).toHaveAttribute('href', 'https://github.com/exemple')
-  })
-
   it('affiche un message quand il n’y a aucun projet', () => {
     render(<Projects projects={[]} githubUrl="https://github.com/exemple" />)
     expect(screen.getByText('Projets à venir.')).toBeInTheDocument()

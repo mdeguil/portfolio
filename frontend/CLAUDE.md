@@ -25,7 +25,7 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 - `src/data/portfolio.ts` : **tout le contenu** (profil, projets, méthode, compétences, parcours) et ses types. Contenu réel, sauf les points listés en `TODO` en tête du fichier
 - `src/components/` : une section ou un élément par fichier (`Header`, `Hero`, `CareerPlan`, `Projects`, `LeadProject`, `ProjectCard`, `ProjectLinks`, `ProjectTags`, `MethodSection`, `Skills`, `Timeline`, `About`, `Contact`, `Footer`, `Section`, `Row`, `Button`, `ButtonLink`, `CopyButton`, `Chip`, `SocialLinks`, `Reveal`)
 - `src/components/icons/` : icônes SVG inline
-- `src/assets/projets/<projet>.webp` : captures de projets en 16:10 (1200×750, 1800×1125 pour le projet mis en avant), importées dans `src/data/portfolio.ts`. De vraies captures, avec des données de démonstration
+- `src/assets/projets/<projet>.webp` : captures de projets en 16:10 (1200×750, 1800×1125 pour le projet mis en avant), importées dans `src/data/portfolio.ts`. De vraies captures, avec des données de démonstration, sauf `advent-of-code` : dépôt privé, donc un calendrier dessiné. Ne publier ni son code, ni les énoncés, ni les données personnelles d'entrée de l'Advent of Code
 - `src/utils/` : `careerPlan` (lignes du planning de l'accueil), `timelineScale` (place des périodes sur un axe commun), `periodSide` (côté où écrire une période), `anchors` (ancres des projets et des étapes du parcours), `buttonClasses` (apparence commune à `Button` et `ButtonLink`), `accentClasses` (couleur propre à chaque projet)
 - `src/hooks/` : `useInView` (arrivée à l'écran) et `useActiveSection` (lien de la section en cours dans l'en-tête ; `null` en haut de page)
 - `src/index.css` : police Mona Sans (`@fontsource-variable/mona-sans`, axes graisse et largeur), Tailwind, tokens et animations dans `@theme`, fonds colorés (`tone-*`), styles de base
@@ -41,7 +41,7 @@ Le site s'adresse à des recruteurs : sobre et factuel. Matéo a écarté l'illu
   - `formation`, `stage` et `projet` : planning et parcours. Deux trios, un sur fond clair et un éclairci dans `tone-brand`, vérifiés pour les daltoniens : revérifier avant de les changer
   - `accent-*` : une couleur par projet, inspirée de son interface, derrière sa capture et dans la section Compétences. Pour le projet mis en avant, seulement `teal` ou `violet` : les autres sont trop clairs pour porter du texte blanc
   - `alert` : problème trouvé, dans la section Méthode
-- **Projets** : le premier en grand (`LeadProject`), les autres en cartes de même format (`ProjectCard`), puis le lien vers GitHub dans la dernière case. Trois colonnes sur ordinateur, deux sur tablette : avec le projet mis en avant à part, cinq cartes et le lien remplissent la grille. Capture et couleur obligatoires, pour que la grille reste régulière. Pour un projet d'équipe, dire ce que Matéo y a fait, d'après l'historique du dépôt
+- **Projets** : le premier en grand (`LeadProject`), les autres en cartes de même format (`ProjectCard`). Trois colonnes sur ordinateur, deux sur tablette : avec le projet mis en avant à part, six cartes remplissent la grille. Capture et couleur obligatoires, pour que la grille reste régulière. Pour un projet d'équipe, dire ce que Matéo y a fait, d'après l'historique du dépôt
 - **Police** : Mona Sans. `font-stretch-expanded` réservé au nom, aux titres de section et au projet mis en avant
 - **Mouvement** : un seul moment fort, le balayage du planning, où chaque barre se remplit à sa date. Ailleurs, de simples fondus (`Reveal`)
 

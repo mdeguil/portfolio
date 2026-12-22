@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react'
-import { CheckIcon } from './icons/CheckIcon.tsx'
-import { CopyIcon } from './icons/CopyIcon.tsx'
-
-/** Durée d'affichage de la confirmation « Copiée » (ms). */
-const CONFIRMATION_MS = 2000
+import { Button } from './Button.tsx'
 
 type CopyState = 'idle' | 'copied' | 'failed'
+
+/** Durée d'affichage du résultat : l'échec donne une consigne, il faut le temps de la lire. */
+const RESULT_MS = { copied: 2000, failed: 5000 } as const
 
 const stateLabels: Record<CopyState, string> = {
   idle: "Copier l'adresse",
   copied: 'Adresse copiée',
-  failed: 'Copie impossible : sélectionnez l’adresse',
+  failed: "Copie impossible\u00a0: sélectionnez l'adresse",
 }
 
 type CopyButtonProps = {
@@ -23,7 +22,7 @@ export function CopyButton({ value }: CopyButtonProps) {
 
   useEffect(() => {
     if (state === 'idle') return
-    const timeout = window.setTimeout(() => setState('idle'), CONFIRMATION_MS)
+    const timeout = window.setTimeout(() => setState('idle'), RESULT_MS[state])
     return () => window.clearTimeout(timeout)
   }, [state])
 
@@ -37,18 +36,15 @@ export function CopyButton({ value }: CopyButtonProps) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="inline-flex min-h-11 items-center gap-2 rounded-md border border-outline bg-surface-panel px-4 font-mono text-code-md text-on-surface transition-colors duration-150 ease-out hover:border-outline-strong"
-    >
-      {state === 'copied' ? (
-        <CheckIcon className="h-4 w-4 shrink-0 text-success motion-safe:animate-pop-in" />
-      ) : (
-        <CopyIcon className="h-4 w-4 shrink-0" />
-      )}
-      {/* Annoncé par les lecteurs d'écran quand le libellé change. */}
-      <span aria-live="polite">{stateLabels[state]}</span>
-    </button>
+    <>
+      <Button variant="secondary" onClick={copy}>
+        {/* Largeur du libellé de départ, pour que la confirmation ne décale rien autour. */}
+        <span className="inline-block min-w-32.5">{stateLabels[state]}</span>
+      </Button>
+      {/* Hors du bouton : les lecteurs d'écran n'annoncent pas toujours ce qui change dedans. */}
+      <span role="status" className="sr-only">
+        {state === 'idle' ? '' : stateLabels[state]}
+      </span>
+    </>
   )
 }

@@ -8,7 +8,7 @@ Site portfolio personnel. Monorepo sans workspaces npm : chaque application a so
 | `frontend/` | Interface React 19 + TypeScript + Tailwind v4 (Vite) | `frontend/CLAUDE.md` |
 | `backend/` | **Pas encore créé.** À ajouter seulement si une base de données devient nécessaire : Node + TypeScript (skill `dev-agents:stack-node`) | — |
 
-Design : thème « session avec un agent IA », clair ou sombre selon le système, décrit dans `frontend/CLAUDE.md` (section « Design »). Les maquettes Stitch de `docs/maquettes/` sont celles de la première version, gardées pour l'historique.
+Identité visuelle : `docs/portrait/README.md` (palette et calques tirés du portrait). Maquettes de départ : `docs/maquettes/`, référence de structure seulement (voir son `README.md`).
 
 Quand le backend existera : créer `backend/CLAUDE.md`, et en dev faire passer les appels du front par un proxy `/api` dans `frontend/vite.config.ts` plutôt que d'écrire l'URL du backend en dur.
 

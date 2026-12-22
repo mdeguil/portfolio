@@ -1,25 +1,44 @@
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { CopyButton } from './CopyButton.tsx'
 
 describe('CopyButton', () => {
-  it('copie la valeur et confirme la copie', async () => {
-    const user = userEvent.setup()
-    render(<CopyButton value="moi@exemple.fr" />)
+  const writeText = vi.fn<(text: string) => Promise<void>>()
 
-    await user.click(screen.getByRole('button', { name: "Copier l'adresse" }))
-
-    expect(await navigator.clipboard.readText()).toBe('moi@exemple.fr')
-    expect(screen.getByRole('button', { name: 'Adresse copiée' })).toBeInTheDocument()
+  beforeEach(() => {
+    vi.useFakeTimers()
+    writeText.mockReset().mockResolvedValue()
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
   })
 
-  it('invite à sélectionner l’adresse quand la copie échoue', async () => {
-    const user = userEvent.setup()
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+  })
+
+  async function clickCopy() {
     render(<CopyButton value="moi@exemple.fr" />)
-    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('refusé'))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: "Copier l'adresse" })))
+  }
 
-    await user.click(screen.getByRole('button', { name: "Copier l'adresse" }))
+  it('copie la valeur, le confirme, puis reprend son libellé', async () => {
+    await clickCopy()
+    expect(writeText).toHaveBeenCalledExactlyOnceWith('moi@exemple.fr')
+    expect(screen.getByRole('button', { name: 'Adresse copiée' })).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Adresse copiée')
 
+    act(() => vi.advanceTimersByTime(2000))
+    expect(screen.getByRole('button', { name: "Copier l'adresse" })).toBeInTheDocument()
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+  })
+
+  it("invite à sélectionner l'adresse quand la copie échoue", async () => {
+    writeText.mockRejectedValue(new Error('refusé'))
+    await clickCopy()
+    act(() => vi.advanceTimersByTime(4000))
     expect(screen.getByRole('button', { name: /Copie impossible/ })).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Copie impossible')
+
+    act(() => vi.advanceTimersByTime(1000))
+    expect(screen.getByRole('button', { name: "Copier l'adresse" })).toBeInTheDocument()
   })
 })

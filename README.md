@@ -70,7 +70,9 @@ Toutes les commandes se lancent depuis `frontend/`.
 ```text
 portfolio/
 ├── CLAUDE.md            # Contexte du projet pour les agents IA
-├── docs/maquettes/      # Maquettes Stitch de la première version (historique)
+├── docs/
+│   ├── maquettes/       # Maquettes Stitch (structure de départ)
+│   └── portrait/        # Portrait d'origine et palette qui en est tirée
 └── frontend/            # Application React
     ├── CLAUDE.md        # Conventions du frontend
     ├── index.html       # Page HTML d'entrée
@@ -78,12 +80,11 @@ portfolio/
     ├── src/
     │   ├── main.tsx     # Point d'entrée React
     │   ├── App.tsx      # Assemble les sections de la page
-    │   ├── assets/      # Portrait et captures des projets (WebP)
+    │   ├── assets/      # Calques du portrait et captures des projets (WebP)
     │   ├── components/  # Sections et éléments d'interface
     │   ├── data/        # Contenu du portfolio (portfolio.ts)
-    │   ├── hooks/       # Animations au défilement, section en cours, session du haut de page, compteurs
-    │   ├── utils/       # Préférence « réduire les animations », cascade, halo du pointeur, réseau animé
-    │   ├── index.css    # Polices, Tailwind, tokens clair et sombre, utilitaires
+    │   ├── hooks/       # Animations au défilement, regard du portrait, lecture de la boucle, section en cours
+    │   ├── index.css    # Import de Tailwind et styles globaux
     │   └── test/        # Configuration des tests
     ├── vite.config.ts   # Config Vite, Tailwind et Vitest
     └── package.json
@@ -91,13 +92,11 @@ portfolio/
 
 ## Modifier le contenu
 
-Tout le texte du site (profil, projets, compétences, parcours, liens) est dans [`frontend/src/data/portfolio.ts`](frontend/src/data/portfolio.ts). Le contenu est tiré des dépôts GitHub et de l'ancien portfolio de BTS ; les points encore à compléter sont listés en tête du fichier (`TODO`).
+Tout le texte du site (profil, traits de caractère, passions, projets, compétences, parcours, liens) est dans [`frontend/src/data/portfolio.ts`](frontend/src/data/portfolio.ts). Le contenu est tiré des dépôts GitHub et de l'ancien portfolio de BTS ; les points encore à compléter sont listés en tête du fichier (`TODO`).
 
-## Design
+## Identité visuelle
 
-Le site se présente comme une session avec un agent IA : en haut de page, sur fond de réseau de neurones animé, le visiteur demande « Présente-toi en quelques mots », l'agent lit le profil étape par étape et la réponse s'écrit mot à mot (la session peut être rejouée). Chaque section répond ensuite à une question tapée à l'écran (« Montre-moi tes projets », « Quelle est ta stack ? »…), et son contenu apparaît en cascade. Les réponses viennent du contenu du site, sans vrai modèle derrière. Les animations s'arrêtent si le visiteur a demandé à les réduire. Le thème est clair ou sombre selon le réglage de l'appareil. Couleurs, polices et règles sont décrites dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md) (section « Design »).
-
-Les maquettes Stitch de la première version restent dans [`docs/maquettes/`](docs/maquettes/README.md), pour l'historique.
+Les maquettes de départ sont dans [`docs/maquettes/`](docs/maquettes/README.md). Le style actuel (couleurs, police, animations) vient du portrait : voir [`docs/portrait/`](docs/portrait/README.md).
 
 ## Conventions
 

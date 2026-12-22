@@ -1,134 +1,120 @@
 import type { Project } from '../data/portfolio.ts'
-import { trackSpotlight } from '../utils/spotlight.ts'
+import { trackPointer } from '../utils/trackPointer.ts'
 import { Chip } from './Chip.tsx'
 import { ExternalLinkIcon } from './icons/ExternalLinkIcon.tsx'
 import { GitHubIcon } from './icons/GitHubIcon.tsx'
+import { ProjectVisual } from './ProjectVisual.tsx'
 
-/** `wide` : capture à gauche du texte à partir de `md:` ; `stacked` : capture au-dessus. */
-export type ProjectCardLayout = 'wide' | 'stacked'
+type ProjectCardLayout = 'stacked' | 'featured'
 
 type ProjectCardProps = {
   project: Project
+  /** `featured` : sur desktop, capture en grand à gauche et texte à droite. */
   layout?: ProjectCardLayout
-  /** Projet phare : titre plus grand. */
-  isFeatured?: boolean
 }
 
-const layoutClasses: Record<ProjectCardLayout, string> = {
-  wide: 'flex flex-col md:grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]',
-  stacked: 'flex flex-col',
-}
-
-// En mise en page large, la capture prend la hauteur du texte : cadrage en haut à gauche, là où sont les titres.
+// L'image se rogne elle-même, au rayon intérieur de la carte (rayon moins la bordure) : la carte ne rogne pas
+// son contenu, car le halo déborde sur sa bordure.
 const mediaClasses: Record<ProjectCardLayout, string> = {
-  wide: 'aspect-video border-b border-outline md:aspect-auto md:h-full md:min-h-72 md:border-r md:border-b-0',
-  stacked: 'aspect-video border-b border-outline',
+  stacked: 'rounded-t-[calc(var(--radius-lg)-1px)]',
+  featured:
+    'rounded-t-[calc(var(--radius-lg)-1px)] md:w-3/5 md:shrink-0 md:rounded-l-[calc(var(--radius-lg)-1px)] md:rounded-tr-none',
 }
 
-const imageClasses: Record<ProjectCardLayout, string> = {
-  wide: 'object-cover object-left-top',
-  stacked: 'object-cover',
+const articleClasses: Record<ProjectCardLayout, string> = {
+  stacked: 'flex-col',
+  // Une grande carte s'incline moins : le même angle déplacerait beaucoup plus ses bords.
+  featured: 'flex-col [--tilt:0.35] md:flex-row',
 }
 
-const bodyClasses: Record<ProjectCardLayout, string> = {
-  wide: 'gap-4 p-6 md:justify-center md:p-10',
-  stacked: 'gap-3 p-5 md:p-6',
+const titleClasses: Record<ProjectCardLayout, string> = {
+  stacked: 'text-headline-md',
+  featured: 'text-headline-md md:text-headline-lg',
 }
 
-const titleClasses = {
-  featured: 'text-headline-md',
-  regular: 'text-title-lg',
-} as const
-
-const linkClasses =
-  'group/link inline-flex min-h-11 items-center gap-2 font-mono text-code-md transition-colors duration-150 ease-out'
-
-const linkIconClasses =
-  'h-4 w-4 shrink-0 transition-transform duration-150 ease-out motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5'
-
-/**
- * Carte de projet : capture, description, technologies et liens.
- * Au survol, la carte se soulève, la capture s'approche et un halo suit le pointeur.
- */
-export function ProjectCard({ project, layout = 'stacked', isFeatured = false }: ProjectCardProps) {
+export function ProjectCard({ project, layout = 'stacked' }: ProjectCardProps) {
   const hasLinks = Boolean(project.repoUrl || project.demoUrl)
   const demoLabel = project.demoLabel ?? 'Démo'
 
   return (
-    <article
-      onPointerMove={trackSpotlight}
-      className={`group relative h-full overflow-hidden rounded-lg border border-outline bg-surface-panel transition duration-300 ease-out hover:border-primary/50 hover:shadow-[0_18px_40px_-28px_color-mix(in_oklab,var(--color-primary)_60%,transparent)] motion-safe:hover:-translate-y-1 ${layoutClasses[layout]}`}
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-spotlight opacity-0 transition-opacity duration-300 group-hover:opacity-100 print:hidden"
-      />
-      <div className={`relative overflow-hidden bg-surface-sunken ${mediaClasses[layout]}`}>
-        {project.image ? (
-          <img
-            src={project.image.src}
-            alt={project.image.alt}
-            loading="lazy"
-            className={`h-full w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04] ${imageClasses[layout]}`}
-          />
-        ) : (
-          // Sans capture : un canevas vide (la trame glisse au survol) et le dossier du projet.
-          <div
-            aria-hidden="true"
-            className="flex h-full w-full items-end bg-dot-grid p-5 motion-safe:group-hover:animate-grid-drift md:p-6"
-          >
-            <span className="flex items-center rounded-sm border border-outline bg-surface-panel px-2.5 py-1.5 font-mono text-code-sm text-on-surface-muted">
-              ~/projets/{project.id}
-              <span className="ml-1 inline-block h-3.5 w-[0.45em] rounded-[1px] bg-primary opacity-0 transition-opacity duration-150 group-hover:opacity-100 motion-safe:group-hover:animate-caret" />
-            </span>
-          </div>
-        )}
-      </div>
+    // Le survol est détecté par ce conteneur fixe, pas par la carte qui s'incline : sinon, près d'un bord,
+    // la carte pourrait s'écarter de la souris, perdre le survol, se redresser et osciller.
+    <div onPointerMove={trackPointer} className="group h-full">
+      <article
+        className={`relative flex h-full rounded-lg border border-outline bg-surface-container transition duration-200 ease-out transform-3d motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:tilt-3d ${articleClasses[layout]}`}
+      >
+        <div className={`aspect-video overflow-hidden bg-shirt ${mediaClasses[layout]}`}>
+          {project.image ? (
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              loading="lazy"
+              className="h-full w-full origin-top-left object-cover object-left-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-105"
+            />
+          ) : project.drawing ? (
+            <ProjectVisual drawing={project.drawing} />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="flex h-full w-full items-center justify-center text-headline-md font-casual text-outline-strong"
+            >
+              {project.title}
+            </div>
+          )}
+        </div>
 
-      <div className={`relative flex flex-1 flex-col ${bodyClasses[layout]}`}>
-        <h3
-          className={`font-mono text-on-surface transition-colors duration-150 ease-out group-hover:text-primary ${titleClasses[isFeatured ? 'featured' : 'regular']}`}
-        >
-          {project.title}
-        </h3>
-        <p className="text-body-md text-pretty text-on-surface-muted">{project.description}</p>
-        <ul aria-label="Technologies" className="flex flex-wrap gap-1.5 pt-1">
-          {project.tags.map((tag) => (
-            <li key={tag}>
-              <Chip label={tag} />
-            </li>
-          ))}
-        </ul>
-
-        {hasLinks && (
-          <div className="mt-auto flex flex-wrap items-center gap-6 pt-3">
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Code source de ${project.title}`}
-                className={`${linkClasses} text-on-surface hover:text-primary`}
-              >
-                <GitHubIcon className="h-4 w-4 shrink-0" />
-                Code
-              </a>
-            )}
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${demoLabel} de ${project.title}`}
-                className={`${linkClasses} text-primary underline-offset-4 hover:underline`}
-              >
-                {demoLabel}
-                <ExternalLinkIcon className={linkIconClasses} />
-              </a>
-            )}
+        {/* Plans en profondeur : au survol, le texte puis les liens avancent devant la capture. */}
+        <div className="flex flex-1 flex-col justify-between gap-4 p-5 transform-3d md:p-6">
+          <div className="flex flex-col gap-3 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:translate-z-6">
+            <h3 className={`font-extrabold font-casual text-on-surface ${titleClasses[layout]}`}>
+              {project.title}
+            </h3>
+            <p className="text-body-md text-pretty text-on-surface-muted">{project.description}</p>
+            <ul aria-label="Technologies" className="flex flex-wrap gap-2 pt-1">
+              {project.tags.map((tag) => (
+                <li key={tag}>
+                  <Chip label={tag} />
+                </li>
+              ))}
+            </ul>
           </div>
-        )}
-      </div>
-    </article>
+
+          {hasLinks && (
+            <footer className="flex items-center gap-6 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:translate-z-10">
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Code source de ${project.title}`}
+                  className="inline-flex min-h-11 items-center gap-2 text-label-md text-on-surface transition-colors duration-150 ease-out hover:text-primary"
+                >
+                  <GitHubIcon className="h-4 w-4 shrink-0" />
+                  Code
+                </a>
+              )}
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${demoLabel} de ${project.title}`}
+                  className="inline-flex min-h-11 items-center gap-1.5 text-label-md text-primary transition-opacity duration-150 ease-out hover:opacity-80"
+                >
+                  {demoLabel}
+                  <ExternalLinkIcon className="h-4 w-4 shrink-0" />
+                </a>
+              )}
+            </footer>
+          )}
+        </div>
+
+        {/* Halo qui suit la souris le long de la bordure. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-px rounded-[inherit] border-spotlight opacity-0 transition-opacity duration-300 print:hidden motion-safe:group-hover:opacity-100"
+        />
+      </article>
+    </div>
   )
 }

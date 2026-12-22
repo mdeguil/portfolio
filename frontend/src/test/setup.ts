@@ -1,5 +1,4 @@
 import '@testing-library/jest-dom/vitest'
 
-// jsdom ne sait pas dessiner : sans ce bouchon, chaque `getContext` afficherait une erreur « Not implemented ».
-// Les composants qui dessinent (réseau du haut de page) ne font rien quand le contexte est absent.
-Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null })
+// jsdom n'a pas de WebGL et l'annonce dans la console : on répond comme un navigateur sans WebGL.
+HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext

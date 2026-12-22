@@ -1,70 +1,99 @@
-import type { SkillGroup } from '../data/portfolio.ts'
-import { useInView } from '../hooks/useInView.ts'
-import { staggerStyle } from '../utils/motion.ts'
-import { trackSpotlight } from '../utils/spotlight.ts'
-import { Chip } from './Chip.tsx'
+import { useState } from 'react'
+import type { Project, SkillGroup } from '../data/portfolio.ts'
+import { projectAnchor } from '../utils/projectAnchor.ts'
+import { Reveal, type RevealDelay } from './Reveal.tsx'
 import { Section } from './Section.tsx'
 
 type SkillsProps = {
   groups: SkillGroup[]
+  projects: Project[]
 }
 
-type RevealState = 'hidden' | 'shown'
+const skillClasses = 'inline-flex min-h-11 items-center rounded-md border-2 px-3 text-label-md'
 
-// Les groupes arrivent de la gauche l'un après l'autre, puis leurs technologies apparaissent en cascade.
-const rowClasses: Record<RevealState, string> = {
-  hidden: 'motion-safe:-translate-x-3 motion-safe:opacity-0 print:translate-x-0 print:opacity-100',
-  shown: 'translate-x-0 opacity-100',
+const skillStateClasses = {
+  active: 'border-primary bg-primary text-on-primary',
+  idle: 'border-outline-strong bg-surface-chip text-on-surface-chip',
+} as const
+
+const projectStateClasses = {
+  // Aucune compétence choisie.
+  neutral: 'font-bold font-casual text-on-surface',
+  used: 'font-black font-casual text-primary',
+  unused: 'font-light font-linear text-on-surface-muted opacity-70',
+} as const
+
+function usesSkill(project: Project, skill: string) {
+  return project.tags.includes(skill) || Boolean(project.otherSkills?.includes(skill))
 }
 
-const chipClasses: Record<RevealState, string> = {
-  hidden: 'motion-safe:scale-75 motion-safe:opacity-0 print:scale-100 print:opacity-100',
-  shown: 'scale-100 opacity-100',
-}
+/**
+ * Compétences reliées aux projets : choisir une compétence allume les projets qui l'utilisent
+ * (`tags` et `otherSkills`). Une compétence sans projet est une étiquette sans bordure, non cliquable.
+ */
+export function Skills({ groups, projects }: SkillsProps) {
+  const [selected, setSelected] = useState<string | null>(null)
+  const [hovered, setHovered] = useState<string | null>(null)
+  const active = hovered ?? selected
+  const selectedProjects = projects.filter((project) => selected && usesSkill(project, selected))
 
-/** Compétences par groupe, une ligne par groupe : le nom à gauche, les technologies à droite. */
-export function Skills({ groups }: SkillsProps) {
-  const { ref, isInView } = useInView<HTMLDivElement>()
-  const state: RevealState = isInView ? 'shown' : 'hidden'
+  const getProjectState = (project: Project) => {
+    if (active === null) return 'neutral'
+    return usesSkill(project, active) ? 'used' : 'unused'
+  }
 
   return (
-    <Section id="competences" title="Compétences" prompt="Quelle est ta stack ?">
-      <div
-        ref={ref}
-        onPointerMove={trackSpotlight}
-        className="group/panel relative flex flex-col overflow-hidden rounded-lg border border-outline bg-surface-panel"
-      >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-spotlight opacity-0 transition-opacity duration-300 group-hover/panel:opacity-100 print:hidden"
-        />
-        {groups.map((group, groupIndex) => (
-          <div
-            key={group.id}
-            style={staggerStyle(groupIndex)}
-            className={`group/row relative flex flex-col gap-3 border-b border-outline px-5 py-5 last:border-b-0 motion-safe:transition motion-safe:duration-500 motion-safe:ease-out motion-safe:[transition-delay:calc(var(--i)*90ms)] md:grid md:grid-cols-[14rem_minmax(0,1fr)] md:items-baseline md:gap-8 md:px-6 ${rowClasses[state]}`}
-          >
-            <div className="flex items-baseline justify-between gap-3 md:flex-col md:justify-start md:gap-1">
-              <h3 className="font-mono text-code-md font-semibold text-on-surface transition-colors duration-150 ease-out group-hover/row:text-primary">
-                {group.title}
-              </h3>
-              <p className="shrink-0 font-mono text-code-sm whitespace-nowrap text-on-surface-muted tabular-nums">
-                {group.skills.length} {group.skills.length > 1 ? 'éléments' : 'élément'}
-              </p>
-            </div>
-            <ul className="flex flex-wrap gap-1.5">
-              {group.skills.map((skill, skillIndex) => (
-                <li
-                  key={skill}
-                  style={staggerStyle(groupIndex * 3 + skillIndex)}
-                  className={`motion-safe:transition motion-safe:duration-300 motion-safe:ease-out motion-safe:[transition-delay:calc(150ms_+_var(--i)*35ms)] ${chipClasses[state]}`}
+    <Section id="competences" title="Compétences">
+      <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-16">
+        {/* Sur mobile, la liste reste visible sous l'en-tête pendant qu'on touche les compétences. */}
+        <div className="sticky top-16 z-10 -mx-5 flex flex-col gap-3 self-start bg-surface px-5 py-3 md:static md:mx-0 md:gap-5 md:p-0">
+          <p className="text-label-md text-on-surface-muted md:text-body-md">
+            Choisissez une compétence pour voir dans quels projets je l'ai utilisée.
+          </p>
+          <ul className="grid grid-cols-2 gap-x-4 md:grid-cols-1 md:gap-1">
+            {projects.map((project) => (
+              <li key={project.id}>
+                <a
+                  href={`#${projectAnchor(project.id)}`}
+                  className={`inline-flex min-h-8 items-center text-title-md transition-colors duration-300 ease-out hover:text-primary motion-safe:transition-all md:min-h-11 md:text-headline-lg ${projectStateClasses[getProjectState(project)]}`}
                 >
-                  <Chip label={skill} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+                  {project.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p role="status" className="sr-only">
+            {selected && `${selected} : ${selectedProjects.map((project) => project.title).join(', ')}`}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-8">
+          {groups.map((group, index) => (
+            <Reveal key={group.id} delay={Math.min(index, 2) as RevealDelay} className="flex flex-col gap-3">
+              <h3 className="text-title-md text-on-surface">{group.title}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <li key={skill}>
+                    {projects.some((project) => usesSkill(project, skill)) ? (
+                      <button
+                        type="button"
+                        aria-pressed={selected === skill}
+                        onClick={() => setSelected((current) => (current === skill ? null : skill))}
+                        onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(skill)}
+                        onPointerLeave={() => setHovered(null)}
+                        className={`${skillClasses} cursor-pointer transition hover:border-primary duration-150 ease-out motion-safe:active:scale-95 ${skillStateClasses[active === skill ? 'active' : 'idle']}`}
+                      >
+                        {skill}
+                      </button>
+                    ) : (
+                      <span className={`${skillClasses} border-transparent bg-surface-chip text-on-surface-chip`}>{skill}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </Section>
   )

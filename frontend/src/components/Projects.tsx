@@ -1,6 +1,6 @@
 import type { Project } from '../data/portfolio.ts'
-import { ButtonLink } from './ButtonLink.tsx'
 import { ExternalLinkIcon } from './icons/ExternalLinkIcon.tsx'
+import { projectAnchor } from '../utils/projectAnchor.ts'
 import { ProjectCard } from './ProjectCard.tsx'
 import { Reveal } from './Reveal.tsx'
 import { Section } from './Section.tsx'
@@ -10,42 +10,37 @@ type ProjectsProps = {
   githubUrl: string
 }
 
-/** Le premier projet est le projet phare, en pleine largeur ; les autres suivent sur deux colonnes. */
 export function Projects({ projects, githubUrl }: ProjectsProps) {
-  const [featuredProject, ...otherProjects] = projects
-
   return (
-    <Section id="projets" title="Projets" prompt="Montre-moi tes projets">
-      {featuredProject ? (
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
-          <li className="md:col-span-2">
-            <Reveal className="h-full">
-              <ProjectCard project={featuredProject} layout="wide" isFeatured />
-            </Reveal>
-          </li>
-          {otherProjects.map((project, index) => {
-            // Nombre impair de projets restants : le dernier, seul sur sa ligne, passe en pleine largeur.
-            const isAlone = otherProjects.length % 2 === 1 && index === otherProjects.length - 1
-            return (
-              <li key={project.id} className={isAlone ? 'md:col-span-2' : undefined}>
-                {/* Sur deux colonnes, la carte de droite apparaît juste après celle de gauche. */}
-                <Reveal delay={index % 2 === 0 ? 0 : 1} className="h-full">
-                  <ProjectCard project={project} layout={isAlone ? 'wide' : 'stacked'} />
-                </Reveal>
-              </li>
-            )
-          })}
-        </ul>
-      ) : (
+    <Section id="projets" title="Projets">
+      {projects.length === 0 ? (
         <p className="text-body-md text-on-surface-muted">Projets à venir.</p>
+      ) : (
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          {projects.map((project, index) => (
+            // Le premier projet occupe toute la largeur, les autres vont par deux et apparaissent l'un après l'autre.
+            <li
+              key={project.id}
+              id={projectAnchor(project.id)}
+              className={`scroll-mt-24 md:scroll-mt-28 ${index === 0 ? 'md:col-span-2' : ''}`}
+            >
+              <Reveal delay={index > 0 && index % 2 === 0 ? 1 : 0} className="h-full">
+                <ProjectCard project={project} layout={index === 0 ? 'featured' : 'stacked'} />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       )}
 
-      <div>
-        <ButtonLink href={githubUrl} variant="secondary" isExternal>
-          Tous mes projets sur GitHub
-          <ExternalLinkIcon className="h-4 w-4 shrink-0" />
-        </ButtonLink>
-      </div>
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-center gap-1.5 self-start text-label-lg text-primary transition-opacity duration-150 ease-out hover:opacity-80"
+      >
+        Tous mes projets sur GitHub
+        <ExternalLinkIcon className="h-4 w-4 shrink-0" />
+      </a>
     </Section>
   )
 }

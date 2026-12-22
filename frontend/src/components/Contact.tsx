@@ -1,4 +1,5 @@
 import type { Profile } from '../data/portfolio.ts'
+import { CopyButton } from './CopyButton.tsx'
 import { LivingPortrait } from './LivingPortrait.tsx'
 import { Section } from './Section.tsx'
 import { SocialLinks } from './SocialLinks.tsx'
@@ -30,7 +31,10 @@ export function Contact({ profile }: ContactProps) {
         {profile.email}
       </a>
 
-      <SocialLinks githubUrl={profile.githubUrl} linkedinUrl={profile.linkedinUrl} variant="boxed" />
+      <div className="flex flex-wrap items-center gap-3 md:gap-4">
+        <CopyButton value={profile.email} />
+        <SocialLinks githubUrl={profile.githubUrl} linkedinUrl={profile.linkedinUrl} variant="boxed" />
+      </div>
     </Section>
   )
 }

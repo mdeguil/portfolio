@@ -3,6 +3,7 @@ import type { Profile } from '../data/portfolio.ts'
 import { useInView } from '../hooks/useInView.ts'
 import { Reveal } from './Reveal.tsx'
 import { Section } from './Section.tsx'
+import { Traits } from './Traits.tsx'
 
 type AboutProps = {
   profile: Profile
@@ -33,6 +34,8 @@ export function About({ profile }: AboutProps) {
           </dl>
         </div>
       </div>
+
+      <Traits traits={profile.traits} />
     </Section>
   )
 }

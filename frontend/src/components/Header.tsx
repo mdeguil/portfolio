@@ -5,6 +5,7 @@ import { MenuIcon } from './icons/MenuIcon.tsx'
 
 const navLinks = [
   { href: '#a-propos', label: 'À propos' },
+  { href: '#passions', label: 'Passions' },
   { href: '#projets', label: 'Projets' },
   { href: '#competences', label: 'Compétences' },
   { href: '#parcours', label: 'Parcours' },
@@ -50,7 +51,7 @@ export function Header({ name }: HeaderProps) {
         </a>
 
         <nav aria-label="Navigation principale" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-5 lg:gap-8">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a

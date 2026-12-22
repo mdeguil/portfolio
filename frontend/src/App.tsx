@@ -3,10 +3,11 @@ import { Contact } from './components/Contact.tsx'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
 import { Hero } from './components/Hero.tsx'
+import { Passions } from './components/Passions.tsx'
 import { Projects } from './components/Projects.tsx'
 import { Skills } from './components/Skills.tsx'
 import { Timeline } from './components/Timeline.tsx'
-import { profile, projects, skillGroups, timeline } from './data/portfolio.ts'
+import { agentRun, passions, profile, projects, skillGroups, timeline } from './data/portfolio.ts'
 
 export function App() {
   return (
@@ -21,6 +22,7 @@ export function App() {
       <main id="contenu" tabIndex={-1} className="flex-1 outline-hidden">
         <Hero profile={profile} />
         <About profile={profile} />
+        <Passions passions={passions} agentRun={agentRun} />
         <Projects projects={projects} githubUrl={profile.githubUrl} />
         <Skills groups={skillGroups} projects={projects} />
         <Timeline entries={timeline} />

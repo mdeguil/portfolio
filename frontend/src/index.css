@@ -174,11 +174,17 @@
   --animate-label-swing: label-swing 1400ms ease-out var(--delay, 0ms) both var(--play, running);
 }
 
-/* Tons de section : redéfinissent les tokens pour tout ce qu'elles contiennent. */
+/* Tons de section : redéfinissent les tokens pour tout ce qu'elles contiennent.
+   Chaque ton fixe tous les tokens qu'il utilise : on peut poser un encart d'un ton dans une section d'un autre. */
 @utility tone-shirt {
   --color-surface: var(--color-shirt);
+  --color-surface-container: #4a5a7a;
+  --color-on-surface: var(--color-paper);
   --color-on-surface-muted: #d3d9e6;
   --color-outline: #56678a;
+  --color-outline-strong: #8494b5;
+  --color-primary: #9fe0c0;
+  --color-on-primary: var(--color-ink);
   background-color: var(--color-surface);
   color: var(--color-on-surface);
 }
@@ -190,6 +196,19 @@
   --color-on-surface-muted: #26352e;
   --color-outline: #5d9b7d;
   --color-outline-strong: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-on-primary: var(--color-paper);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+@utility tone-skin {
+  --color-surface: var(--color-skin);
+  --color-surface-container: #f8dcc6;
+  --color-on-surface: var(--color-ink);
+  --color-on-surface-muted: #4a382d;
+  --color-outline: #cf9c77;
+  --color-outline-strong: #7c5438;
   --color-primary: var(--color-ink);
   --color-on-primary: var(--color-paper);
   background-color: var(--color-surface);

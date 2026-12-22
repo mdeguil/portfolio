@@ -1,6 +1,8 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
-// et des informations données par Matéo.
+// et des informations données par Matéo (passions, traits de caractère, projet phare).
+// Les faits cités viennent des dépôts, relevés en décembre 2026 : jalons de Mura, mutants de File Manager, tickets de Réservations.
 // Images : portrait et captures repris de l'ancien portfolio de BTS et du site de Mura.
+// Espaces insécables (`\u00a0`) devant : ; ? ! pour ne jamais commencer une ligne par un signe.
 // TODO : captures de PULSE et de NUTRIX (un dessin animé les illustre en attendant).
 // TODO : confirmer les mois de début et de fin des formations (rentrée de septembre et fin en juin supposées),
 //        qui placent les barres de la frise.
@@ -19,12 +21,30 @@ export type Fact = {
   value: string
 }
 
+/** Petit graphique qui accompagne un trait de caractère. */
+export type TraitFigure =
+  /** Une pastille par mutant, tous éliminés. */
+  | { kind: 'mutants'; count: number }
+  /** Une colonne par mois, un bloc par brique du projet déjà en place (`total`). */
+  | { kind: 'blocks'; months: { label: string; total: number }[] }
+  /** Une pastille par personne. */
+  | { kind: 'team'; size: number }
+
+/** Trait de caractère, toujours appuyé sur un fait vérifiable. */
+export type Trait = {
+  id: string
+  title: string
+  proof: string
+  figure: TraitFigure
+}
+
 export type Profile = {
   name: string
   role: string
   pitch: string
   about: string
   facts: Fact[]
+  traits: Trait[]
   contactPitch: string
   email: string
   githubUrl: string
@@ -39,6 +59,8 @@ export type ProjectDrawing =
   | { kind: 'stock' }
   /** Une pastille par mutant, tous éliminés. */
   | { kind: 'mutants'; count: number }
+  /** Créneaux réservés sur une journée, dont un refusé. */
+  | { kind: 'slots' }
 
 export type Project = {
   id: string
@@ -55,6 +77,28 @@ export type Project = {
   image?: ImageAsset
   /** Utilisé quand il n'y a pas d'`image`. Sans l'un ni l'autre, un encart avec le titre est affiché. */
   drawing?: ProjectDrawing
+}
+
+export type PassionLink = {
+  label: string
+  href: string
+}
+
+export type Passion = {
+  id: string
+  title: string
+  description: string
+  link?: PassionLink
+}
+
+/** Étapes d'un changement de code, dans l'ordre où l'on y passe. */
+export const agentStations = ['Code', 'Tests', 'Relecture', 'Commit'] as const
+
+export type AgentStep = {
+  station: (typeof agentStations)[number]
+  /** `alert` : le travail repart en arrière. */
+  outcome: 'ok' | 'alert'
+  text: string
 }
 
 export type SkillGroup = {
@@ -80,16 +124,49 @@ export const profile: Profile = {
   name: 'Matéo DEGUIL',
   role: 'Développeur full-stack',
   pitch:
-    "Je conçois et développe des applications web, mobiles et métiers, de l'interface jusqu'à la base de données.",
+    "Étudiant à l'EPSI Bordeaux, je développe Mura, un outil de gestion de projet que l'on installe sur son propre serveur. Le reste du temps, il y a les jeux vidéo, la musique et les agents IA.",
   about:
-    "Après un BTS SIO option SLAM (solutions logicielles et applications métiers) au lycée Élie Vinet, je poursuis ma formation à l'EPSI Bordeaux. Je développe des applications de toutes sortes : outils web et API, application Android, jeu vidéo avec Unity, scripts Python. En stage, j'ai conçu des applications métiers pour la CPAM de la Charente et pour La Smatis. À côté, je mène mes propres projets de bout en bout, comme Mura, un outil de gestion de projet que l'on installe sur son serveur. J'accorde une grande place à la qualité : tests, relecture du code et documentation.",
+    "J'ai découvert le C# en fabriquant un jeu de plateforme, et le métier avec un BTS SIO et deux stages à Angoulême, à la CPAM et à La Smatis. Je continue à l'EPSI Bordeaux. Ce que je construis va d'une application Android à un outil web complet, et je mène mes projets personnels de bout en bout.",
   facts: [
     { label: 'Formation actuelle', value: 'EPSI Bordeaux' },
     { label: 'Diplôme', value: 'BTS SIO option SLAM' },
     { label: 'Domaines', value: 'Web · Mobile · Logiciel' },
   ],
+  traits: [
+    {
+      id: 'exigeant',
+      title: 'Exigeant',
+      proof:
+        "Des tests au vert ne me suffisent pas. Sur File Manager, un outil a glissé 70 erreurs dans le code pour vérifier qu'ils les voyaient\u00a0: toutes ont été trouvées.",
+      figure: { kind: 'mutants', count: 70 },
+    },
+    {
+      id: 'perseverant',
+      title: 'Persévérant',
+      proof:
+        "En mars 2026, Mura n'était qu'un schéma. Je l'ai repris en août, et chaque mois lui a apporté quelque chose\u00a0: les comptes, le planning, les équipes, les e-mails, puis l'anglais.",
+      // D'après l'historique du dépôt : schémas, comptes, planning, équipes et e-mails, anglais.
+      figure: {
+        kind: 'blocks',
+        months: [
+          { label: 'Mars', total: 1 },
+          { label: 'Août', total: 2 },
+          { label: 'Sept.', total: 3 },
+          { label: 'Oct.', total: 5 },
+          { label: 'Nov.', total: 6 },
+        ],
+      },
+    },
+    {
+      id: 'equipe',
+      title: "Esprit d'équipe",
+      proof:
+        "PULSE s'est construit à cinq. Et en stage à la CPAM, j'ai défini le cahier des charges avec celles et ceux qui allaient s'en servir\u00a0: le service RH.",
+      figure: { kind: 'team', size: 5 },
+    },
+  ],
   contactPitch:
-    'Vous cherchez un développeur motivé pour rejoindre votre équipe ou échanger sur un projet ? Écrivez-moi directement.',
+    'Une question sur un projet, une idée à plusieurs, ou juste envie de parler jeux vidéo, musique ou agents IA\u00a0? Écrivez-moi.',
   email: 'deguil.mateo@gmail.com',
   githubUrl: 'https://github.com/mdeguil',
   linkedinUrl: 'https://www.linkedin.com/in/mat%C3%A9o-deguil-82716432b/',
@@ -101,9 +178,9 @@ export const projects: Project[] = [
     id: 'mura',
     title: 'Mura',
     description:
-      "Outil de gestion de projet à installer sur son propre serveur : tâches, planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais.",
+      "Mon projet phare. Au départ, un tableau de tâches inspiré de Trello\u00a0; aujourd'hui, un outil complet à installer sur son propre serveur\u00a0: planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker'],
-    otherSkills: ['TypeScript', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
+    otherSkills: ['TypeScript', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest', 'Claude Code'],
     repoUrl: 'https://github.com/mdeguil/mura',
     demoUrl: 'https://mura.novadev-studio.fr',
     demoLabel: 'Site',
@@ -113,9 +190,9 @@ export const projects: Project[] = [
     id: 'pulse',
     title: 'PULSE',
     description:
-      "Application de coaching santé réalisée en équipe de cinq : défis, objectifs et suivi de progression, avec une API REST et une interface web.",
+      "Application de coaching santé réalisée en équipe de cinq\u00a0: défis, objectifs et suivi de progression, avec une API REST et une interface web.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
-    otherSkills: ['SQL', 'Git & GitHub', 'JUnit'],
+    otherSkills: ['SQL', 'Git & GitHub', 'JUnit', 'Claude Code'],
     repoUrl: 'https://github.com/mdeguil/PULSE-Backend',
     drawing: { kind: 'pulse' },
   },
@@ -129,14 +206,24 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/mdeguil/Echappee',
     image: {
       src: echappeeImage,
-      alt: "Trois écrans d'Echappee : liste des lieux, création d'un itinéraire et itinéraire tracé sur la carte",
+      alt: "Trois écrans d'Echappee\u00a0: liste des lieux, création d'un itinéraire et itinéraire tracé sur la carte",
     },
+  },
+  {
+    id: 'reservations',
+    title: 'Réservations',
+    description:
+      "Réservation de salles et de matériel, avec trois rôles, des quotas et un historique que personne ne peut modifier. Développée avec Claude Code, ticket par ticket\u00a0: chacun est relu, puis accepté ou corrigé.",
+    tags: ['Node.js / Express', 'TypeScript', 'React', 'Claude Code'],
+    otherSkills: ['SQL', 'Git & GitHub', 'Vitest'],
+    repoUrl: 'https://github.com/mdeguil/Cr-no',
+    drawing: { kind: 'slots' },
   },
   {
     id: 'nutrix',
     title: 'NUTRIX',
     description:
-      "API de planification alimentaire pour un habitat isolé : besoins nutritionnels de l'équipage, autonomie des stocks, prévisions et planning des repas.",
+      "API de planification alimentaire pour un habitat isolé\u00a0: besoins nutritionnels de l'équipage, autonomie des stocks, prévisions et planning des repas.",
     tags: ['PHP', 'Symfony', 'API Platform', 'JWT'],
     drawing: { kind: 'stock' },
   },
@@ -144,17 +231,17 @@ export const projects: Project[] = [
     id: 'first-game',
     title: 'FirstGame',
     description:
-      "Jeu de plateforme en 2D pour découvrir Unity et le C# : déplacements, ennemis, objets à ramasser et points de sauvegarde.",
+      "Jeu de plateforme en 2D pour découvrir Unity et le C#\u00a0: déplacements, ennemis, objets à ramasser et points de sauvegarde.",
     tags: ['C#', 'Unity'],
     otherSkills: ['Git & GitHub'],
     repoUrl: 'https://github.com/mdeguil/FirstGame',
-    image: { src: firstGameImage, alt: 'Niveau de FirstGame : le personnage entre un drapeau et une porte' },
+    image: { src: firstGameImage, alt: 'Niveau de FirstGame\u00a0: le personnage entre un drapeau et une porte' },
   },
   {
     id: 'file-manager',
     title: 'File Manager',
     description:
-      "Exercice de refactorisation d'un gestionnaire de fichiers en console fourni non testable : tests unitaires, couverture de code et tests de mutation (70 mutants, tous éliminés).",
+      "Exercice de refactorisation d'un gestionnaire de fichiers en console fourni non testable\u00a0: tests unitaires, couverture de code et tests de mutation (70 mutants, tous éliminés).",
     tags: ['Python', 'pytest', 'cosmic-ray'],
     otherSkills: ['Git & GitHub'],
     repoUrl: 'https://github.com/mdeguil/fmgr',
@@ -176,8 +263,46 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'outils',
     title: 'Outils',
-    skills: ['Git & GitHub', 'GitHub Actions', 'Docker', 'PostgreSQL', 'MySQL', 'JUnit', 'Vitest', 'pytest'],
+    skills: ['Git & GitHub', 'GitHub Actions', 'Docker', 'PostgreSQL', 'MySQL', 'JUnit', 'Vitest', 'pytest', 'Claude Code'],
   },
+]
+
+/** Chaque passion s'essaie sur place : le mini-jeu, la boucle à composer et le relais des agents (voir `Passions`). */
+export const passions: Record<'games' | 'music' | 'agents', Passion> = {
+  games: {
+    id: 'jeux-video',
+    title: 'Jeux vidéo',
+    description:
+      "FirstGame a été mon premier projet en C#, avec Unity. Ce petit niveau en reprend l'idée\u00a0: des pièces à ramasser, des bugs à écraser en leur sautant dessus. Sautez au bon moment, le drapeau est au bout.",
+    link: { label: 'Voir FirstGame', href: '#projet-first-game' },
+  },
+  music: {
+    id: 'musique',
+    title: 'Musique',
+    description: 'Composez votre boucle\u00a0: allumez une case, elle joue au passage suivant. Les notes vont toutes ensemble.',
+  },
+  agents: {
+    id: 'agents-ia',
+    title: 'Agents IA',
+    description:
+      "J'écris mes propres agents pour Claude Code\u00a0: un pour développer, un pour tester, un pour relire. Voici pourquoi le dernier est indispensable, avec une vraie faille du projet Réservations.",
+    link: { label: 'Voir Réservations', href: '#projet-reservations' },
+  },
+}
+
+/** Tickets T-03, T-08 et T-09 du projet Réservations, dans l'ordre de ses commits. */
+export const agentRun: AgentStep[] = [
+  { station: 'Code', outcome: 'ok', text: "L'agent écrit la gestion des rôles." },
+  { station: 'Tests', outcome: 'ok', text: 'Tout est au vert.' },
+  { station: 'Commit', outcome: 'ok', text: 'Le code est enregistré.' },
+  {
+    station: 'Relecture',
+    outcome: 'alert',
+    text: "Un agent relecteur rejoint le projet et reprend ce code. Il voit ce que les tests ont manqué\u00a0: un gestionnaire peut se retirer son rôle, et plus personne ne gère l'application.",
+  },
+  { station: 'Tests', outcome: 'alert', text: 'De nouveaux tests reproduisent le problème, et échouent.' },
+  { station: 'Code', outcome: 'ok', text: 'La règle est corrigée, les tests repassent au vert.' },
+  { station: 'Commit', outcome: 'ok', text: 'Depuis, aucun commit ne part sans relecture ni accord humain.' },
 ]
 
 /** Du plus récent au plus ancien : la première entrée est mise en avant. */
@@ -215,7 +340,7 @@ export const timeline: TimelineEntry[] = [
     organization: 'CPAM de la Charente',
     location: 'Angoulême',
     description:
-      'Application de gestion des ordres de mission : formulaire de demande, gestion des rôles, génération de documents PDF et recherche des communes par API REST.',
+      'Application de gestion des ordres de mission\u00a0: formulaire de demande, gestion des rôles, génération de documents PDF et recherche des communes par API REST.',
   },
   {
     id: 'bts-sio',
@@ -227,6 +352,6 @@ export const timeline: TimelineEntry[] = [
     organization: 'Lycée Élie Vinet',
     location: 'Barbezieux',
     description:
-      'Solutions logicielles et applications métiers : développement web et mobile, bases de données, gestion de projet.',
+      'Solutions logicielles et applications métiers\u00a0: développement web et mobile, bases de données, gestion de projet.',
   },
 ]

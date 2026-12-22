@@ -107,6 +107,53 @@ function Mutants({ count }: { count: number }) {
   )
 }
 
+/** Occupation d'une journée, une ligne par salle ou matériel ; un créneau qui en chevauche un autre est refusé. */
+const slotRows = [
+  [{ x: 60, width: 130 }, { x: 330, width: 170 }],
+  [{ x: 170, width: 200 }],
+  [{ x: 60, width: 80 }, { x: 260, width: 110 }, { x: 440, width: 140 }],
+  [{ x: 220, width: 260 }],
+]
+
+function Slots() {
+  return (
+    <>
+      <path d="M60 40V320M190 40V320M320 40V320M450 40V320M580 40V320" strokeWidth="2" className="stroke-outline-strong/50" />
+      {slotRows.map((row, rowIndex) =>
+        row.map((slot, index) => (
+          <rect
+            key={slot.x}
+            x={slot.x}
+            y={56 + rowIndex * 64}
+            width={slot.width}
+            height="44"
+            rx="8"
+            style={{ '--delay': `${rowIndex * 220 + index * 160}ms` } as CSSProperties}
+            className="origin-left fill-primary transform-fill motion-safe:animate-bar print:animate-none"
+          />
+        )),
+      )}
+      {/* La demande refusée : elle chevauche le créneau de la deuxième ligne. */}
+      <g
+        style={{ '--delay': '1500ms' } as CSSProperties}
+        className="origin-center transform-fill motion-safe:animate-appear print:animate-none"
+      >
+        <rect
+          x="310"
+          y="112"
+          width="180"
+          height="60"
+          rx="8"
+          strokeWidth="5"
+          strokeDasharray="12 9"
+          className="fill-shirt/70 stroke-skin"
+        />
+        <path d="M388 130L412 154M412 130L388 154" strokeWidth="7" strokeLinecap="round" className="stroke-skin" />
+      </g>
+    </>
+  )
+}
+
 function Drawing({ drawing }: { drawing: ProjectDrawing }) {
   switch (drawing.kind) {
     case 'pulse':
@@ -115,6 +162,8 @@ function Drawing({ drawing }: { drawing: ProjectDrawing }) {
       return <Stock />
     case 'mutants':
       return <Mutants count={drawing.count} />
+    case 'slots':
+      return <Slots />
   }
 }
 

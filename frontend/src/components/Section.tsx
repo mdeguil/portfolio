@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { WaveText } from './WaveText.tsx'
 
-type SectionTone = 'surface' | 'shirt' | 'paper' | 'iris'
+type SectionTone = 'surface' | 'shirt' | 'skin' | 'paper' | 'iris'
 
 type SectionProps = {
   id: string
@@ -15,6 +15,7 @@ type SectionProps = {
 const toneClasses: Record<SectionTone, string> = {
   surface: 'bg-surface',
   shirt: 'tone-shirt',
+  skin: 'tone-skin',
   paper: 'tone-paper',
   iris: 'tone-iris',
 }

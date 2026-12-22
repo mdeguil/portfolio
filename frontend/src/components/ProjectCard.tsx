@@ -1,79 +1,36 @@
 import type { Project } from '../data/portfolio.ts'
-import { Chip } from './Chip.tsx'
-import { ExternalLinkIcon } from './icons/ExternalLinkIcon.tsx'
-import { GitHubIcon } from './icons/GitHubIcon.tsx'
-import { Row } from './Row.tsx'
-
-const linkClasses =
-  'inline-flex min-h-11 items-center gap-2 text-label-md underline decoration-outline-strong decoration-1 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-current'
-
-const imageClasses = 'aspect-video w-full rounded-lg border border-outline object-cover object-left-top'
+import { accentPanelClasses } from '../utils/accentClasses.ts'
+import { ProjectLinks } from './ProjectLinks.tsx'
+import { ProjectTags } from './ProjectTags.tsx'
 
 type ProjectCardProps = {
   project: Project
-  /** Projet mis en avant : sa capture occupe toute la largeur, au-dessus du texte. */
-  isLead?: boolean
 }
 
-/** Un projet : titre et liens à gauche, description et capture éventuelle à droite. */
-export function ProjectCard({ project, isLead = false }: ProjectCardProps) {
-  const hasLinks = Boolean(project.repoUrl || project.demoUrl)
-  const demoLabel = project.demoLabel ?? 'Démo'
-
+/** Carte d'un projet : capture sur sa couleur, puis texte. Les liens s'alignent en bas d'une carte à l'autre. */
+export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="flex flex-col gap-6">
-      {isLead && project.image && (
-        <img src={project.image.src} alt={project.image.alt} loading="lazy" className={imageClasses} />
-      )}
-
-      <Row
-        aside={
-          <>
-            <h3 className="text-headline-md font-bold">{project.title}</h3>
-            {project.context && <p className="text-label-md text-on-surface-muted">{project.context}</p>}
-            {hasLinks && (
-              <div className="flex gap-5">
-                {project.repoUrl && (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Code source de ${project.title}`}
-                    className={linkClasses}
-                  >
-                    <GitHubIcon className="h-4 w-4 shrink-0" />
-                    Code
-                  </a>
-                )}
-                {project.demoUrl && (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${demoLabel} de ${project.title}`}
-                    className={linkClasses}
-                  >
-                    {demoLabel}
-                    <ExternalLinkIcon className="h-4 w-4 shrink-0" />
-                  </a>
-                )}
-              </div>
-            )}
-          </>
-        }
-      >
-        <p className="max-w-2xl text-body-md text-pretty text-on-surface-muted">{project.description}</p>
-        <ul aria-label="Technologies" className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <li key={tag}>
-              <Chip label={tag} />
-            </li>
-          ))}
-        </ul>
-        {!isLead && project.image && (
-          <img src={project.image.src} alt={project.image.alt} loading="lazy" className={`mt-2 max-w-lg ${imageClasses}`} />
-        )}
-      </Row>
+    <article className="flex h-full flex-col gap-5">
+      <div className={`overflow-hidden rounded-xl px-5 pt-5 md:px-6 md:pt-6 ${accentPanelClasses[project.accent]}`}>
+        {/* `drop-shadow` suit aussi le contour des captures à fond transparent. */}
+        <img
+          src={project.image.src}
+          alt={project.image.alt}
+          loading="lazy"
+          className="aspect-16/10 w-full rounded-t-md object-cover object-top drop-shadow-lg"
+        />
+      </div>
+      <div className="flex grow flex-col gap-3">
+        <div>
+          <h3 className="text-headline-md font-bold">{project.title}</h3>
+          {project.context && <p className="text-label-md text-on-surface-muted">{project.context}</p>}
+        </div>
+        <p className="text-body-md text-pretty text-on-surface-muted">{project.description}</p>
+        <ProjectTags tags={project.tags} />
+        <div className="mt-auto">
+          <ProjectLinks project={project} />
+        </div>
+      </div>
     </article>
   )
 }

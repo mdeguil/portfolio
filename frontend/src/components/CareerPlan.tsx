@@ -27,7 +27,7 @@ const gridClasses = 'md:grid md:grid-cols-[var(--spacing-aside)_1fr]'
 
 // Place de la période écrite par rapport à sa barre.
 const sideClasses: Record<PeriodSide, string> = {
-  inside: 'pl-3 text-on-primary',
+  inside: 'pl-3 text-ink',
   after: 'bg-surface px-3 text-on-surface-muted',
   before: 'bg-surface px-3 text-on-surface-muted',
 }

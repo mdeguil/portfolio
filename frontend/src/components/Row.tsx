@@ -6,7 +6,7 @@ type RowProps = {
   children: ReactNode
 }
 
-/** Ligne à deux colonnes, partagée par les projets, le parcours et les traits de caractère. */
+/** Ligne à deux colonnes, partagée par le parcours et les traits de caractère. */
 export function Row({ aside, children }: RowProps) {
   return (
     <div className="grid gap-3 md:grid-cols-[13rem_1fr] md:gap-8">

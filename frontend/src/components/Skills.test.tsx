@@ -3,10 +3,11 @@ import userEvent from '@testing-library/user-event'
 import type { Project, SkillGroup } from '../data/portfolio.ts'
 import { Skills } from './Skills.tsx'
 
+const image = { src: '/projet.webp', alt: '' }
 const projects: Project[] = [
-  { id: 'a', title: 'Projet A', description: '.', tags: ['Java', 'Docker'] },
-  { id: 'b', title: 'Projet B', description: '.', tags: ['Python'], otherSkills: ['Git'] },
-  { id: 'c', title: 'Projet C', description: '.', tags: ['Java'] },
+  { id: 'a', title: 'Projet A', description: '.', tags: ['Java', 'Docker'], image, accent: 'teal' },
+  { id: 'b', title: 'Projet B', description: '.', tags: ['Python'], otherSkills: ['Git'], image, accent: 'red' },
+  { id: 'c', title: 'Projet C', description: '.', tags: ['Java'], image, accent: 'green' },
 ]
 const groups: SkillGroup[] = [{ id: 'langages', title: 'Langages', skills: ['Java', 'Python', 'Git', 'SQL'] }]
 

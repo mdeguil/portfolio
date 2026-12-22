@@ -9,7 +9,7 @@ type ContactProps = {
 
 export function Contact({ profile }: ContactProps) {
   return (
-    <Section id="contact" title="Contact" tone="ink">
+    <Section id="contact" title="Contact" tone="brand">
       <div className="flex flex-col gap-6">
         <p className="max-w-xl text-body-md text-pretty text-on-surface-muted md:text-body-lg">{profile.contactPitch}</p>
         <a

@@ -5,9 +5,10 @@ const entries: TimelineEntry[] = [
   { id: 'ecole', kind: 'formation', title: 'École longue', shortTitle: 'École', start: '2026-09', period: 'Depuis 2026', description: '.' },
   { id: 'stage', kind: 'stage', title: 'Stage long', shortTitle: 'Stage', start: '2025-05', end: '2025-06', period: 'Mai – juin 2025', description: '.' },
 ]
+const image = { src: '/projet.webp', alt: '' }
 const projects: Project[] = [
-  { id: 'date', title: 'Projet daté', description: '.', tags: [], schedule: { start: '2026-08', period: 'Depuis août 2026' } },
-  { id: 'sans-date', title: 'Projet sans date', description: '.', tags: [] },
+  { id: 'date', title: 'Projet daté', description: '.', tags: [], image, accent: 'teal', schedule: { start: '2026-08', period: 'Depuis août 2026' } },
+  { id: 'sans-date', title: 'Projet sans date', description: '.', tags: [], image, accent: 'teal' },
 ]
 
 describe('careerPlan', () => {

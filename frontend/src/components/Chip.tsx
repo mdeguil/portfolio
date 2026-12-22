@@ -4,8 +4,6 @@ type ChipProps = {
 
 export function Chip({ label }: ChipProps) {
   return (
-    <span className="inline-flex items-center rounded-md bg-surface-chip px-2.5 py-1 text-label-sm text-on-surface-chip">
-      {label}
-    </span>
+    <span className="inline-flex items-center rounded-sm bg-surface-container px-2 py-0.5 text-label-sm">{label}</span>
   )
 }

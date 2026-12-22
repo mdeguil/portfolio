@@ -1,6 +1,6 @@
 # Maquettes
 
-> **Référence de structure, plus de style.** À la demande de Matéo, le site a quitté le noir et cyan des maquettes pour une identité tirée de son portrait : palette, police et animations sont décrites dans [`docs/portrait/README.md`](../portrait/README.md) et dans [`frontend/CLAUDE.md`](../../frontend/CLAUDE.md). Les maquettes restent utiles pour l'ordre des sections et le ton des textes.
+> **Gardées pour l'historique.** Le site s'est éloigné de ces maquettes, dans son style comme dans l'ordre de ses sections : son identité visuelle est décrite dans [`frontend/CLAUDE.md`](../../frontend/CLAUDE.md).
 
 Maquettes générées avec Google Stitch : référence de structure pour l'intégration du frontend.
 

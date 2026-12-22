@@ -1,41 +1,38 @@
 import type { ReactNode } from 'react'
-import { WaveText } from './WaveText.tsx'
 
-type SectionTone = 'surface' | 'shirt' | 'skin' | 'paper' | 'iris'
+type SectionTone = 'surface' | 'ink'
 
 type SectionProps = {
   id: string
   title: string
   tone?: SectionTone
-  /** Élément posé au bas de la section, au bord de la suivante. */
-  footer?: ReactNode
   children: ReactNode
 }
 
 const toneClasses: Record<SectionTone, string> = {
-  surface: 'bg-surface',
-  shirt: 'tone-shirt',
-  skin: 'tone-skin',
-  paper: 'tone-paper',
-  iris: 'tone-iris',
+  surface: '',
+  ink: 'tone-ink',
 }
 
-export function Section({ id, title, tone = 'surface', footer, children }: SectionProps) {
+/** Section de la page : titre dans la première colonne, celle des libellés du planning, et contenu à droite. */
+export function Section({ id, title, tone = 'surface', children }: SectionProps) {
   const titleId = `${id}-titre`
 
   return (
-    <section
-      id={id}
-      aria-labelledby={titleId}
-      className={`relative scroll-mt-16 md:scroll-mt-20 ${toneClasses[tone]}`}
-    >
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 md:gap-12 md:px-8 md:py-24">
-        <h2 id={titleId} className="text-headline-xl text-on-surface">
-          <WaveText text={title} />
-        </h2>
-        {children}
+    <section id={id} aria-labelledby={titleId} className={`scroll-mt-16 ${toneClasses[tone]}`}>
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div
+          className={`grid gap-8 py-14 md:py-20 lg:grid-cols-[var(--spacing-aside)_1fr] lg:gap-0 ${tone === 'surface' ? 'border-t border-outline' : ''}`}
+        >
+          <h2
+            id={titleId}
+            className="self-start text-headline-lg font-bold font-stretch-expanded lg:sticky lg:top-24"
+          >
+            {title}
+          </h2>
+          <div className="flex min-w-0 flex-col gap-10 md:gap-12">{children}</div>
+        </div>
       </div>
-      {footer}
     </section>
   )
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Project, SkillGroup } from '../data/portfolio.ts'
-import { projectAnchor } from '../utils/projectAnchor.ts'
+import { projectAnchor } from '../utils/anchors.ts'
 import { Reveal, type RevealDelay } from './Reveal.tsx'
 import { Section } from './Section.tsx'
 
@@ -9,18 +9,18 @@ type SkillsProps = {
   projects: Project[]
 }
 
-const skillClasses = 'inline-flex min-h-11 items-center rounded-md border-2 px-3 text-label-md'
+const skillClasses = 'inline-flex min-h-11 items-center rounded-md border px-3 text-label-md'
 
 const skillStateClasses = {
   active: 'border-primary bg-primary text-on-primary',
-  idle: 'border-outline-strong bg-surface-chip text-on-surface-chip',
+  idle: 'border-outline-strong hover:border-primary',
 } as const
 
 const projectStateClasses = {
   // Aucune compétence choisie.
-  neutral: 'font-bold font-casual text-on-surface',
-  used: 'font-black font-casual text-primary',
-  unused: 'font-light font-linear text-on-surface-muted opacity-70',
+  neutral: 'border-outline text-on-surface',
+  used: 'border-projet text-on-surface',
+  unused: 'border-transparent text-on-surface-muted',
 } as const
 
 function usesSkill(project: Project, skill: string) {
@@ -44,18 +44,18 @@ export function Skills({ groups, projects }: SkillsProps) {
 
   return (
     <Section id="competences" title="Compétences">
-      <div className="grid gap-8 md:grid-cols-[1fr_1.5fr] md:gap-16">
+      <div className="grid gap-8 md:grid-cols-[13rem_1fr]">
         {/* Sur mobile, la liste reste visible sous l'en-tête pendant qu'on touche les compétences. */}
-        <div className="sticky top-16 z-10 -mx-5 flex flex-col gap-3 self-start bg-surface px-5 py-3 md:static md:mx-0 md:gap-5 md:p-0">
-          <p className="text-label-md text-on-surface-muted md:text-body-md">
+        <div className="sticky top-16 z-10 -mx-5 flex flex-col gap-3 self-start bg-surface px-5 py-3 md:static md:mx-0 md:gap-4 md:p-0">
+          <p className="text-label-md text-pretty text-on-surface-muted">
             Choisissez une compétence pour voir dans quels projets je l'ai utilisée.
           </p>
-          <ul className="grid grid-cols-2 gap-x-4 md:grid-cols-1 md:gap-1">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-1 md:grid-cols-1">
             {projects.map((project) => (
               <li key={project.id}>
                 <a
                   href={`#${projectAnchor(project.id)}`}
-                  className={`inline-flex min-h-8 items-center text-title-md transition-colors duration-300 ease-out hover:text-primary motion-safe:transition-all md:min-h-11 md:text-headline-lg ${projectStateClasses[getProjectState(project)]}`}
+                  className={`flex min-h-8 items-center border-l-4 pl-3 text-title-md underline decoration-transparent underline-offset-4 transition-colors duration-200 ease-out hover:decoration-current ${projectStateClasses[getProjectState(project)]}`}
                 >
                   {project.title}
                 </a>
@@ -70,7 +70,7 @@ export function Skills({ groups, projects }: SkillsProps) {
         <div className="flex flex-col gap-8">
           {groups.map((group, index) => (
             <Reveal key={group.id} delay={Math.min(index, 2) as RevealDelay} className="flex flex-col gap-3">
-              <h3 className="text-title-md text-on-surface">{group.title}</h3>
+              <h3 className="text-title-md">{group.title}</h3>
               <ul className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
                   <li key={skill}>
@@ -81,12 +81,12 @@ export function Skills({ groups, projects }: SkillsProps) {
                         onClick={() => setSelected((current) => (current === skill ? null : skill))}
                         onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(skill)}
                         onPointerLeave={() => setHovered(null)}
-                        className={`${skillClasses} cursor-pointer transition hover:border-primary duration-150 ease-out motion-safe:active:scale-95 ${skillStateClasses[active === skill ? 'active' : 'idle']}`}
+                        className={`${skillClasses} cursor-pointer transition-colors duration-150 ease-out ${skillStateClasses[active === skill ? 'active' : 'idle']}`}
                       >
                         {skill}
                       </button>
                     ) : (
-                      <span className={`${skillClasses} border-transparent bg-surface-chip text-on-surface-chip`}>{skill}</span>
+                      <span className={`${skillClasses} border-transparent bg-surface-container`}>{skill}</span>
                     )}
                   </li>
                 ))}

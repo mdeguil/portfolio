@@ -21,7 +21,7 @@ async function buildUtility(name: string) {
 describe('animations déclenchées à l’écran', () => {
   // Hors de `@theme inline`, ces variables seraient lues sur `:root` : les animations partiraient toutes
   // ensemble dès le chargement, sans que l'élément soit visible.
-  it.each(['animate-letter', 'animate-draw', 'animate-trace', 'animate-appear', 'animate-vanish', 'animate-bar', 'animate-label-swing'])(
+  it.each(['animate-bar', 'animate-sweep', 'animate-fade'])(
     '%s lit son délai et son état sur l’élément animé',
     async (name) => {
       const rule = await buildUtility(name)
@@ -29,4 +29,8 @@ describe('animations déclenchées à l’écran', () => {
       expect(rule).toContain('var(--play, running)')
     },
   )
+
+  it.each(['animate-bar', 'animate-sweep'])('%s lit sa durée sur l’élément animé', async (name) => {
+    expect(await buildUtility(name)).toContain('var(--duration, 600ms)')
+  })
 })

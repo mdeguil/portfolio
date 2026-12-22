@@ -5,6 +5,9 @@ import { Timeline } from './Timeline.tsx'
 const entries: TimelineEntry[] = [
   {
     id: 'recent',
+    kind: 'formation',
+    start: '2025-09',
+    end: '2026-06',
     period: '2025 – 2026',
     title: 'Poste récent',
     organization: 'Entreprise A',
@@ -13,6 +16,9 @@ const entries: TimelineEntry[] = [
   },
   {
     id: 'ancien',
+    kind: 'stage',
+    start: '2023-09',
+    end: '2024-06',
     period: '2023 – 2024',
     title: 'Poste ancien',
     organization: 'Entreprise B',
@@ -39,8 +45,8 @@ describe('Timeline', () => {
     render(
       <Timeline
         entries={[
-          { id: 'sans-lieu', period: '2024', title: 'Formation', organization: 'École', description: '.' },
-          { id: 'sans-rien', period: '2023', title: 'Autre', description: '.' },
+          { id: 'sans-lieu', kind: 'formation', start: '2024-01', period: '2024', title: 'Formation', organization: 'École', description: '.' },
+          { id: 'sans-rien', kind: 'formation', start: '2023-01', end: '2023-12', period: '2023', title: 'Autre', description: '.' },
         ]}
       />,
     )

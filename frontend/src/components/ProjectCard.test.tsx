@@ -60,4 +60,12 @@ describe('ProjectCard', () => {
       '/projet.webp',
     )
   })
+
+  it('dessine un mutant par unité quand le projet a un dessin sans capture', () => {
+    const { container } = render(
+      <ProjectCard project={{ ...baseProject, drawing: { kind: 'mutants', count: 12 } }} />,
+    )
+    expect(container.querySelectorAll('ellipse')).toHaveLength(12)
+    expect(screen.queryByRole('img')).not.toBeInTheDocument()
+  })
 })

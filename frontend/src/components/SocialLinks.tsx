@@ -16,7 +16,7 @@ const listClasses: Record<SocialLinksVariant, string> = {
 
 const linkClasses: Record<SocialLinksVariant, string> = {
   boxed:
-    'border border-outline bg-surface-container text-on-surface hover:border-outline-strong hover:text-primary',
+    'border border-outline bg-surface-container text-on-surface hover:bg-primary hover:text-on-primary',
   plain: 'text-on-surface-muted hover:text-primary',
 }
 
@@ -35,7 +35,7 @@ export function SocialLinks({ githubUrl, linkedinUrl, variant }: SocialLinksProp
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors duration-150 ease-out focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary ${linkClasses[variant]}`}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors duration-150 ease-out ${linkClasses[variant]}`}
           >
             <Icon className="h-5 w-5" />
           </a>

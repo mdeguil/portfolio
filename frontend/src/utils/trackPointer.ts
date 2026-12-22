@@ -2,7 +2,7 @@ import type { PointerEvent } from 'react'
 
 /**
  * Pose la position du pointeur, relative à l'élément, dans les variables CSS
- * `--pointer-x` et `--pointer-y` (utilisées par `bg-spotlight`, `border-spotlight`, `bg-grid-spotlight`),
+ * `--pointer-x` et `--pointer-y` (utilisées par `border-spotlight`),
  * et en proportion de sa taille (0 à 1) dans `--pointer-px` et `--pointer-py` (utilisées par `tilt-3d`).
  * Écrit directement le style : aucun rendu React à chaque mouvement.
  */

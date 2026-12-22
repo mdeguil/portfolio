@@ -9,17 +9,15 @@ type ButtonLinkProps = {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    'bg-primary text-on-primary hover:opacity-90 hover:shadow-[0_0_1.5rem_-0.375rem_var(--color-primary)]',
-  secondary:
-    'border border-outline bg-surface-container text-on-surface hover:border-outline-strong hover:text-primary',
+  primary: 'bg-primary text-on-primary hover:bg-shirt',
+  secondary: 'text-on-surface hover:bg-primary hover:text-on-primary',
 }
 
 export function ButtonLink({ href, variant, children }: ButtonLinkProps) {
   return (
     <a
       href={href}
-      className={`inline-flex min-h-11 w-full items-center justify-center rounded-md px-6 py-3 text-label-lg transition duration-150 ease-out focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface motion-safe:active:scale-[0.97] md:w-auto md:py-2.5 ${variantClasses[variant]}`}
+      className={`inline-flex min-h-12 items-center justify-center rounded-md border-2 border-primary px-5 py-2.5 text-label-lg transition duration-150 ease-out motion-safe:active:scale-[0.97] md:px-6 ${variantClasses[variant]}`}
     >
       {children}
     </a>

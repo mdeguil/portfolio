@@ -1,12 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { type RefObject, useEffect, useRef } from 'react'
 
 /** Le temps du motif repart de zéro à cette période (s), pour garder assez de précision sur les GPU mobiles. */
 const TIME_PERIOD = 1800
 /** Instant de départ du motif, pour ne pas commencer sur une image trop uniforme. */
 const TIME_OFFSET = 40
 
-/** Résolution du rendu par rapport à la taille affichée : le motif est flou par nature, inutile de le calculer en pleine définition. */
-const RENDER_SCALE = 0.5
+/** Résolution du rendu par rapport à la taille affichée : les fibres sont douces, inutile de les calculer en pleine définition. */
+const RENDER_SCALE = 0.75
+/** Rayon de l'iris par rapport à la largeur du portrait, et hauteur du visage dans le portrait. */
+const IRIS_RADIUS = 0.56
+const FACE_HEIGHT = 0.45
 
 const VERTEX_SHADER = `
 attribute vec2 a_position;
@@ -15,7 +18,8 @@ void main() {
 }
 `
 
-// Aurore cyan et bleu nuit : bruit fractal déformé par lui-même, repoussé autour du pointeur.
+// Iris géant centré sur le portrait : fibres qui rayonnent et ondulent lentement, ton sur ton,
+// dans le vert des yeux. Il glisse un peu vers le pointeur, comme un regard.
 const FRAGMENT_SHADER = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -27,6 +31,8 @@ uniform vec2 u_resolution;
 uniform float u_time;
 uniform vec2 u_pointer;
 uniform float u_pointer_strength;
+uniform vec2 u_center;
+uniform float u_radius;
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -43,50 +49,40 @@ float noise(vec2 p) {
   );
 }
 
-float fbm(vec2 p) {
-  float value = 0.0;
-  float amplitude = 0.5;
-  for (int i = 0; i < 5; i++) {
-    value += amplitude * noise(p);
-    p *= 2.0;
-    amplitude *= 0.5;
-  }
-  return value;
-}
-
 void main() {
   vec2 uv = gl_FragCoord.xy / u_resolution;
-  float aspect = u_resolution.x / u_resolution.y;
-  vec2 p = vec2(uv.x * aspect, uv.y);
-  vec2 pointer = vec2(u_pointer.x * aspect, u_pointer.y);
+  vec2 ratio = vec2(u_resolution.x / u_resolution.y, 1.0);
+  vec2 look = (u_pointer - u_center) * ratio * u_pointer_strength;
+  // Distance au centre : 1 au bord de l'iris.
+  vec2 p = ((uv - u_center) * ratio - look * 0.07) / u_radius;
+  float d = length(p);
+  vec2 direction = d > 0.0 ? p / d : vec2(0.0);
 
-  float t = u_time * 0.04;
-  vec2 away = p - pointer;
-  vec2 push = away * exp(-dot(away, away) * 5.0) * u_pointer_strength;
+  float t = u_time * 0.12;
+  float edge = 1.0 + 0.025 * sin(u_time * 0.6);
+  float wide = noise(direction * 5.0 + vec2(d * 1.2 - t, d + t * 0.7));
+  float fibers = noise(direction * 17.0 + vec2(d * 1.6 - t, t - d * 1.1));
+  float threads = noise(direction * 46.0 + vec2(d * 2.0, -d * 1.4 - t));
+  float value = wide * 0.35 + fibers * 0.4 + threads * 0.25;
 
-  vec2 q = vec2(fbm(p * 1.4 + vec2(t, 0.0)), fbm(p * 1.4 + vec2(5.2, -t)));
-  vec2 r = vec2(
-    fbm(p * 1.2 + 2.0 * q + vec2(1.7, 9.2) + 0.6 * t - push * 2.5),
-    fbm(p * 1.2 + 2.0 * q + vec2(8.3, 2.8) - 0.4 * t - push * 2.5)
-  );
-  float f = fbm(p * 1.1 + 2.2 * r);
+  vec3 base = vec3(0.561, 0.816, 0.690);
+  vec3 deep = vec3(0.400, 0.671, 0.533);
+  vec3 light = vec3(0.745, 0.918, 0.824);
 
-  vec3 surface = vec3(0.039);
-  vec3 night = vec3(0.02, 0.11, 0.18);
-  vec3 cyan = vec3(0.133, 0.827, 0.933);
+  vec3 color = mix(deep, light, smoothstep(0.25, 0.75, value));
+  // Halo clair derrière la tête, puis anneau plus sombre au bord, comme dans un œil.
+  color = mix(color, light, (1.0 - smoothstep(0.25, 0.75, d)) * 0.55);
+  color = mix(color, deep, smoothstep(edge - 0.22, edge, d) * 0.7);
 
-  vec3 color = mix(surface, night, smoothstep(0.25, 0.75, f));
-  color = mix(color, cyan, smoothstep(0.6, 1.0, f) * 0.35 + length(r) * 0.04);
-  color += cyan * exp(-dot(away, away) * 12.0) * u_pointer_strength * 0.08;
-
-  // Fondu vers le fond de la page en bas et sur les côtés.
-  float fade = smoothstep(0.0, 0.55, uv.y) * smoothstep(0.0, 0.25, uv.x) * smoothstep(1.0, 0.75, uv.x);
-  gl_FragColor = vec4(mix(surface, color, fade), 1.0);
+  float iris = 1.0 - smoothstep(edge - 0.012, edge + 0.012, d);
+  gl_FragColor = vec4(mix(base, color, iris * 0.65), 1.0);
 }
 `
 
 type Renderer = {
   draw: (time: number, pointer: [number, number], strength: number) => void
+  /** Centre (0..1, y vers le haut) et rayon (en hauteurs de canvas) de l'iris. */
+  place: (center: [number, number], radius: number) => void
   resize: () => void
   dispose: () => void
 }
@@ -104,7 +100,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 }
 
 function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' })
+  // Pas de `alpha: false` : si une partie du canvas n'est pas peinte, la couleur de la section apparaît, et non du noir.
+  const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' })
   if (!gl) return null
 
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER)
@@ -130,6 +127,8 @@ function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
     time: gl.getUniformLocation(program, 'u_time'),
     pointer: gl.getUniformLocation(program, 'u_pointer'),
     strength: gl.getUniformLocation(program, 'u_pointer_strength'),
+    center: gl.getUniformLocation(program, 'u_center'),
+    radius: gl.getUniformLocation(program, 'u_radius'),
   }
 
   return {
@@ -141,6 +140,10 @@ function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
         canvas.height = height
         gl.viewport(0, 0, width, height)
       }
+    },
+    place(center, radius) {
+      gl.uniform2f(uniforms.center, center[0], center[1])
+      gl.uniform1f(uniforms.radius, radius)
     },
     draw(time, pointer, strength) {
       gl.uniform2f(uniforms.resolution, canvas.width, canvas.height)
@@ -158,12 +161,17 @@ function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
   }
 }
 
+type ShaderBackgroundProps = {
+  /** Élément au centre du motif (le portrait). Par défaut, le milieu du fond. */
+  centerRef?: RefObject<HTMLElement | null>
+}
+
 /**
- * Fond animé en WebGL (aurore qui ondule et s'écarte autour de la souris), à placer dans un parent `relative`.
+ * Fond animé en WebGL (iris géant autour du portrait), à placer dans un parent `relative isolate` de couleur `bg-iris`.
  * Animation en pause hors de l'écran ou onglet caché ; image fixe avec « réduire les animations » ;
- * sans WebGL, le canvas est masqué (`hidden`) et le fond de la page reste visible.
+ * sans WebGL, le canvas est masqué (`hidden`) et l'aplat de couleur du parent reste visible.
  */
-export function ShaderBackground() {
+export function ShaderBackground({ centerRef }: ShaderBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -208,9 +216,26 @@ export function ShaderBackground() {
       frame = 0
     }
 
+    const placeIris = () => {
+      const area = canvas.getBoundingClientRect()
+      const center = centerRef?.current?.getBoundingClientRect()
+      if (!center || area.width === 0 || area.height === 0) {
+        renderer?.place([0.5, 0.5], 0.5)
+        return
+      }
+      renderer?.place(
+        [
+          (center.left + center.width / 2 - area.left) / area.width,
+          1 - (center.top + center.height * FACE_HEIGHT - area.top) / area.height,
+        ],
+        (center.width * IRIS_RADIUS) / area.height,
+      )
+    }
+
     // Redimensionner le canvas l'efface : on redessine juste après.
     const handleResize = () => {
       renderer?.resize()
+      placeIris()
       stop()
       schedule()
     }
@@ -267,6 +292,7 @@ export function ShaderBackground() {
     document.addEventListener('visibilitychange', schedule)
 
     renderer.resize()
+    placeIris()
     schedule()
 
     return () => {
@@ -282,13 +308,13 @@ export function ShaderBackground() {
       document.removeEventListener('visibilitychange', schedule)
       renderer?.dispose()
     }
-  }, [])
+  }, [centerRef])
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 -z-20 h-full w-full print:hidden"
+      className="absolute inset-0 -z-10 h-full w-full print:hidden"
     />
   )
 }

@@ -78,4 +78,33 @@ describe('ShaderBackground', () => {
     expect(gl.drawArrays).toHaveBeenCalledTimes(1)
     expect(frames).toHaveLength(0)
   })
+
+  it('centre l’iris sur le visage du portrait, à l’échelle du portrait', () => {
+    withWebGl()
+    stubMatchMedia(false)
+    // jsdom ne calcule pas de mise en page : un fond de 1000 × 500 avec un portrait de 400 × 400 en bas à droite.
+    vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 1000,
+      height: 500,
+    } as DOMRect)
+    const portrait = document.createElement('div')
+    vi.spyOn(portrait, 'getBoundingClientRect').mockReturnValue({
+      left: 600,
+      top: 100,
+      width: 400,
+      height: 400,
+    } as DOMRect)
+
+    render(<ShaderBackground centerRef={{ current: portrait }} />)
+
+    // Visage à 45 % de la hauteur du portrait : 100 + 180 = 280 px du haut, soit 0,44 en partant du bas.
+    const [, x, y] = vi.mocked(gl.uniform2f as (...args: number[]) => void).mock.lastCall ?? []
+    expect(x).toBeCloseTo(0.8)
+    expect(y).toBeCloseTo(0.44)
+    // Rayon : 56 % de la largeur du portrait, en hauteurs de fond.
+    const [, radius] = vi.mocked(gl.uniform1f as (...args: number[]) => void).mock.lastCall ?? []
+    expect(radius).toBeCloseTo(0.448)
+  })
 })

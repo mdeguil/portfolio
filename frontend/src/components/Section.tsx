@@ -1,42 +1,40 @@
 import type { ReactNode } from 'react'
-import { DecodeText } from './DecodeText.tsx'
-import { Reveal } from './Reveal.tsx'
+import { WaveText } from './WaveText.tsx'
 
-type SectionSpacing = 'default' | 'spacious' | 'contact'
+type SectionTone = 'surface' | 'shirt' | 'paper' | 'iris'
 
 type SectionProps = {
   id: string
   title: string
-  spacing?: SectionSpacing
+  tone?: SectionTone
+  /** Élément posé au bas de la section, au bord de la suivante. */
+  footer?: ReactNode
   children: ReactNode
 }
 
-// Espacements repris des maquettes, qui varient selon la section.
-const spacingClasses: Record<SectionSpacing, string> = {
-  default: 'gap-6 py-14 md:gap-10 md:py-20',
-  spacious: 'gap-8 py-14 md:gap-10 md:py-20',
-  contact: 'gap-5 py-14 md:gap-6 md:py-24',
+const toneClasses: Record<SectionTone, string> = {
+  surface: 'bg-surface',
+  shirt: 'tone-shirt',
+  paper: 'tone-paper',
+  iris: 'tone-iris',
 }
 
-export function Section({ id, title, spacing = 'default', children }: SectionProps) {
+export function Section({ id, title, tone = 'surface', footer, children }: SectionProps) {
   const titleId = `${id}-titre`
 
   return (
     <section
       id={id}
       aria-labelledby={titleId}
-      className="scroll-mt-16 border-t border-outline md:scroll-mt-20"
+      className={`relative scroll-mt-16 md:scroll-mt-20 ${toneClasses[tone]}`}
     >
-      <Reveal>
-        <div
-          className={`mx-auto flex max-w-6xl flex-col px-5 md:px-8 ${spacingClasses[spacing]}`}
-        >
-          <h2 id={titleId} className="text-headline-md text-on-surface md:text-headline-lg">
-            <DecodeText text={title} delay={150} />
-          </h2>
-          {children}
-        </div>
-      </Reveal>
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 md:gap-12 md:px-8 md:py-24">
+        <h2 id={titleId} className="text-headline-xl text-on-surface">
+          <WaveText text={title} />
+        </h2>
+        {children}
+      </div>
+      {footer}
     </section>
   )
 }

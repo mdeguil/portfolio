@@ -1,12 +1,13 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
 // et des informations données par Matéo.
 // Images : portrait et captures repris de l'ancien portfolio de BTS et du site de Mura.
-// TODO : captures de PULSE, NUTRIX et File Manager (encart avec le titre en attendant).
+// TODO : captures de PULSE et de NUTRIX (un dessin animé les illustre en attendant).
+// TODO : confirmer les mois de début et de fin des formations (rentrée de septembre et fin en juin supposées),
+//        qui placent les barres de la frise.
 
 import echappeeImage from '../assets/projets/echappee.webp'
 import firstGameImage from '../assets/projets/firstgame.webp'
 import muraImage from '../assets/projets/mura.webp'
-import profilePhoto from '../assets/photo-profil.webp'
 
 export type ImageAsset = {
   src: string
@@ -28,21 +29,32 @@ export type Profile = {
   email: string
   githubUrl: string
   linkedinUrl: string
-  /** Sans photo, un rond avec les initiales est affiché. */
-  photo?: ImageAsset
+  /** Description du portrait illustré (voir `LivingPortrait`). */
+  portraitAlt: string
 }
+
+/** Dessin animé qui illustre un projet sans capture. */
+export type ProjectDrawing =
+  | { kind: 'pulse' }
+  | { kind: 'stock' }
+  /** Une pastille par mutant, tous éliminés. */
+  | { kind: 'mutants'; count: number }
 
 export type Project = {
   id: string
   title: string
   description: string
+  /** Technologies affichées sur la carte. */
   tags: string[]
+  /** Autres compétences utilisées (constatées dans le dépôt), pour relier la section Compétences aux projets. */
+  otherSkills?: string[]
   repoUrl?: string
   demoUrl?: string
   /** Libellé du lien `demoUrl` : « Démo » par défaut, « Site » pour un site de présentation. */
   demoLabel?: 'Démo' | 'Site'
-  /** Sans image, un encart avec le titre du projet est affiché. */
   image?: ImageAsset
+  /** Utilisé quand il n'y a pas d'`image`. Sans l'un ni l'autre, un encart avec le titre est affiché. */
+  drawing?: ProjectDrawing
 }
 
 export type SkillGroup = {
@@ -53,7 +65,11 @@ export type SkillGroup = {
 
 export type TimelineEntry = {
   id: string
+  kind: 'formation' | 'stage'
   period: string
+  /** Premier et dernier mois (`AAAA-MM`), pour la frise. Sans `end`, la période est en cours. */
+  start: string
+  end?: string
   title: string
   organization?: string
   location?: string
@@ -77,7 +93,7 @@ export const profile: Profile = {
   email: 'deguil.mateo@gmail.com',
   githubUrl: 'https://github.com/mdeguil',
   linkedinUrl: 'https://www.linkedin.com/in/mat%C3%A9o-deguil-82716432b/',
-  photo: { src: profilePhoto, alt: 'Portrait illustré de Matéo DEGUIL' },
+  portraitAlt: 'Portrait illustré de Matéo DEGUIL',
 }
 
 export const projects: Project[] = [
@@ -87,6 +103,7 @@ export const projects: Project[] = [
     description:
       "Outil de gestion de projet à installer sur son propre serveur : tâches, planning en Gantt, équipes, notifications par e-mail, interface en français et en anglais.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Docker'],
+    otherSkills: ['TypeScript', 'SQL', 'Git & GitHub', 'GitHub Actions', 'JUnit', 'Vitest'],
     repoUrl: 'https://github.com/mdeguil/mura',
     demoUrl: 'https://mura.novadev-studio.fr',
     demoLabel: 'Site',
@@ -98,7 +115,9 @@ export const projects: Project[] = [
     description:
       "Application de coaching santé réalisée en équipe de cinq : défis, objectifs et suivi de progression, avec une API REST et une interface web.",
     tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL'],
+    otherSkills: ['SQL', 'Git & GitHub', 'JUnit'],
     repoUrl: 'https://github.com/mdeguil/PULSE-Backend',
+    drawing: { kind: 'pulse' },
   },
   {
     id: 'echappee',
@@ -106,6 +125,7 @@ export const projects: Project[] = [
     description:
       'Application Android qui génère des itinéraires touristiques personnalisés en Charente, appuyée sur sa propre API.',
     tags: ['Android', 'Java', 'Symfony', 'MySQL'],
+    otherSkills: ['SQL', 'Git & GitHub'],
     repoUrl: 'https://github.com/mdeguil/Echappee',
     image: {
       src: echappeeImage,
@@ -118,6 +138,7 @@ export const projects: Project[] = [
     description:
       "API de planification alimentaire pour un habitat isolé : besoins nutritionnels de l'équipage, autonomie des stocks, prévisions et planning des repas.",
     tags: ['PHP', 'Symfony', 'API Platform', 'JWT'],
+    drawing: { kind: 'stock' },
   },
   {
     id: 'first-game',
@@ -125,6 +146,7 @@ export const projects: Project[] = [
     description:
       "Jeu de plateforme en 2D pour découvrir Unity et le C# : déplacements, ennemis, objets à ramasser et points de sauvegarde.",
     tags: ['C#', 'Unity'],
+    otherSkills: ['Git & GitHub'],
     repoUrl: 'https://github.com/mdeguil/FirstGame',
     image: { src: firstGameImage, alt: 'Niveau de FirstGame : le personnage entre un drapeau et une porte' },
   },
@@ -134,7 +156,9 @@ export const projects: Project[] = [
     description:
       "Exercice de refactorisation d'un gestionnaire de fichiers en console fourni non testable : tests unitaires, couverture de code et tests de mutation (70 mutants, tous éliminés).",
     tags: ['Python', 'pytest', 'cosmic-ray'],
+    otherSkills: ['Git & GitHub'],
     repoUrl: 'https://github.com/mdeguil/fmgr',
+    drawing: { kind: 'mutants', count: 70 },
   },
 ]
 
@@ -160,7 +184,9 @@ export const skillGroups: SkillGroup[] = [
 export const timeline: TimelineEntry[] = [
   {
     id: 'epsi',
+    kind: 'formation',
     period: 'Depuis 2026',
+    start: '2026-09',
     title: "Bachelor Concepteur Développeur d'Applications",
     organization: 'EPSI',
     location: 'Bordeaux',
@@ -169,7 +195,10 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'stage-smatis',
+    kind: 'stage',
     period: 'Janv. – févr. 2026',
+    start: '2026-01',
+    end: '2026-02',
     title: 'Stage de développement (BTS SIO, 2e année)',
     organization: 'La Smatis',
     location: 'Angoulême',
@@ -178,7 +207,10 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'stage-cpam',
+    kind: 'stage',
     period: 'Mai – juin 2025',
+    start: '2025-05',
+    end: '2025-06',
     title: 'Stage de développement (BTS SIO, 1re année)',
     organization: 'CPAM de la Charente',
     location: 'Angoulême',
@@ -187,7 +219,10 @@ export const timeline: TimelineEntry[] = [
   },
   {
     id: 'bts-sio',
+    kind: 'formation',
     period: '2024 – 2026',
+    start: '2024-09',
+    end: '2026-06',
     title: 'BTS SIO option SLAM',
     organization: 'Lycée Élie Vinet',
     location: 'Barbezieux',

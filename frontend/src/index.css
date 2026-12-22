@@ -1,59 +1,65 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/recursive/casl.css";
 @import "tailwindcss";
 
-/* Tokens du design system : docs/maquettes/design-system.md */
+/* Palette prélevée sur le portrait de Matéo : vert des yeux (`iris`), bleu du t-shirt (`shirt`),
+   brun des cheveux (`ink`) et teinte de la peau (`skin`). Voir docs/portrait/README.md. */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Recursive : axe CASL de 0 (tracé droit, façon code) à 1 (tracé au pinceau).
+     Les lettres gardent la même largeur quels que soient CASL et la graisse : on peut les animer sans décaler le texte. */
+  --font-sans: "Recursive Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-surface: #0a0a0a;
-  --color-surface-container: #121212;
-  --color-surface-chip: #18181b;
-  --color-on-surface: #f5f5f5;
-  --color-on-surface-chip: #e4e4e7;
-  --color-on-surface-muted: #a1a1aa;
-  --color-outline: #27272a;
-  --color-outline-strong: #3f3f46;
-  --color-primary: #22d3ee;
-  --color-on-primary: #0a0a0a;
+  --color-iris: #8fd0b0;
+  --color-iris-light: #b9e6cf;
+  --color-shirt: #3d4c69;
+  --color-ink: #191714;
+  --color-skin: #f0c3a2;
+  --color-paper: #f7f1ea;
 
-  --text-display: 3rem;
-  --text-display--line-height: 3.5rem;
-  --text-display--letter-spacing: -0.02em;
-  --text-display--font-weight: 700;
-  --text-display-mobile: 2rem;
-  --text-display-mobile--line-height: 2.5rem;
-  --text-display-mobile--letter-spacing: -0.02em;
-  --text-display-mobile--font-weight: 700;
-  --text-headline-lg: 1.875rem;
+  --color-surface: #1c2436;
+  --color-surface-container: #263048;
+  --color-surface-chip: #313d59;
+  --color-on-surface: #f7f1ea;
+  --color-on-surface-chip: #e9e6e6;
+  --color-on-surface-muted: #c3cadb;
+  --color-outline: #3d4c69;
+  --color-outline-strong: #64769d;
+  --color-primary: #9fe0c0;
+  --color-on-primary: #191714;
+
+  --text-display: clamp(4rem, 2.2rem + 8vw, 9.25rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.03em;
+  --text-headline-xl: clamp(2.5rem, 1.75rem + 3vw, 4.25rem);
+  --text-headline-xl--line-height: 1;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-lg: 2rem;
   --text-headline-lg--line-height: 2.375rem;
   --text-headline-lg--letter-spacing: -0.015em;
-  --text-headline-lg--font-weight: 600;
   --text-headline-md: 1.375rem;
-  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--line-height: 1.75rem;
   --text-headline-md--letter-spacing: -0.01em;
-  --text-headline-md--font-weight: 600;
+  /* L'adresse e-mail tient sur une ligne dès 320 px de large. */
+  --text-email: clamp(1.125rem, 5.8vw, 3rem);
+  --text-email--line-height: 1.2;
   --text-title-md: 1.125rem;
-  --text-title-md--line-height: 1.625rem;
-  --text-title-md--font-weight: 600;
-  --text-body-lg: 1.125rem;
-  --text-body-lg--line-height: 1.75rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 700;
+  --text-body-lg: 1.1875rem;
+  --text-body-lg--line-height: 1.875rem;
   --text-body-md: 1rem;
   --text-body-md--line-height: 1.625rem;
-  --text-label-lg: 0.9375rem;
+  --text-label-lg: 1rem;
   --text-label-lg--line-height: 1.25rem;
-  --text-label-lg--font-weight: 500;
+  --text-label-lg--font-weight: 600;
   --text-label-md: 0.875rem;
   --text-label-md--line-height: 1.25rem;
   --text-label-md--font-weight: 500;
   --text-label-sm: 0.8125rem;
   --text-label-sm--line-height: 1.125rem;
-  --text-label-sm--letter-spacing: 0.01em;
   --text-label-sm--font-weight: 500;
 
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-
-  --animate-fade-up: fade-up 600ms ease-out both;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
 
   @keyframes fade-up {
     from {
@@ -65,29 +71,156 @@
       transform: none;
     }
   }
+
+  /* D'une lettre fine et droite à une lettre grasse au pinceau. */
+  @keyframes letter-in {
+    from {
+      font-weight: 300;
+      font-variation-settings: "CASL" 0;
+    }
+  }
+
+  /* Tracé d'un chemin SVG avec `pathLength={1}`. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Point lumineux qui parcourt le même chemin, puis s'efface. */
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      scale: 0.2;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  @keyframes vanish {
+    from {
+      opacity: 1;
+      scale: 1;
+    }
+    40% {
+      opacity: 1;
+      scale: 1.35;
+    }
+    to {
+      opacity: 0;
+      scale: 0.2;
+    }
+  }
+
+  @keyframes grow-x {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+
+  /* L'étiquette du t-shirt se balance puis se pose. */
+  @keyframes label-swing {
+    from {
+      opacity: 0;
+      rotate: -9deg;
+    }
+    30% {
+      opacity: 1;
+      rotate: 5deg;
+    }
+    60% {
+      rotate: -1deg;
+    }
+    to {
+      opacity: 1;
+      rotate: 2deg;
+    }
+  }
 }
 
-/* Effets liés au défilement (scroll-driven animations). Sans prise en charge du navigateur,
-   l'élément garde son échelle de départ (0) et reste invisible : l'effet disparaît, sans casse. */
-@keyframes grow-x {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1 1;
-  }
+/* `inline` est indispensable : sans lui, `var(--delay)` et `var(--play)` seraient calculés une fois pour toutes sur `:root`,
+   et toutes les animations partiraient ensemble au chargement, sans délai et hors de l'écran.
+   Le parent pose `[--play:paused]`, puis `[--play:running]` à son arrivée à l'écran. */
+@theme inline {
+  --animate-fade-up: fade-up 600ms ease-out both;
+  --animate-letter: letter-in 700ms ease-out var(--delay, 0ms) backwards var(--play, running);
+  --animate-draw: draw 2200ms ease-in-out var(--delay, 0ms) both var(--play, running);
+  --animate-trace: trace 2200ms ease-in-out var(--delay, 0ms) both var(--play, running);
+  --animate-appear: appear 400ms ease-out var(--delay, 0ms) both var(--play, running);
+  --animate-vanish: vanish 400ms ease-in var(--delay, 0ms) both var(--play, running);
+  --animate-bar: grow-x 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms) both var(--play, running);
+  --animate-label-swing: label-swing 1400ms ease-out var(--delay, 0ms) both var(--play, running);
 }
 
-@keyframes grow-y {
-  from {
-    scale: 1 0;
-  }
-  to {
-    scale: 1 1;
-  }
+/* Tons de section : redéfinissent les tokens pour tout ce qu'elles contiennent. */
+@utility tone-shirt {
+  --color-surface: var(--color-shirt);
+  --color-on-surface-muted: #d3d9e6;
+  --color-outline: #56678a;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
 }
 
-/* Barre de progression de la lecture, calée sur le défilement de la page. */
+@utility tone-iris {
+  --color-surface: var(--color-iris);
+  --color-surface-container: var(--color-iris-light);
+  --color-on-surface: var(--color-ink);
+  --color-on-surface-muted: #26352e;
+  --color-outline: #5d9b7d;
+  --color-outline-strong: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-on-primary: var(--color-paper);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+@utility tone-paper {
+  --color-surface: var(--color-paper);
+  --color-surface-container: #ffffff;
+  --color-on-surface: var(--color-ink);
+  --color-on-surface-muted: #4b4742;
+  --color-outline: #d8ccbe;
+  --color-outline-strong: #9d8f80;
+  --color-primary: #2f7355;
+  --color-on-primary: var(--color-paper);
+  --color-skin: #c67c52;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+/* Axe « pinceau » de Recursive. */
+@utility font-casual {
+  font-variation-settings: "CASL" 1;
+}
+
+@utility font-linear {
+  font-variation-settings: "CASL" 0;
+}
+
+/* Barre de progression de la lecture, calée sur le défilement de la page.
+   Sans prise en charge du navigateur, elle reste à l'échelle 0 : l'effet disparaît, sans casse. */
 @utility animate-scroll-progress {
   @supports (animation-timeline: scroll()) {
     animation: grow-x linear both;
@@ -95,29 +228,28 @@
   }
 }
 
-/* Ligne du parcours qui se remplit quand le milieu de la fenêtre la traverse. */
-@utility animate-timeline-fill {
-  @supports (animation-timeline: view()) {
-    animation: grow-y linear both;
-    animation-timeline: view(block 50% 50%);
+/* En-tête transparent tout en haut de la page, qui prend sa couleur de fond dès qu'on défile.
+   Sans prise en charge du navigateur, il garde simplement sa couleur de fond. */
+@utility animate-header-fill {
+  @supports (animation-timeline: scroll()) {
+    animation: header-fill linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 5rem;
   }
 }
 
-/* Halo qui suit le pointeur : --pointer-x / --pointer-y posés par `trackPointer`. */
-@utility bg-spotlight {
-  background-image: radial-gradient(
-    var(--spotlight-size, 22rem) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    color-mix(in oklab, var(--color-primary) 9%, transparent),
-    transparent 70%
-  );
+@keyframes header-fill {
+  from {
+    background-color: transparent;
+  }
 }
 
-/* Même halo, limité à la bordure de 1px de l'élément. */
+/* Halo sur la bordure de 1px, qui suit le pointeur : --pointer-x / --pointer-y posés par `trackPointer`. */
 @utility border-spotlight {
   padding: 1px;
   background-image: radial-gradient(
-    var(--spotlight-size, 16rem) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    color-mix(in oklab, var(--color-primary) 70%, transparent),
+    var(--spotlight-size, 18rem) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    var(--color-primary),
     transparent 70%
   );
   mask:
@@ -126,35 +258,10 @@
 }
 
 /* Inclinaison 3D vers le pointeur (--pointer-px / --pointer-py posés par `trackPointer`).
-   Les enfants en `translate-z-*` dans un parent `transform-3d` semblent flotter devant. */
+   `--tilt` règle la force (1 par défaut). Les enfants en `translate-z-*` dans un parent `transform-3d` semblent flotter devant. */
 @utility tilt-3d {
-  transform: perspective(60rem) rotateX(calc((0.5 - var(--pointer-py, 0.5)) * 9deg))
-    rotateY(calc((var(--pointer-px, 0.5) - 0.5) * 11deg));
-}
-
-/* Quadrillage discret du haut de page, estompé vers les bords. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-color, var(--color-outline)) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color, var(--color-outline)) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-  background-position: center top;
-  mask-image: radial-gradient(ellipse 70% 80% at 50% 40%, #000 20%, transparent 75%);
-}
-
-/* Quadrillage cyan visible seulement autour du pointeur. */
-@utility bg-grid-spotlight {
-  --grid-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
-  background-image:
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-  background-position: center top;
-  mask-image: radial-gradient(
-    14rem circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    #000,
-    transparent 75%
-  );
+  transform: perspective(60rem) rotateX(calc((0.5 - var(--pointer-py, 0.5)) * 9deg * var(--tilt, 1)))
+    rotateY(calc((var(--pointer-px, 0.5) - 0.5) * 11deg * var(--tilt, 1)));
 }
 
 @layer base {
@@ -166,9 +273,14 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
   ::selection {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background-color: var(--color-skin);
+    color: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: no-preference) {

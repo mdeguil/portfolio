@@ -22,7 +22,7 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 ## Structure
 - `src/main.tsx` : point d'entrée, monte `<App />` dans `#root`
 - `src/App.tsx` : assemble les sections de la page (export nommé)
-- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, méthode, compétences, parcours) et ses types. Contenu réel, sauf les points listés en `TODO` en tête du fichier
+- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, méthode, compétences, parcours) et ses types. Contenu réel, sans rien inventer : un point à confirmer se note en `TODO` en tête du fichier
 - `src/components/` : une section ou un élément par fichier (`Header`, `Hero`, `CareerPlan`, `Projects`, `LeadProject`, `ProjectCard`, `ProjectLinks`, `ProjectTags`, `MethodSection`, `Skills`, `Timeline`, `About`, `Contact`, `Footer`, `Section`, `Row`, `Button`, `ButtonLink`, `CopyButton`, `Chip`, `SocialLinks`, `Reveal`)
 - `src/components/icons/` : icônes SVG inline
 - `src/assets/projets/<projet>.webp` : captures de projets en 16:10 (1200×750, 1800×1125 pour le projet mis en avant), importées dans `src/data/portfolio.ts`. De vraies captures, avec des données de démonstration
@@ -53,7 +53,7 @@ Le site s'adresse à des recruteurs : sobre et factuel. Matéo a écarté l'illu
 - Mobile d'abord, mise en page desktop à partir de `md:`
 - Variantes de style : table `Record<Variante, string>` (voir `buttonClasses`, `accentClasses`), jamais de classe construite par concaténation partielle
 - Animations : toujours derrière `motion-safe:`, avec un état final complet sans elles. Apparition au défilement avec `<Reveal>`. Animations du `@theme` déclenchées à l'écran (`animate-bar`, `animate-sweep`, `animate-fade`) : le parent passe de `[--play:paused]` à `[--play:running]` avec `useInView`, `--delay` et `--duration` règlent le rythme, et `print:animate-none` garde l'état final à l'impression. Les déclarer dans `@theme inline` : un simple `@theme` lirait ces variables sur `:root` et tout partirait au chargement (couvert par `src/index.css.test.ts`)
-- Planning de l'accueil : `schedule` seulement pour un projet dont les dates sont sûres, au mois près. Une étape du parcours sans mois de début (`start`) n'y figure pas
+- Planning de l'accueil : `schedule` seulement pour un projet dont les dates sont sûres, au mois près
 - Compétences ↔ projets : choisir une compétence estompe les projets qui ne l'ont ni dans leurs `tags` ni dans leurs `otherSkills`. N'y mettre que des technologies constatées dans le dépôt du projet
 - Traits de caractère et cas de la section Méthode : toujours un fait vérifiable dans un dépôt, jamais un adjectif seul
 - Contenu : jamais de texte en dur dans les composants s'il relève du profil (les libellés d'interface, comme « Copier l'adresse », y restent) ; espace insécable `\u00a0` devant `:`, `;`, `?` et `!` ; l'ajouter dans `src/data/portfolio.ts`

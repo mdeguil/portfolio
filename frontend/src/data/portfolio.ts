@@ -1,13 +1,9 @@
 // Contenu du portfolio, tiré des dépôts GitHub de mdeguil, de l'ancien portfolio de BTS
-// et des informations données par Matéo (centres d'intérêt, traits de caractère, projet phare).
+// et des informations données par Matéo (centres d'intérêt, traits de caractère, projet phare, alternance, dates du parcours).
 // Les faits cités viennent des dépôts, relevés en décembre 2026 : jalons et tests de Mura, tickets de Réservations.
 // Captures : Mura (`docs/screenshots` de son dépôt), Echappee et FirstGame (ancien portfolio de BTS). PULSE, NUTRIX et
 // Réservations ont été lancés depuis leur dépôt en décembre 2026, avec des données de démonstration.
 // Espaces insécables (`\u00a0`) devant : ; ? ! pour ne jamais commencer une ligne par un signe.
-// TODO : mois de début de l'alternance au Groupe LILLET. Le renseigner dans `start` (et `period`) suffit pour que sa
-//        barre apparaisse sur le planning de l'accueil.
-// TODO : confirmer les mois de début et de fin des formations (rentrée de septembre et fin en juin supposées),
-//        qui placent les barres du planning de l'accueil.
 
 import echappeeImage from '../assets/projets/echappee.webp'
 import firstGameImage from '../assets/projets/first-game.webp'
@@ -96,10 +92,8 @@ export type SkillGroup = {
   skills: string[]
 }
 
-export type TimelineEntry = Omit<Period, 'start'> & {
+export type TimelineEntry = Period & {
   id: string
-  /** Premier mois (`AAAA-MM`). Absent s'il n'est pas confirmé : l'étape n'est alors pas sur le planning de l'accueil. */
-  start?: string
   /** `entreprise` : stages et alternance. */
   kind: 'formation' | 'entreprise'
   title: string
@@ -271,13 +265,14 @@ export const timeline: TimelineEntry[] = [
   {
     id: 'groupe-lillet',
     kind: 'entreprise',
-    period: 'En cours',
+    period: 'Depuis oct. 2026',
+    start: '2026-10',
     title: 'Développeur en alternance',
-    shortTitle: 'Groupe\u00a0LILLET',
+    shortTitle: 'Alternance chez LILLET',
     organization: 'Groupe\u00a0LILLET',
     location: 'Bordeaux',
     description:
-      "Reprise d'une application de gestion des trajets des coursiers, et automatisation de tâches à l'aide de l'IA.",
+      "Reprise d'une application de gestion des trajets des coursiers, en React et Python, et automatisation de tâches à l'aide de l'IA et de Slack.",
   },
   {
     id: 'epsi',

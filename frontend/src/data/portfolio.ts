@@ -3,14 +3,12 @@
 // Les faits cités viennent des dépôts, relevés en décembre 2026 : jalons et tests de Mura, tickets de Réservations.
 // Captures : Mura (`docs/screenshots` de son dépôt), Echappee et FirstGame (ancien portfolio de BTS). PULSE, NUTRIX et
 // Réservations ont été lancés depuis leur dépôt en décembre 2026, avec des données de démonstration.
-// Advent of Code : dépôt privé, l'image est un calendrier dessiné et non une capture.
 // Espaces insécables (`\u00a0`) devant : ; ? ! pour ne jamais commencer une ligne par un signe.
 // TODO : poste, missions et date de début de l'alternance au Groupe LILLET, pour lui donner sa ligne dans le parcours
 //        et sur le planning de l'accueil.
 // TODO : confirmer les mois de début et de fin des formations (rentrée de septembre et fin en juin supposées),
 //        qui placent les barres du planning de l'accueil.
 
-import adventOfCodeImage from '../assets/projets/advent-of-code.webp'
 import echappeeImage from '../assets/projets/echappee.webp'
 import firstGameImage from '../assets/projets/first-game.webp'
 import muraImage from '../assets/projets/mura.webp'
@@ -211,18 +209,6 @@ export const projects: Project[] = [
     tags: ['PHP', 'Symfony', 'API Platform', 'JWT'],
     image: { src: nutrixImage, alt: 'Prévisions de NUTRIX\u00a0: besoin de chaque aliment sur huit semaines, comparé au stock' },
     accent: 'green',
-  },
-  {
-    id: 'advent-of-code',
-    title: 'Advent of Code 2026',
-    context: 'Projet personnel',
-    // Dépôt privé, donc sans lien. Le texte est à mettre à jour avec l'avancement du dépôt.
-    description:
-      "Douze problèmes d'algorithmique en décembre, un par jour. J'ai résolu les premiers en Python, sans bibliothèque externe.",
-    tags: ['Python'],
-    otherSkills: ['Git & GitHub'],
-    image: { src: adventOfCodeImage, alt: "Calendrier des douze jours de l'Advent of Code 2026" },
-    accent: 'slate',
   },
   {
     id: 'first-game',

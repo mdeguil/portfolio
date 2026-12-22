@@ -5,6 +5,8 @@
 // Réservations ont été lancés depuis leur dépôt en décembre 2026, avec des données de démonstration.
 // File Manager n'a pas d'interface graphique : son image met en page la sortie réelle de pytest et de cosmic-ray.
 // Espaces insécables (`\u00a0`) devant : ; ? ! pour ne jamais commencer une ligne par un signe.
+// TODO : poste, missions et date de début de l'alternance au Groupe LILLET, pour lui donner sa ligne dans le parcours
+//        et sur le planning de l'accueil.
 // TODO : confirmer les mois de début et de fin des formations (rentrée de septembre et fin en juin supposées),
 //        qui placent les barres du planning de l'accueil.
 
@@ -111,9 +113,9 @@ export const profile: Profile = {
   name: 'Matéo DEGUIL',
   role: 'Développeur full-stack',
   pitch:
-    "Étudiant à l'EPSI Bordeaux, je conçois des applications web et mobiles, de l'interface à la base de données. Mon projet principal, Mura, est un outil de gestion de projet que l'on installe sur son propre serveur.",
+    "Étudiant à l'EPSI et en alternance au Groupe\u00a0LILLET, à Bordeaux, je conçois des applications web et mobiles, de l'interface à la base de données. Mon projet principal, Mura, est un outil de gestion de projet que l'on installe sur son propre serveur.",
   about:
-    "J'ai découvert le C# en fabriquant un jeu de plateforme, et le métier avec un BTS SIO et deux stages à Angoulême, à la CPAM et à La Smatis. Je continue à l'EPSI Bordeaux. Ce que je construis va d'une application Android à un outil web complet, et je mène mes projets personnels de bout en bout.",
+    "J'ai découvert le C# en fabriquant un jeu de plateforme, et le métier avec un BTS SIO et deux stages à Angoulême, à la CPAM et à La Smatis. Je continue à l'EPSI Bordeaux, en alternance au Groupe\u00a0LILLET. Ce que je construis va d'une application Android à un outil web complet, et je mène mes projets personnels de bout en bout.",
   traits: [
     {
       id: 'exigeant',
@@ -285,12 +287,12 @@ export const timeline: TimelineEntry[] = [
     kind: 'formation',
     period: 'Depuis 2026',
     start: '2026-09',
-    title: "Bachelor Concepteur Développeur d'Applications",
+    title: "Bachelor Concepteur Développeur d'Applications, en alternance",
     shortTitle: "Bachelor à l'EPSI",
-    organization: 'EPSI',
+    organization: 'EPSI et Groupe\u00a0LILLET',
     location: 'Bordeaux',
     description:
-      "Projets menés en équipe sur des cas concrets, comme l'application de coaching santé PULSE.",
+      "À l'EPSI, projets menés en équipe sur des cas concrets, comme l'application de coaching santé PULSE.",
   },
   {
     id: 'stage-smatis',

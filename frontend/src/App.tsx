@@ -3,24 +3,29 @@ import { Contact } from './components/Contact.tsx'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
 import { Hero } from './components/Hero.tsx'
+import { MethodSection } from './components/MethodSection.tsx'
 import { Projects } from './components/Projects.tsx'
 import { Skills } from './components/Skills.tsx'
 import { Timeline } from './components/Timeline.tsx'
-import { profile, projects, skillGroups, timeline } from './data/portfolio.ts'
+import { method, profile, projects, skillGroups, timeline } from './data/portfolio.ts'
+import { careerPlan } from './utils/careerPlan.ts'
+
+const plan = careerPlan(timeline, projects)
 
 export function App() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <>
       <Header name={profile.name} />
-      <main className="flex-1">
-        <Hero profile={profile} />
-        <About profile={profile} />
+      <main>
+        <Hero profile={profile} plan={plan} />
         <Projects projects={projects} githubUrl={profile.githubUrl} />
-        <Skills groups={skillGroups} />
+        <MethodSection method={method} />
+        <Skills groups={skillGroups} projects={projects} />
         <Timeline entries={timeline} />
+        <About profile={profile} />
         <Contact profile={profile} />
       </main>
-      <Footer profile={profile} />
-    </div>
+      <Footer name={profile.name} />
+    </>
   )
 }

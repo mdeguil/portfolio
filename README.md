@@ -70,7 +70,8 @@ Toutes les commandes se lancent depuis `frontend/`.
 ```text
 portfolio/
 ├── CLAUDE.md            # Contexte du projet pour les agents IA
-├── docs/maquettes/      # Maquettes Stitch (captures, design system)
+├── docs/
+│   └── maquettes/       # Maquettes Stitch de départ (historique)
 └── frontend/            # Application React
     ├── CLAUDE.md        # Conventions du frontend
     ├── index.html       # Page HTML d'entrée
@@ -78,10 +79,10 @@ portfolio/
     ├── src/
     │   ├── main.tsx     # Point d'entrée React
     │   ├── App.tsx      # Assemble les sections de la page
-    │   ├── assets/      # Portrait et captures des projets (WebP)
+    │   ├── assets/      # Captures des projets (WebP)
     │   ├── components/  # Sections et éléments d'interface
     │   ├── data/        # Contenu du portfolio (portfolio.ts)
-    │   ├── hooks/       # Animations au défilement, section en cours
+    │   ├── hooks/       # Arrivée à l'écran, section en cours
     │   ├── index.css    # Import de Tailwind et styles globaux
     │   └── test/        # Configuration des tests
     ├── vite.config.ts   # Config Vite, Tailwind et Vitest
@@ -90,11 +91,11 @@ portfolio/
 
 ## Modifier le contenu
 
-Tout le texte du site (profil, projets, compétences, parcours, liens) est dans [`frontend/src/data/portfolio.ts`](frontend/src/data/portfolio.ts). Le contenu est tiré des dépôts GitHub et de l'ancien portfolio de BTS ; les points encore à compléter sont listés en tête du fichier (`TODO`).
+Tout le texte du site (profil, projets, méthode, compétences, parcours, liens) est dans [`frontend/src/data/portfolio.ts`](frontend/src/data/portfolio.ts). Le contenu est tiré des dépôts GitHub, de l'ancien portfolio de BTS et des informations données par Matéo.
 
-## Maquettes
+## Identité visuelle
 
-Les maquettes desktop et mobile sont dans [`docs/maquettes/`](docs/maquettes/README.md).
+Un design sobre et coloré : un bleu franc pour l'accueil et le contact, une couleur par projet, la police Mona Sans, et un planning du parcours en page d'accueil. Les règles (couleurs, grille, animations) sont dans [`frontend/CLAUDE.md`](frontend/CLAUDE.md). Les maquettes de départ, dans [`docs/maquettes/`](docs/maquettes/README.md), sont gardées pour l'historique.
 
 ## Conventions
 

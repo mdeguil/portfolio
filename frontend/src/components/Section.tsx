@@ -1,42 +1,50 @@
 import type { ReactNode } from 'react'
-import { DecodeText } from './DecodeText.tsx'
-import { Reveal } from './Reveal.tsx'
 
-type SectionSpacing = 'default' | 'spacious' | 'contact'
+type SectionTone = 'surface' | 'tint' | 'brand'
+type SectionLayout = 'aside' | 'stacked'
 
 type SectionProps = {
   id: string
   title: string
-  spacing?: SectionSpacing
+  tone?: SectionTone
+  /** `aside` : titre dans la première colonne. `stacked` : titre au-dessus, le contenu prend toute la largeur. */
+  layout?: SectionLayout
   children: ReactNode
 }
 
-// Espacements repris des maquettes, qui varient selon la section.
-const spacingClasses: Record<SectionSpacing, string> = {
-  default: 'gap-6 py-14 md:gap-10 md:py-20',
-  spacious: 'gap-8 py-14 md:gap-10 md:py-20',
-  contact: 'gap-5 py-14 md:gap-6 md:py-24',
+const toneClasses: Record<SectionTone, string> = {
+  surface: '',
+  tint: 'tone-tint',
+  brand: 'tone-brand',
 }
 
-export function Section({ id, title, spacing = 'default', children }: SectionProps) {
+const layoutClasses: Record<SectionLayout, string> = {
+  aside: 'lg:grid-cols-[var(--spacing-aside)_1fr] lg:gap-0',
+  stacked: '',
+}
+
+const titleClasses: Record<SectionLayout, string> = {
+  aside: 'lg:sticky lg:top-24',
+  stacked: '',
+}
+
+/** Section de la page. Par défaut, le titre est dans la première colonne, celle des libellés du planning. */
+export function Section({ id, title, tone = 'surface', layout = 'aside', children }: SectionProps) {
   const titleId = `${id}-titre`
 
   return (
-    <section
-      id={id}
-      aria-labelledby={titleId}
-      className="scroll-mt-16 border-t border-outline md:scroll-mt-20"
-    >
-      <Reveal>
-        <div
-          className={`mx-auto flex max-w-6xl flex-col px-5 md:px-8 ${spacingClasses[spacing]}`}
-        >
-          <h2 id={titleId} className="text-headline-md text-on-surface md:text-headline-lg">
-            <DecodeText text={title} delay={150} />
+    <section id={id} aria-labelledby={titleId} className={`scroll-mt-16 ${toneClasses[tone]}`}>
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className={`grid gap-8 py-14 md:py-20 ${layoutClasses[layout]}`}>
+          <h2
+            id={titleId}
+            className={`self-start text-headline-lg font-bold font-stretch-expanded ${titleClasses[layout]}`}
+          >
+            {title}
           </h2>
-          {children}
+          <div className="flex min-w-0 flex-col gap-10 md:gap-12">{children}</div>
         </div>
-      </Reveal>
+      </div>
     </section>
   )
 }

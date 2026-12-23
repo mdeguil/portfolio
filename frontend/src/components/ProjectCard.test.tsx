@@ -1,63 +1,34 @@
 import { render, screen } from '@testing-library/react'
 import type { Project } from '../data/portfolio.ts'
+import { LeadProject } from './LeadProject.tsx'
 import { ProjectCard } from './ProjectCard.tsx'
 
-const baseProject: Project = {
+const project: Project = {
   id: 'demo',
   title: 'Mon Projet',
+  context: 'Projet personnel',
   description: 'Une description.',
   tags: ['React', 'TypeScript'],
+  image: { src: '/projet.webp', alt: 'Capture de Mon Projet' },
+  accent: 'teal',
 }
 
-describe('ProjectCard', () => {
-  it('affiche le titre, la description et les technologies', () => {
-    render(<ProjectCard project={baseProject} />)
+describe.each([
+  ['ProjectCard', ProjectCard],
+  ['LeadProject', LeadProject],
+])('%s', (_, Card) => {
+  it('affiche la capture, le titre, le cadre, la description et les technologies', () => {
+    render(<Card project={project} />)
+    expect(screen.getByRole('img', { name: 'Capture de Mon Projet' })).toHaveAttribute('src', '/projet.webp')
     expect(screen.getByRole('heading', { level: 3, name: 'Mon Projet' })).toBeInTheDocument()
+    expect(screen.getByText('Projet personnel')).toBeInTheDocument()
     expect(screen.getByText('Une description.')).toBeInTheDocument()
-    expect(screen.getByText('React')).toBeInTheDocument()
-    expect(screen.getByText('TypeScript')).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['React', 'TypeScript'])
   })
 
-  it('ouvre les liens code et démo dans un nouvel onglet, avec un nom explicite', () => {
-    render(
-      <ProjectCard
-        project={{ ...baseProject, repoUrl: 'https://example.com/code', demoUrl: 'https://example.com' }}
-      />,
-    )
-    const code = screen.getByRole('link', { name: 'Code source de Mon Projet' })
-    const demo = screen.getByRole('link', { name: 'Démo de Mon Projet' })
-    expect(code).toHaveAttribute('href', 'https://example.com/code')
-    expect(demo).toHaveAttribute('href', 'https://example.com')
-    for (const link of [code, demo]) {
-      expect(link).toHaveAttribute('target', '_blank')
-      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-    }
-  })
-
-  it('utilise le libellé « Site » quand le projet le demande', () => {
-    render(
-      <ProjectCard
-        project={{ ...baseProject, demoUrl: 'https://example.com', demoLabel: 'Site' }}
-      />,
-    )
-    expect(screen.getByRole('link', { name: 'Site de Mon Projet' })).toHaveTextContent('Site')
-    expect(screen.queryByRole('link', { name: /Démo/ })).not.toBeInTheDocument()
-  })
-
-  it("n'affiche aucun lien quand le projet n'en a pas", () => {
-    render(<ProjectCard project={baseProject} />)
-    expect(screen.queryByRole('link')).not.toBeInTheDocument()
-  })
-
-  it("affiche l'image du projet quand elle est fournie", () => {
-    render(
-      <ProjectCard
-        project={{ ...baseProject, image: { src: '/projet.webp', alt: 'Capture de Mon Projet' } }}
-      />,
-    )
-    expect(screen.getByRole('img', { name: 'Capture de Mon Projet' })).toHaveAttribute(
-      'src',
-      '/projet.webp',
-    )
+  it("n'affiche pas de cadre quand il n'est pas connu", () => {
+    const { container } = render(<Card project={{ ...project, context: undefined }} />)
+    expect(screen.queryByText('Projet personnel')).not.toBeInTheDocument()
+    expect(container.querySelectorAll('p')).toHaveLength(1)
   })
 })

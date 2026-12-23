@@ -1,160 +1,145 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/mona-sans/wdth.css";
 @import "tailwindcss";
 
-/* Tokens du design system : docs/maquettes/design-system.md */
+/* Un bleu franc, celui des plans d'architecte, pour l'en-tête, l'accueil et le contact ; du blanc et un bleu très pâle
+   ailleurs. Les autres couleurs ont un sens et ne servent qu'à lui :
+   - `formation`, `entreprise` et `projet`, sur le planning de l'accueil et dans le parcours ;
+   - `accent-*`, une par projet, inspirée de son interface (voir `utils/accentClasses.ts`) ;
+   - `alert`, un problème trouvé, dans la section Méthode. */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Mona Sans : axe de largeur de 75 % à 125 %. Titres en `font-stretch-expanded`, texte à largeur normale. */
+  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-surface: #0a0a0a;
-  --color-surface-container: #121212;
-  --color-surface-chip: #18181b;
-  --color-on-surface: #f5f5f5;
-  --color-on-surface-chip: #e4e4e7;
-  --color-on-surface-muted: #a1a1aa;
-  --color-outline: #27272a;
-  --color-outline-strong: #3f3f46;
-  --color-primary: #22d3ee;
-  --color-on-primary: #0a0a0a;
+  --color-brand: #1d36a8;
+  --color-ink: #141c33;
+  --color-tint: #edf1fd;
 
-  --text-display: 3rem;
-  --text-display--line-height: 3.5rem;
-  --text-display--letter-spacing: -0.02em;
-  --text-display--font-weight: 700;
-  --text-display-mobile: 2rem;
-  --text-display-mobile--line-height: 2.5rem;
-  --text-display-mobile--letter-spacing: -0.02em;
-  --text-display-mobile--font-weight: 700;
-  --text-headline-lg: 1.875rem;
-  --text-headline-lg--line-height: 2.375rem;
+  --color-formation: #2746a6;
+  --color-entreprise: #c46a12;
+  --color-projet: #0c7d62;
+  --color-alert: #c2352b;
+
+  --color-accent-teal: #0b6472;
+  --color-accent-red: #b33f40;
+  --color-accent-violet: #6a4fb3;
+  --color-accent-yellow: #f4c020;
+  --color-accent-green: #2f7d5b;
+  --color-accent-orange: #d9632f;
+
+  --color-surface: #ffffff;
+  --color-surface-container: var(--color-tint);
+  --color-on-surface: var(--color-ink);
+  --color-on-surface-muted: #4a5570;
+  --color-outline: #d5dcf0;
+  --color-outline-strong: #7484ab;
+  --color-primary: var(--color-brand);
+  --color-on-primary: #ffffff;
+
+  /* Première colonne de la page : titres des sections et libellés du planning, alignés du haut en bas. */
+  --spacing-aside: 16rem;
+
+  /* Sur deux lignes en mobile, sur une seule et toute la largeur à partir de `md:`. */
+  --text-display: 17vw;
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.035em;
+  --text-display-wide: min(9vw, 6.5rem);
+  --text-display-wide--line-height: 1;
+  --text-display-wide--letter-spacing: -0.035em;
+  --text-headline-xl: 2.25rem;
+  --text-headline-xl--line-height: 2.5rem;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.125rem;
   --text-headline-lg--letter-spacing: -0.015em;
-  --text-headline-lg--font-weight: 600;
   --text-headline-md: 1.375rem;
-  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--line-height: 1.75rem;
   --text-headline-md--letter-spacing: -0.01em;
-  --text-headline-md--font-weight: 600;
-  --text-title-md: 1.125rem;
-  --text-title-md--line-height: 1.625rem;
-  --text-title-md--font-weight: 600;
-  --text-body-lg: 1.125rem;
-  --text-body-lg--line-height: 1.75rem;
+  /* L'adresse e-mail tient sur une ligne dès 320 px de large. */
+  --text-email: clamp(1.125rem, 5.4vw, 2.5rem);
+  --text-email--line-height: 1.2;
+  --text-title-md: 1.0625rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 650;
+  --text-body-lg: 1.1875rem;
+  --text-body-lg--line-height: 1.875rem;
   --text-body-md: 1rem;
   --text-body-md--line-height: 1.625rem;
-  --text-label-lg: 0.9375rem;
+  --text-label-lg: 1rem;
   --text-label-lg--line-height: 1.25rem;
-  --text-label-lg--font-weight: 500;
+  --text-label-lg--font-weight: 600;
   --text-label-md: 0.875rem;
   --text-label-md--line-height: 1.25rem;
   --text-label-md--font-weight: 500;
   --text-label-sm: 0.8125rem;
   --text-label-sm--line-height: 1.125rem;
-  --text-label-sm--letter-spacing: 0.01em;
   --text-label-sm--font-weight: 500;
 
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 1rem;
 
-  --animate-fade-up: fade-up 600ms ease-out both;
+  @keyframes grow-x {
+    from {
+      scale: 0 1;
+    }
+  }
 
-  @keyframes fade-up {
+  /* Élément aussi large que la frise, dont seul le bord droit se voit : il la balaie de gauche à droite. */
+  @keyframes sweep {
+    from {
+      translate: -100% 0;
+    }
+  }
+
+  @keyframes fade {
     from {
       opacity: 0;
-      transform: translateY(1rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
     }
   }
 }
 
-/* Effets liés au défilement (scroll-driven animations). Sans prise en charge du navigateur,
-   l'élément garde son échelle de départ (0) et reste invisible : l'effet disparaît, sans casse. */
-@keyframes grow-x {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1 1;
-  }
+/* `inline` est indispensable : sans lui, `var(--delay)`, `var(--duration)` et `var(--play)` seraient calculés une fois
+   pour toutes sur `:root`, et toutes les barres partiraient ensemble au chargement.
+   Le parent pose `[--play:paused]`, puis `[--play:running]` à son arrivée à l'écran. */
+@theme inline {
+  --animate-bar: grow-x var(--duration, 600ms) linear var(--delay, 0ms) both var(--play, running);
+  --animate-sweep: sweep var(--duration, 600ms) linear var(--delay, 0ms) both var(--play, running);
+  --animate-fade: fade 400ms ease-out var(--delay, 0ms) both var(--play, running);
 }
 
-@keyframes grow-y {
-  from {
-    scale: 1 0;
-  }
-  to {
-    scale: 1 1;
-  }
+/* Fonds colorés : redéfinissent les tokens pour tout ce qu'ils contiennent, les classes habituelles restent valables. */
+@utility tone-brand {
+  --color-surface: var(--color-brand);
+  --color-surface-container: #2c47bf;
+  --color-on-surface: #ffffff;
+  --color-on-surface-muted: #d0d9fd;
+  --color-outline: #4660cb;
+  --color-outline-strong: #93a5f0;
+  --color-primary: #ffffff;
+  --color-on-primary: var(--color-brand);
+  /* Éclaircies pour ressortir sur le bleu. */
+  --color-formation: #7f9dff;
+  --color-entreprise: #f0a020;
+  --color-projet: #2fbf8a;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
 }
 
-/* Barre de progression de la lecture, calée sur le défilement de la page. */
-@utility animate-scroll-progress {
-  @supports (animation-timeline: scroll()) {
-    animation: grow-x linear both;
-    animation-timeline: scroll(root block);
-  }
+@utility tone-tint {
+  --color-surface: var(--color-tint);
+  --color-surface-container: #ffffff;
+  background-color: var(--color-surface);
 }
 
-/* Ligne du parcours qui se remplit quand le milieu de la fenêtre la traverse. */
-@utility animate-timeline-fill {
-  @supports (animation-timeline: view()) {
-    animation: grow-y linear both;
-    animation-timeline: view(block 50% 50%);
-  }
-}
-
-/* Halo qui suit le pointeur : --pointer-x / --pointer-y posés par `trackPointer`. */
-@utility bg-spotlight {
-  background-image: radial-gradient(
-    var(--spotlight-size, 22rem) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    color-mix(in oklab, var(--color-primary) 9%, transparent),
-    transparent 70%
-  );
-}
-
-/* Même halo, limité à la bordure de 1px de l'élément. */
-@utility border-spotlight {
-  padding: 1px;
-  background-image: radial-gradient(
-    var(--spotlight-size, 16rem) circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    color-mix(in oklab, var(--color-primary) 70%, transparent),
-    transparent 70%
-  );
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-
-/* Inclinaison 3D vers le pointeur (--pointer-px / --pointer-py posés par `trackPointer`).
-   Les enfants en `translate-z-*` dans un parent `transform-3d` semblent flotter devant. */
-@utility tilt-3d {
-  transform: perspective(60rem) rotateX(calc((0.5 - var(--pointer-py, 0.5)) * 9deg))
-    rotateY(calc((var(--pointer-px, 0.5) - 0.5) * 11deg));
-}
-
-/* Quadrillage discret du haut de page, estompé vers les bords. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-color, var(--color-outline)) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color, var(--color-outline)) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-  background-position: center top;
-  mask-image: radial-gradient(ellipse 70% 80% at 50% 40%, #000 20%, transparent 75%);
-}
-
-/* Quadrillage cyan visible seulement autour du pointeur. */
-@utility bg-grid-spotlight {
-  --grid-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
-  background-image:
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-  background-position: center top;
-  mask-image: radial-gradient(
-    14rem circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    #000,
-    transparent 75%
-  );
+/* Texte blanc sur la couleur d'un projet : à combiner avec `teal` ou `violet`, les seuls assez foncés. */
+@utility tone-accent {
+  --color-surface-container: rgb(255 255 255 / 0.14);
+  --color-on-surface: #ffffff;
+  --color-on-surface-muted: rgb(255 255 255 / 0.86);
+  --color-outline-strong: rgb(255 255 255 / 0.55);
+  --color-primary: #ffffff;
+  --color-on-primary: var(--color-ink);
+  color: var(--color-on-surface);
 }
 
 @layer base {
@@ -164,6 +149,11 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
 
   ::selection {

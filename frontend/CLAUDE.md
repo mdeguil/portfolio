@@ -22,28 +22,41 @@ Application React du portfolio. Toutes les commandes se lancent depuis `frontend
 ## Structure
 - `src/main.tsx` : point d'entrée, monte `<App />` dans `#root`
 - `src/App.tsx` : assemble les sections de la page (export nommé)
-- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, compétences, parcours) et ses types. Contenu réel, sauf les points listés en `TODO` en tête du fichier
-- `src/components/` : une section ou un élément par fichier (`Header`, `Hero`, `About`, `Projects`, `ProjectCard`, `Skills`, `Timeline`, `Contact`, `Footer`, `Section`, `ButtonLink`, `Chip`, `SocialLinks`, `ProfilePhoto`, `Reveal`, `ShaderBackground`, `DecodeText`)
+- `src/data/portfolio.ts` : **tout le contenu** (profil, projets, méthode, compétences, parcours) et ses types. Contenu réel, sans rien inventer : un point à confirmer se note en `TODO` en tête du fichier
+- `src/components/` : une section ou un élément par fichier (`Header`, `Hero`, `CareerPlan`, `Projects`, `LeadProject`, `ProjectCard`, `ProjectLinks`, `ProjectTags`, `MethodSection`, `Skills`, `Timeline`, `About`, `Contact`, `Footer`, `Section`, `Row`, `Button`, `ButtonLink`, `CopyButton`, `Chip`, `SocialLinks`, `Reveal`)
 - `src/components/icons/` : icônes SVG inline
-- `src/assets/` : images du contenu en WebP (`photo-profil.webp`, `projets/<projet>.webp` en 16:9, 1280×720), importées dans `src/data/portfolio.ts` pour que Vite les versionne
-- `src/utils/` : `trackPointer` (position de la souris dans `--pointer-x` / `--pointer-y`, et en proportion dans `--pointer-px` / `--pointer-py`, pour les halos et l'inclinaison 3D)
-- `src/hooks/` : `useInView` (apparition au défilement, utilisé par `Reveal`) et `useActiveSection` (lien de la section en cours dans l'en-tête, calculé au défilement)
-- `src/index.css` : import de la police Inter (`@fontsource-variable/inter`), de Tailwind, tokens du design system dans `@theme`, utilitaires d'effets (`@utility` : `animate-scroll-progress`, `animate-timeline-fill`, `bg-spotlight`, `border-spotlight`, `bg-grid`, `bg-grid-spotlight`, `tilt-3d`), styles de base
-- `src/test/setup.ts` : setup Vitest (matchers jest-dom, `getContext` du canvas qui renvoie `null` : jsdom n'a pas WebGL)
+- `src/assets/projets/<projet>.webp` : captures de projets en 16:10 (1200×750, 1800×1125 pour le projet mis en avant), importées dans `src/data/portfolio.ts`. De vraies captures, avec des données de démonstration
+- `src/utils/` : `careerPlan` (lignes du planning de l'accueil), `timelineScale` (place des périodes sur un axe commun), `periodSide` (côté où écrire une période), `anchors` (ancres des projets et des étapes du parcours), `buttonClasses` (apparence commune à `Button` et `ButtonLink`), `accentClasses` (couleur propre à chaque projet)
+- `src/hooks/` : `useInView` (arrivée à l'écran) et `useActiveSection` (lien de la section en cours dans l'en-tête ; `null` en haut de page)
+- `src/index.css` : police Mona Sans (`@fontsource-variable/mona-sans`, axes graisse et largeur), Tailwind, tokens et animations dans `@theme`, fonds colorés (`tone-*`), styles de base
+- `src/test/setup.ts` : setup Vitest (matchers jest-dom)
 - `src/test/intersectionObserverMock.ts` : faux `IntersectionObserver` pour tester les animations au défilement (jsdom n'en a pas)
 - Tests à côté du composant : `Composant.test.tsx`
 - `public/` : fichiers servis tels quels (`favicon.svg`)
 
-## Maquettes
-- Référence visuelle : `../docs/maquettes/` (captures desktop/mobile, design system, HTML Stitch). Lire son `README.md` avant d'intégrer : contenu et images fictifs, deux mises en page à fusionner en une page responsive.
+## Identité visuelle
+Le site s'adresse à des recruteurs : sobre et factuel. Matéo a écarté l'illustration, les mini-jeux et les effets gratuits, jugés enfantins : ne pas en réintroduire.
+- **Fil conducteur** : la page se lit comme un planning, d'après Mura, le projet phare. L'accueil montre le parcours en diagramme de Gantt (`CareerPlan`), et les sections gardent la même grille : titre dans la première colonne (`--spacing-aside`), contenu à droite (à partir de `md:` pour l'accueil, de `lg:` pour les sections, où le contenu a besoin de plus de place). Seule exception : Projets (`layout="stacked"`), qui prend toute la largeur
+- **Couleurs** : un bleu franc (`brand`) pour l'en-tête, l'accueil, le contact et les éléments actifs ; ailleurs, blanc et bleu très pâle (`tint`) en alternance. Les autres couleurs ont un sens et ne servent qu'à lui, jamais à décorer ni pour du texte :
+  - `formation`, `entreprise` (stages et alternance) et `projet` : planning et parcours. Deux trios, un sur fond clair et un éclairci dans `tone-brand`, vérifiés pour les daltoniens : revérifier avant de les changer
+  - `accent-*` : une couleur par projet, inspirée de son interface, derrière sa capture et dans la section Compétences. Pour le projet mis en avant, seulement `teal` ou `violet` : les autres sont trop clairs pour porter du texte blanc
+  - `alert` : problème trouvé, dans la section Méthode
+- **Projets** : le premier en grand (`LeadProject`), les autres en cartes de même format (`ProjectCard`), puis le lien vers GitHub dans la dernière case. Trois colonnes sur ordinateur, deux sur tablette : avec le projet mis en avant à part, cinq cartes et le lien remplissent la grille. Capture et couleur obligatoires, pour que la grille reste régulière. Pour un projet d'équipe, dire ce que Matéo y a fait, d'après l'historique du dépôt
+- **Police** : Mona Sans. `font-stretch-expanded` réservé au nom, aux titres de section et au projet mis en avant
+- **Mouvement** : un seul moment fort, le balayage du planning, où chaque barre se remplit à sa date. Ailleurs, de simples fondus (`Reveal`)
 
 ## Conventions
 - Composants en export nommé (`export function App()`), un composant par fichier
-- Styles en classes Tailwind uniquement, pas de CSS modules. Couleurs et tailles de texte : tokens du `@theme` (`bg-surface`, `text-on-surface-muted`, `text-headline-lg`…), pas de valeurs en dur
+- Styles en classes Tailwind uniquement, pas de CSS modules. Couleurs et tailles de texte : tokens du `@theme` (`bg-surface`, `text-on-surface-muted`, `text-headline-lg`…), pas de valeurs en dur. Seules les valeurs calculées passent par `style` (`--delay`, `--duration`, position des barres)
+- Fonds colorés : `tone="brand"` ou `tone="tint"` sur `Section`, `tone-accent` sur la couleur d'un projet. Ces utilitaires redéfinissent les tokens : garder les classes habituelles à l'intérieur
+- Lignes à deux colonnes (repère à gauche, texte à droite) : `Row`
 - Mobile d'abord, mise en page desktop à partir de `md:`
-- Variantes de style : table `Record<Variante, string>` (voir `ButtonLink`, `Chip`), jamais de classe construite par concaténation partielle
-- Animations : discrètes, toujours derrière `motion-safe:` pour respecter « réduire les animations ». Apparition au défilement avec `<Reveal>`. Effets liés au défilement en CSS natif (`animation-timeline`, derrière `@supports`) : sans prise en charge, l'élément reste à l'échelle 0 et l'effet disparaît simplement. Halo au survol : `onPointerMove={trackPointer}` sur un parent `group relative`, calque `aria-hidden` avec `bg-spotlight` ou `border-spotlight`, visible en `motion-safe:group-hover:opacity-100`. Ne pas mettre `overflow-hidden` sur un parent de `border-spotlight` (le halo est posé sur la bordure et serait rogné). Inclinaison 3D : survol détecté par un conteneur fixe (`group` + `onPointerMove={trackPointer}`), `motion-safe:group-hover:tilt-3d` + `transform-3d` sur la carte et ses conteneurs, enfants en `group-hover:translate-z-*` (voir `ProjectCard`) ; un `overflow-hidden` aplatit la 3D de ses enfants. Fond WebGL : `<ShaderBackground>` dans un parent `relative isolate` (pause hors écran, image fixe avec « réduire les animations », rien sans WebGL). Titres courts qui se décodent : `<DecodeText>` (le vrai texte reste accessible et imprimable). Un élément animé avec `transform` devient la référence des enfants en `absolute` : garder ces enfants hors de `<Reveal>` (voir la pastille de `Timeline`)
-- Contenu : jamais de texte en dur dans les composants s'il relève du profil ; l'ajouter dans `src/data/portfolio.ts`
+- Variantes de style : table `Record<Variante, string>` (voir `buttonClasses`, `accentClasses`), jamais de classe construite par concaténation partielle
+- Animations : toujours derrière `motion-safe:`, avec un état final complet sans elles. Apparition au défilement avec `<Reveal>`. Animations du `@theme` déclenchées à l'écran (`animate-bar`, `animate-sweep`, `animate-fade`) : le parent passe de `[--play:paused]` à `[--play:running]` avec `useInView`, `--delay` et `--duration` règlent le rythme, et `print:animate-none` garde l'état final à l'impression. Les déclarer dans `@theme inline` : un simple `@theme` lirait ces variables sur `:root` et tout partirait au chargement (couvert par `src/index.css.test.ts`)
+- Planning de l'accueil : `schedule` seulement pour un projet dont les dates sont sûres, au mois près
+- Compétences ↔ projets : choisir une compétence estompe les projets qui ne l'ont ni dans leurs `tags` ni dans leurs `otherSkills`. N'y mettre que des technologies constatées dans le dépôt du projet
+- Traits de caractère et cas de la section Méthode : toujours un fait vérifiable dans un dépôt, jamais un adjectif seul
+- Contenu : jamais de texte en dur dans les composants s'il relève du profil (les libellés d'interface, comme « Copier l'adresse », y restent) ; espace insécable `\u00a0` devant `:`, `;`, `?` et `!` ; l'ajouter dans `src/data/portfolio.ts`
 - Imports relatifs avec l'extension `.tsx`/`.ts` (`allowImportingTsExtensions` + `verbatimModuleSyntax` : utiliser `import type` pour les types)
 - Règles React/TS détaillées : skill `dev-agents:stack-react`
 

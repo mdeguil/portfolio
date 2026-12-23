@@ -1,4 +1,5 @@
 import type { Profile } from '../data/portfolio.ts'
+import { CopyButton } from './CopyButton.tsx'
 import { Section } from './Section.tsx'
 import { SocialLinks } from './SocialLinks.tsx'
 
@@ -8,26 +9,19 @@ type ContactProps = {
 
 export function Contact({ profile }: ContactProps) {
   return (
-    <Section id="contact" title="Contact" spacing="contact">
-      <p className="max-w-2xl text-body-md text-on-surface-muted md:text-body-lg">
-        {profile.contactPitch}
-      </p>
-
-      <div>
+    <Section id="contact" title="Contact" tone="brand">
+      <div className="flex flex-col gap-6">
+        <p className="max-w-xl text-body-md text-pretty text-on-surface-muted md:text-body-lg">{profile.contactPitch}</p>
         <a
           href={`mailto:${profile.email}`}
-          className="inline-flex min-h-11 items-center text-headline-md break-all text-primary underline decoration-outline-strong underline-offset-4 transition-opacity duration-150 ease-out hover:opacity-80 md:text-headline-lg md:break-normal md:underline-offset-8"
+          className="inline-flex min-h-11 items-center self-start text-email font-semibold underline decoration-outline-strong decoration-2 underline-offset-8 transition-colors duration-150 ease-out hover:decoration-current"
         >
           {profile.email}
         </a>
       </div>
-
-      <div className="pt-1 md:pt-2">
-        <SocialLinks
-          githubUrl={profile.githubUrl}
-          linkedinUrl={profile.linkedinUrl}
-          variant="boxed"
-        />
+      <div className="flex flex-wrap items-center gap-3">
+        <CopyButton value={profile.email} />
+        <SocialLinks githubUrl={profile.githubUrl} linkedinUrl={profile.linkedinUrl} />
       </div>
     </Section>
   )
